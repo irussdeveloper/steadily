@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Steadily" />
   <meta name="theme-color" content="#0A0A0A" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
 
   <style>
@@ -103,7 +104,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .progress-top {
       display: flex;
@@ -135,13 +136,57 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-    .gentle-msg {
-      font-size: 13.5px;
-      color: var(--muted);
+    .progress-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-top: 12px;
-      line-height: 1.4;
+    }
+    .gentle-msg {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+      flex: 1;
     }
     .gentle-msg.done { color: var(--yellow); font-weight: 600; }
+    .rest-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rest-btn.active {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* Streaks Row */
+    .streak-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .streak-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .streak-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .streak-sub { font-size: 10.5px; color: var(--dim); margin-top: 2px; }
+    .streak-val { font-size: 22px; font-weight: 700; color: var(--yellow); letter-spacing: -0.5px; }
+    .streak-val span { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 2px; }
 
     /* Weekly Summary Bar */
     .week-card {
@@ -176,11 +221,10 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      color: var(--muted);
     }
     .bar-track {
       width: 10px;
-      height: 38px;
+      height: 36px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -188,9 +232,8 @@
       align-items: flex-end;
       overflow: hidden;
     }
-    .week-col.active .bar-track {
-      border-color: var(--yellow-border);
-    }
+    .week-col.rest .bar-track { border-color: var(--yellow-border); border-style: dashed; }
+    .week-col.active .bar-track { border-color: var(--yellow); }
     .bar-fill {
       width: 100%;
       background: #A18A22;
@@ -206,10 +249,7 @@
       border-bottom: 2px solid transparent;
     }
     .week-col.today .week-label { color: var(--text); }
-    .week-col.active .week-label {
-      color: var(--yellow);
-      border-bottom-color: var(--yellow);
-    }
+    .week-col.active .week-label { color: var(--yellow); border-bottom-color: var(--yellow); }
 
     .jump-today {
       display: inline-flex;
@@ -250,11 +290,11 @@
     .task-row {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 10px 13px 14px;
+      padding: 13px 8px 13px 13px;
       cursor: pointer;
     }
     .task-row.done { background: #111; border-color: #1E1E1E; }
@@ -274,54 +314,26 @@
     }
     .task-row.done .check { background: var(--yellow); }
 
-    .task-title-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-    .prio-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .task-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .prio-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .prio-dot.high { background: var(--yellow); }
     .prio-dot.normal { background: #8E8E93; }
     .prio-dot.easy { background: transparent; border: 1.5px solid var(--dim); }
     .task-row.done .prio-dot { opacity: 0.4; }
 
-    .task-title {
-      font-size: 15.5px;
-      font-weight: 500;
-      word-break: break-word;
-    }
+    .task-title { font-size: 15px; font-weight: 500; word-break: break-word; }
     .task-row.done .task-title { color: var(--dim); text-decoration: line-through; }
-
-    .task-note {
-      font-size: 12.5px;
-      color: #A1A1AA;
-      margin-top: 3px;
-      line-height: 1.35;
-      word-break: break-word;
-    }
+    .task-note { font-size: 12px; color: #A1A1AA; margin-top: 3px; line-height: 1.35; word-break: break-word; }
     .task-row.done .task-note { color: var(--dim); }
-
     .task-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-      margin-top: -1px;
-    }
+    .row-actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; margin-top: -1px; }
     .icon-btn {
       background: none;
       border: none;
       color: var(--dim);
-      font-size: 16px;
-      width: 30px;
+      font-size: 15px;
+      width: 28px;
       height: 30px;
       border-radius: 8px;
       display: flex;
@@ -329,7 +341,8 @@
       justify-content: center;
       cursor: pointer;
     }
-    .icon-btn.del { font-size: 20px; }
+    .icon-btn.play { color: var(--yellow); font-size: 12px; }
+    .icon-btn.del { font-size: 19px; }
 
     /* Goal Cards */
     .goal-card {
@@ -341,35 +354,71 @@
       flex-direction: column;
       gap: 10px;
     }
-    .goal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .goal-title { font-size: 16px; font-weight: 600; word-break: break-word; }
     .goal-note { font-size: 13px; color: var(--muted); margin-top: 2px; word-break: break-word; }
     .goal-pct { font-size: 18px; font-weight: 700; color: var(--yellow); }
-    .goal-footer {
+    .goal-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); gap: 8px; }
+    .goal-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .goal-link { background: none; border: none; color: var(--yellow); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 2px 0; }
+    .goal-link.subtle { color: var(--muted); }
+    .goal-link.danger { color: var(--dim); }
+
+    /* Year Heatmap */
+    .heatmap-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .heatmap-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      gap: 8px;
-    }
-    .goal-actions { display: flex; gap: 12px; flex-shrink: 0; }
-    .goal-link {
-      background: none;
-      border: none;
-      color: var(--yellow);
-      font-size: 12.5px;
+      margin-bottom: 10px;
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      padding: 2px 0;
     }
-    .goal-link.subtle { color: var(--muted); }
-    .goal-link.danger { color: var(--dim); }
+    .heatmap-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 10px);
+      grid-auto-flow: column;
+      grid-auto-columns: 10px;
+      gap: 3px;
+      width: max-content;
+    }
+    .hm-cell {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: #1C1C1C;
+    }
+    .hm-cell.l1 { background: #4A3E0C; }
+    .hm-cell.l2 { background: #7D6812; }
+    .hm-cell.l3 { background: #C2A41A; }
+    .hm-cell.l4 { background: #FACC15; }
+    .hm-cell.rest { background: #1C1C1C; outline: 1px dashed rgba(250, 204, 21, 0.7); outline-offset: -1px; }
+    .hm-cell.sel { outline: 1.5px solid #F5F5F5; outline-offset: 0.5px; }
+    .hm-cell.future { background: transparent; cursor: default; }
+    .heatmap-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hm-legend { display: flex; align-items: center; gap: 3px; }
+    .hm-swatch { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 
     /* Calendar */
     .cal-card {
@@ -377,7 +426,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .cal-head {
       display: flex;
@@ -397,19 +446,10 @@
       font-size: 18px;
       cursor: pointer;
     }
-    .cal-week, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-    }
-    .cal-week div {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      padding-bottom: 8px;
-    }
+    .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+    .cal-week div { font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 8px; }
     .cal-day {
-      height: 42px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: none;
@@ -418,7 +458,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       gap: 3px;
@@ -429,11 +469,11 @@
     .cal-legend {
       display: flex;
       justify-content: center;
-      gap: 16px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
     }
     .legend-item { display: flex; align-items: center; gap: 5px; }
@@ -472,8 +512,6 @@
       font-size: 14px;
       line-height: 1.45;
     }
-
-    /* Priority legend hint */
     .prio-hint {
       display: flex;
       justify-content: center;
@@ -482,11 +520,7 @@
       font-size: 11.5px;
       color: var(--dim);
     }
-    .prio-hint span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .prio-hint span { display: inline-flex; align-items: center; gap: 5px; }
 
     /* Modals */
     .overlay {
@@ -518,20 +552,8 @@
       font-size: 18px;
       font-weight: 700;
     }
-    .sheet-close {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 24px;
-      cursor: pointer;
-    }
-    .field-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 7px;
-      display: block;
-    }
+    .sheet-close { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 7px; display: block; }
     .input {
       width: 100%;
       background: var(--surface);
@@ -561,11 +583,7 @@
       justify-content: center;
       gap: 6px;
     }
-    .seg button.active {
-      background: var(--yellow-soft);
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
+    .seg button.active { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
       padding: 7px 13px;
@@ -577,11 +595,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--on-yellow);
-    }
+    .chip.active { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
     .primary-btn {
       width: 100%;
       padding: 15px;
@@ -593,26 +607,20 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* Backup section in Profile */
-    .backup-box {
+    .section-box {
       border-top: 1px solid var(--border);
       margin-top: 14px;
       padding-top: 14px;
     }
-    .backup-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .btn-row { display: flex; gap: 10px; margin-top: 8px; }
     .secondary-btn {
       flex: 1;
-      padding: 12px 10px;
+      padding: 11px 10px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -621,24 +629,116 @@
       color: var(--yellow);
       background: var(--yellow-soft);
     }
-    .status-msg {
-      font-size: 12.5px;
-      margin-top: 8px;
-      color: var(--yellow);
-      min-height: 16px;
-    }
+    .status-msg { font-size: 12px; margin-top: 8px; color: var(--yellow); min-height: 15px; }
     .status-msg.err { color: #F87171; }
-
     .info-box {
       background: var(--yellow-soft);
       border: 1px solid var(--yellow-border);
       border-radius: 12px;
       padding: 12px;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
       color: var(--text);
-      margin-top: 10px;
+      margin-top: 12px;
     }
+
+    /* Focus Timer Full-Screen Overlay */
+    .focus-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(20px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .focus-screen.open { display: flex; }
+    .focus-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .focus-center { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+    .focus-task { font-size: 21px; font-weight: 700; text-align: center; max-width: 320px; }
+    .focus-note { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: -10px; max-width: 300px; }
+    .ring-wrap { position: relative; width: 244px; height: 244px; display: flex; align-items: center; justify-content: center; }
+    .ring-wrap svg { transform: rotate(-90deg); }
+    .timer-text {
+      position: absolute;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .timer-sub {
+      position: absolute;
+      top: 158px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .focus-controls { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+
+    /* Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(28px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom));
+    }
+    .lock-screen.open { display: flex; }
+    .lock-inner { width: 100%; max-width: 310px; display: flex; flex-direction: column; align-items: center; }
+    .lock-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .lock-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; text-align: center; }
+    .pin-dots { display: flex; gap: 16px; margin-bottom: 26px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--yellow); background: transparent; transition: 0.12s; }
+    .pin-dot.filled { background: var(--yellow); }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 14px;
+      justify-content: center;
+    }
+    .key-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 25px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .key-btn:active { background: var(--yellow); color: var(--on-yellow); }
+    .key-btn.ghost { background: transparent; border-color: transparent; font-size: 18px; color: var(--muted); }
+    .lock-err { color: #F87171; font-size: 13px; min-height: 18px; margin-top: 14px; text-align: center; }
 
     /* Onboarding */
     .onboarding {
@@ -657,12 +757,7 @@
     .ob-dots { display: flex; justify-content: center; gap: 8px; }
     .ob-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--surface); }
     .ob-dot.active { width: 24px; background: var(--yellow); }
-    .ob-body {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .ob-body { text-align: center; display: flex; flex-direction: column; align-items: center; }
     .ob-badge {
       width: 72px;
       height: 72px;
@@ -679,15 +774,7 @@
     .ob-title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; }
     .ob-sub { font-size: 15.5px; color: var(--muted); line-height: 1.5; max-width: 300px; }
     .ob-footer { display: flex; align-items: center; gap: 12px; }
-    .skip-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 14px 16px;
-      cursor: pointer;
-    }
+    .skip-btn { background: none; border: none; color: var(--muted); font-size: 15px; font-weight: 600; padding: 14px 16px; cursor: pointer; }
     .photo-circle {
       width: 88px;
       height: 88px;
@@ -705,6 +792,30 @@
       margin-bottom: 18px;
     }
     .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .app-icon-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #0A0A0A;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-icon-inner {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--yellow);
+      color: var(--on-yellow);
+      font-size: 17px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
@@ -773,15 +884,16 @@
     </div>
   </div>
 
-  <!-- Profile & Backup Sheet -->
+  <!-- Profile, Lock, Backup & Icon Sheet -->
   <div id="profileModal" class="overlay" onclick="closeIfBg(event,'profileModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <span>Profile & Backup</span>
+        <span>Profile & Settings</span>
         <button class="sheet-close" onclick="closeModal('profileModal')">×</button>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
-        <div id="profileAvatar" class="photo-circle" style="width:64px;height:64px;margin:0" onclick="triggerPhoto()">Photo</div>
+
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">
+        <div id="profileAvatar" class="photo-circle" style="width:62px;height:62px;margin:0" onclick="triggerPhoto()">Photo</div>
         <div style="flex:1">
           <input id="profileName" class="input" style="margin-bottom:4px" placeholder="Your name" oninput="updateName(this.value)" />
           <div style="font-size:12px;color:var(--muted)">
@@ -791,12 +903,32 @@
         </div>
       </div>
 
-      <div class="backup-box">
-        <span class="field-label">Backup & Restore</span>
-        <div style="font-size:12.5px;color:var(--muted);line-height:1.4">
-          Save a tiny backup file to your iPhone Files app so you never lose progress if you switch phones.
+      <!-- Privacy Lock -->
+      <div class="section-box">
+        <span class="field-label">Privacy Lock (offline)</span>
+        <div id="lockStatusText" style="font-size:12.5px;color:var(--muted);line-height:1.4"></div>
+        <div id="lockControls"></div>
+        <div id="lockSetupStatus" class="status-msg"></div>
+      </div>
+
+      <!-- Custom App Icon -->
+      <div class="section-box">
+        <span class="field-label">Custom Home Screen Icon</span>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="app-icon-preview"><div class="app-icon-inner">✓</div></div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.35;flex:1">
+            Download <code>apple-touch-icon.png</code>, upload it to GitHub, then re-add to Home Screen.
+          </div>
         </div>
-        <div class="backup-row">
+        <div class="btn-row">
+          <button class="secondary-btn accent" onclick="downloadAppIcon()">Download app icon (PNG)</button>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="section-box">
+        <span class="field-label">Backup & Restore</span>
+        <div class="btn-row">
           <button class="secondary-btn accent" onclick="exportBackup()">Save backup</button>
           <button class="secondary-btn" onclick="triggerRestore()">Restore backup</button>
         </div>
@@ -804,9 +936,78 @@
       </div>
 
       <div class="info-box">
-        <strong>100% offline.</strong> Everything stays only on this iPhone — no account, no tracking.
-        Your gentle <em>“You can still make it”</em> message appears whenever tasks are unfinished.
+        <strong>100% offline.</strong> Your data, streaks, and lock stay strictly on this iPhone — zero tracking, zero servers.
       </div>
+    </div>
+  </div>
+
+  <!-- Focus Timer Screen -->
+  <div id="focusScreen" class="focus-screen">
+    <div class="focus-top">
+      <span class="eyebrow">Focus timer</span>
+      <button class="sheet-close" onclick="closeFocus()">×</button>
+    </div>
+
+    <div class="focus-center">
+      <div id="focusTaskTitle" class="focus-task"></div>
+      <div id="focusTaskNote" class="focus-note"></div>
+
+      <div class="chips" style="margin-bottom:4px">
+        <button class="chip" data-min="5" onclick="setFocusMinutes(5)">5 min</button>
+        <button class="chip" data-min="15" onclick="setFocusMinutes(15)">15 min</button>
+        <button class="chip active" data-min="25" onclick="setFocusMinutes(25)">25 min</button>
+        <button class="chip" data-min="45" onclick="setFocusMinutes(45)">45 min</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg width="244" height="244" viewBox="0 0 244 244">
+          <circle cx="122" cy="122" r="108" stroke="#1C1C1C" stroke-width="10" fill="none" />
+          <circle id="focusRing" cx="122" cy="122" r="108" stroke="#FACC15" stroke-width="10"
+            stroke-linecap="round" fill="none" stroke-dasharray="678.58" stroke-dashoffset="0" />
+        </svg>
+        <div id="focusTimerText" class="timer-text">25:00</div>
+        <div id="focusTimerSub" class="timer-sub">Ready</div>
+      </div>
+    </div>
+
+    <div id="focusControls" class="focus-controls"></div>
+  </div>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-inner">
+      <div class="lock-badge">🔒</div>
+      <div class="lock-title">Steadily Locked</div>
+      <div id="lockPromptSub" class="lock-sub">Enter your passcode to continue</div>
+
+      <div id="pinUi" style="display:none;flex-direction:column;align-items:center">
+        <div id="pinDots" class="pin-dots">
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="keypad">
+          <button class="key-btn" onclick="pressPin('1')">1</button>
+          <button class="key-btn" onclick="pressPin('2')">2</button>
+          <button class="key-btn" onclick="pressPin('3')">3</button>
+          <button class="key-btn" onclick="pressPin('4')">4</button>
+          <button class="key-btn" onclick="pressPin('5')">5</button>
+          <button class="key-btn" onclick="pressPin('6')">6</button>
+          <button class="key-btn" onclick="pressPin('7')">7</button>
+          <button class="key-btn" onclick="pressPin('8')">8</button>
+          <button class="key-btn" onclick="pressPin('9')">9</button>
+          <button class="key-btn ghost" onclick="clearPin()">Clear</button>
+          <button class="key-btn" onclick="pressPin('0')">0</button>
+          <button class="key-btn ghost" onclick="backPin()">⌫</button>
+        </div>
+      </div>
+
+      <div id="passUi" style="display:none;width:100%">
+        <input id="unlockPassInput" type="password" class="input" placeholder="Enter your password"
+          onkeydown="if(event.key==='Enter')submitPassUnlock()" />
+        <button class="primary-btn" onclick="submitPassUnlock()">Unlock</button>
+      </div>
+
+      <div id="lockErr" class="lock-err"></div>
     </div>
   </div>
 
@@ -821,17 +1022,17 @@
   <input id="restoreInput" type="file" accept=".json,application/json" style="display:none" onchange="handleRestore(event)" />
 
   <script>
-    // Same storage key as v1/v2 so all existing data carries over automatically!
     const KEY = 'steadily_iphone_v1';
     const PRIO_ORDER = { high: 0, normal: 1, easy: 2 };
     const PRIO_LABEL = { high: 'High', normal: 'Normal', easy: 'Easy' };
+    const RING_CIRC = 2 * Math.PI * 108;
 
     function dateKey(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function shiftKey(offset) {
-      const d = new Date();
+    function shiftKey(offset, baseKey) {
+      const d = baseKey ? fromKey(baseKey) : new Date();
       d.setDate(d.getDate() + offset);
       return dateKey(d);
     }
@@ -843,20 +1044,31 @@
 
     function emptyState() {
       return {
-        profile: { name: '', photo: null, onboarded: false },
+        profile: {
+          name: '',
+          photo: null,
+          onboarded: false,
+          lock: { enabled: false, type: 'pin', hash: '' },
+        },
         goals: [],
         tasks: [],
+        restDates: [],
       };
     }
 
     function normalizeState(raw) {
-      const base = emptyState();
       const src = raw && typeof raw === 'object' ? raw : {};
+      const lockSrc = src.profile?.lock;
       return {
         profile: {
           name: typeof src.profile?.name === 'string' ? src.profile.name : '',
           photo: typeof src.profile?.photo === 'string' ? src.profile.photo : null,
           onboarded: Boolean(src.profile?.onboarded),
+          lock: {
+            enabled: Boolean(lockSrc?.enabled && lockSrc?.hash),
+            type: lockSrc?.type === 'password' ? 'password' : 'pin',
+            hash: typeof lockSrc?.hash === 'string' ? lockSrc.hash : '',
+          },
         },
         goals: Array.isArray(src.goals)
           ? src.goals.filter((g) => g && g.id && g.title).map((g) => ({
@@ -864,7 +1076,7 @@
               title: String(g.title),
               note: typeof g.note === 'string' ? g.note : '',
             }))
-          : base.goals,
+          : [],
         tasks: Array.isArray(src.tasks)
           ? src.tasks.filter((t) => t && t.id && t.title).map((t) => ({
               id: String(t.id),
@@ -877,7 +1089,8 @@
               dueDate: t.dueDate ? String(t.dueDate) : undefined,
               completedDates: Array.isArray(t.completedDates) ? t.completedDates : [],
             }))
-          : base.tasks,
+          : [],
+        restDates: Array.isArray(src.restDates) ? src.restDates.filter((d) => typeof d === 'string') : [],
       };
     }
 
@@ -914,11 +1127,89 @@
         .sort((a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1));
     }
 
+    function isRestDay(key) {
+      return state.restDates.includes(key);
+    }
+
     function statsFor(key) {
       const active = tasksFor(key);
       const total = active.length;
       const done = active.filter((t) => t.completedDates.includes(key)).length;
-      return { active, total, done, remaining: total - done, percent: total ? Math.round((done / total) * 100) : 0 };
+      return {
+        active,
+        total,
+        done,
+        remaining: total - done,
+        percent: total ? Math.round((done / total) * 100) : 0,
+        rest: isRestDay(key),
+      };
+    }
+
+    function isDayKept(key) {
+      if (isRestDay(key)) return true;
+      const st = statsFor(key);
+      return st.total > 0 && st.done === st.total;
+    }
+
+    function computeStreaks() {
+      const today = dateKey();
+
+      // Current streak: if today isn't complete yet, start checking from yesterday
+      let current = 0;
+      let cursor = isDayKept(today) ? today : shiftKey(-1, today);
+      for (let i = 0; i < 730; i++) {
+        if (isDayKept(cursor)) {
+          current++;
+          cursor = shiftKey(-1, cursor);
+        } else {
+          break;
+        }
+      }
+
+      // Best streak from earliest recorded date up to today
+      const candidates = [today];
+      state.tasks.forEach((t) => {
+        if (t.createdDate) candidates.push(t.createdDate);
+        if (t.dueDate) candidates.push(t.dueDate);
+        t.completedDates.forEach((d) => candidates.push(d));
+      });
+      state.restDates.forEach((d) => candidates.push(d));
+      candidates.sort();
+
+      let start = candidates[0];
+      const minFloor = shiftKey(-365, today);
+      if (start < minFloor) start = minFloor;
+
+      let best = 0;
+      let run = 0;
+      let scan = start;
+      for (let i = 0; i < 400; i++) {
+        if (isDayKept(scan)) {
+          run++;
+          if (run > best) best = run;
+        } else {
+          run = 0;
+        }
+        if (scan >= today) break;
+        scan = shiftKey(1, scan);
+      }
+
+      return { current, best };
+    }
+
+    /* Secure-ish offline hash (SHA-256 via Web Crypto on HTTPS) */
+    async function hashSecret(value) {
+      const text = `steadily:${value.trim()}`;
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(h >>> 0);
     }
 
     let state = load();
@@ -931,6 +1222,20 @@
     let editingTaskId = null;
     let editingGoalId = null;
     let obStep = 0;
+
+    // Lock state
+    let isLocked = state.profile.lock.enabled;
+    let enteredPin = '';
+    let hiddenAt = 0;
+    let setupLockType = 'pin';
+
+    // Focus timer state
+    let focusTaskId = null;
+    let focusMinutes = 25;
+    let focusRemainingMs = 25 * 60 * 1000;
+    let focusEndTime = null;
+    let focusInterval = null;
+    let focusFinished = false;
 
     function renderAvatar(el, fallbackText) {
       if (state.profile.photo) {
@@ -953,6 +1258,14 @@
       renderAvatar(document.getElementById('avatarBtn'), initials());
     }
 
+    function toggleRestDay(key) {
+      const i = state.restDates.indexOf(key);
+      if (i >= 0) state.restDates.splice(i, 1);
+      else state.restDates.push(key);
+      save();
+      render();
+    }
+
     function weeklySummaryHtml() {
       const today = dateKey();
       const days = [];
@@ -963,11 +1276,11 @@
         const k = shiftKey(i);
         const st = statsFor(k);
         const label = fromKey(k).toLocaleDateString(undefined, { weekday: 'narrow' });
-        if (st.total > 0) {
+        if (st.total > 0 && !st.rest) {
           sumPct += st.percent;
           counted++;
         }
-        days.push({ k, label, pct: st.percent, total: st.total, isToday: k === today, isSel: k === selectedDate });
+        days.push({ k, label, pct: st.percent, total: st.total, rest: st.rest, isToday: k === today, isSel: k === selectedDate });
       }
 
       const avg = counted > 0 ? Math.round(sumPct / counted) : 0;
@@ -980,17 +1293,85 @@
           </div>
           <div class="week-bars">
             ${days.map((d) => `
-              <button class="week-col ${d.isToday ? 'today' : ''} ${d.isSel ? 'active' : ''}"
-                onclick="selectedDate='${d.k}';render()" aria-label="${d.k}: ${d.pct}%">
+              <button class="week-col ${d.isToday ? 'today' : ''} ${d.isSel ? 'active' : ''} ${d.rest ? 'rest' : ''}"
+                onclick="selectedDate='${d.k}';render()" aria-label="${d.k}">
                 <div class="bar-track">
                   <div class="bar-fill ${d.pct === 100 && d.total > 0 ? 'full' : ''}"
-                    style="height:${d.total > 0 ? Math.max(d.pct, d.pct > 0 ? 12 : 0) : 0}%"></div>
+                    style="height:${d.rest ? 100 : d.total > 0 ? Math.max(d.pct, d.pct > 0 ? 12 : 0) : 0}%;opacity:${d.rest ? 0.35 : 1}"></div>
                 </div>
                 <span class="week-label">${d.label}</span>
               </button>
             `).join('')}
           </div>
         </div>`;
+    }
+
+    function heatmapHtml() {
+      const today = dateKey();
+      const todayDate = fromKey(today);
+      const endDow = todayDate.getDay(); // 0=Sun..6=Sat
+      const totalDays = 51 * 7 + (endDow + 1);
+      const startKey = shiftKey(-(totalDays - 1), today);
+
+      let cells = '';
+      let activeDays = 0;
+      let cursor = startKey;
+
+      for (let i = 0; i < 52 * 7; i++) {
+        if (cursor > today) {
+          cells += `<span class="hm-cell future"></span>`;
+        } else {
+          const st = statsFor(cursor);
+          let cls = '';
+          if (st.rest) {
+            cls = 'rest';
+            activeDays++;
+          } else if (st.total > 0 && st.done > 0) {
+            activeDays++;
+            cls = st.percent === 100 ? 'l4' : st.percent >= 70 ? 'l3' : st.percent >= 40 ? 'l2' : 'l1';
+          }
+          if (cursor === selectedDate) cls += ' sel';
+          cells += `<button class="hm-cell ${cls}" onclick="jumpToDate('${cursor}')" aria-label="${cursor}"></button>`;
+        }
+        cursor = shiftKey(1, cursor);
+      }
+
+      const selSt = statsFor(selectedDate);
+      const selSummary = selSt.rest
+        ? `${readable(selectedDate)} · Rest day`
+        : selSt.total > 0
+          ? `${readable(selectedDate)} · ${selSt.percent}%`
+          : `${readable(selectedDate)} · No tasks`;
+
+      return `
+        <div class="heatmap-card">
+          <div class="heatmap-head">
+            <span>Year consistency</span>
+            <span style="color:var(--yellow);font-size:12px">${activeDays} active days</span>
+          </div>
+          <div id="heatmapScroll" class="heatmap-scroll">
+            <div class="heatmap-grid">${cells}</div>
+          </div>
+          <div class="heatmap-foot">
+            <span>${selSummary}</span>
+            <span class="hm-legend">
+              Less
+              <i class="hm-swatch" style="background:#1C1C1C"></i>
+              <i class="hm-swatch" style="background:#4A3E0C"></i>
+              <i class="hm-swatch" style="background:#7D6812"></i>
+              <i class="hm-swatch" style="background:#C2A41A"></i>
+              <i class="hm-swatch" style="background:#FACC15"></i>
+              More
+            </span>
+          </div>
+        </div>`;
+    }
+
+    function jumpToDate(key) {
+      selectedDate = key;
+      const d = fromKey(key);
+      calCursor = new Date(d.getFullYear(), d.getMonth(), 1);
+      render();
     }
 
     function taskHtml(t, key) {
@@ -1015,6 +1396,7 @@
             ${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}
           </div>
           <div class="row-actions">
+            ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}')">▶</button>` : ''}
             <button class="icon-btn" title="Edit task" onclick="event.stopPropagation();openTaskModal(null,'${t.id}')">✎</button>
             <button class="icon-btn del" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
           </div>
@@ -1031,11 +1413,14 @@
       const st = statsFor(selectedDate);
 
       if (tab === 'today') {
-        const gentle = st.total === 0
-          ? 'Start small. Add one task for today.'
-          : st.remaining === 0
-            ? 'All done. Nicely paced.'
-            : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
+        const streaks = computeStreaks();
+        const gentle = st.rest
+          ? 'Rest day active — your streak is safe.'
+          : st.total === 0
+            ? 'Start small. Add one task for today.'
+            : st.remaining === 0
+              ? 'All done. Nicely paced.'
+              : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
 
         content.innerHTML = `
           <div class="progress-card">
@@ -1047,7 +1432,29 @@
               <div class="percent-big">${st.percent}%</div>
             </div>
             <div class="track"><div class="fill" style="width:${st.percent}%"></div></div>
-            <div class="gentle-msg ${st.total > 0 && st.remaining === 0 ? 'done' : ''}">${gentle}</div>
+            <div class="progress-bottom">
+              <div class="gentle-msg ${st.rest || (st.total > 0 && st.remaining === 0) ? 'done' : ''}">${gentle}</div>
+              <button class="rest-btn ${st.rest ? 'active' : ''}" onclick="toggleRestDay('${selectedDate}')">
+                ${st.rest ? 'Rest day ✓' : 'Rest day'}
+              </button>
+            </div>
+          </div>
+
+          <div class="streak-row">
+            <div class="streak-card">
+              <div>
+                <div class="streak-label">Current streak</div>
+                <div class="streak-sub">Never miss twice</div>
+              </div>
+              <div class="streak-val">${streaks.current}<span>d</span></div>
+            </div>
+            <div class="streak-card">
+              <div>
+                <div class="streak-label">Best streak</div>
+                <div class="streak-sub">All-time record</div>
+              </div>
+              <div class="streak-val">${streaks.best}<span>d</span></div>
+            </div>
           </div>
 
           ${weeklySummaryHtml()}
@@ -1065,6 +1472,7 @@
                  <span><i class="prio-dot high"></i>High</span>
                  <span><i class="prio-dot normal"></i>Normal</span>
                  <span><i class="prio-dot easy"></i>Easy</span>
+                 <span>▶ Timer</span>
                </div>`
             : `<div class="empty">Nothing planned yet.<br/>Tap <strong>+ Add task</strong> to begin.</div>`}
         `;
@@ -1116,20 +1524,23 @@
           const ds = statsFor(k);
           const isSel = k === selectedDate;
           const isTod = k === today;
-          const dotColor = ds.total === 0 ? 'transparent'
-            : isSel ? '#0A0A0A'
-            : ds.done === ds.total ? '#FACC15'
-            : ds.done > 0 ? '#A18A22'
-            : '#52525B';
+          const dotColor = ds.rest
+            ? (isSel ? '#0A0A0A' : '#FACC15')
+            : ds.total === 0 ? 'transparent'
+              : isSel ? '#0A0A0A'
+              : ds.done === ds.total ? '#FACC15'
+              : ds.done > 0 ? '#A18A22'
+              : '#52525B';
           cells += `
             <button class="cal-day ${isTod && !isSel ? 'today' : ''} ${isSel ? 'selected' : ''}"
               onclick="selectedDate='${k}';render()">
               <span>${d}</span>
-              <span class="cal-dot" style="background:${dotColor}"></span>
+              <span class="cal-dot" style="background:${dotColor};${ds.rest && !isSel ? 'opacity:0.55' : ''}"></span>
             </button>`;
         }
 
         content.innerHTML = `
+          ${heatmapHtml()}
           <div class="cal-card">
             <div class="cal-head">
               <button class="cal-nav" onclick="shiftMonth(-1)">‹</button>
@@ -1147,7 +1558,7 @@
           <div class="section-row">
             <div>
               <div class="section-title">${readable(selectedDate)}</div>
-              <div class="task-meta">${st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div>
+              <div class="task-meta">${st.rest ? 'Rest day' : st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div>
             </div>
             <button class="add-pill" onclick="openTaskModal(null,null)">+ Add</button>
           </div>
@@ -1155,6 +1566,10 @@
             ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>`
             : `<div class="empty">No tasks planned on ${readable(selectedDate)}.</div>`}
         `;
+
+        // Auto-scroll heatmap to the right (most recent weeks)
+        const hmScroll = document.getElementById('heatmapScroll');
+        if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
       }
     }
 
@@ -1288,16 +1703,317 @@
 
       if (editingGoalId) {
         const g = state.goals.find((x) => x.id === editingGoalId);
-        if (g) {
-          g.title = title;
-          g.note = note;
-        }
+        if (g) { g.title = title; g.note = note; }
       } else {
         state.goals.unshift({ id: 'g-' + Date.now(), title, note });
       }
 
       editingGoalId = null;
       save(); closeModal('goalModal'); render();
+    }
+
+    /* Focus Timer */
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch {}
+    }
+
+    function openFocus(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      focusTaskId = taskId;
+      document.getElementById('focusTaskTitle').textContent = task.title;
+      document.getElementById('focusTaskNote').textContent = task.note || '';
+      setFocusMinutes(focusMinutes);
+      document.getElementById('focusScreen').classList.add('open');
+    }
+
+    function setFocusMinutes(min) {
+      stopFocusTick();
+      focusMinutes = min;
+      focusRemainingMs = min * 60 * 1000;
+      focusEndTime = null;
+      focusFinished = false;
+      document.querySelectorAll('#focusScreen .chip').forEach((c) =>
+        c.classList.toggle('active', Number(c.dataset.min) === min)
+      );
+      updateFocusUI();
+    }
+
+    function startPauseFocus() {
+      if (focusEndTime) {
+        focusRemainingMs = Math.max(0, focusEndTime - Date.now());
+        focusEndTime = null;
+        stopFocusTick();
+        updateFocusUI();
+      } else {
+        focusFinished = false;
+        focusEndTime = Date.now() + focusRemainingMs;
+        stopFocusTick();
+        focusInterval = setInterval(tickFocus, 250);
+        updateFocusUI();
+      }
+    }
+
+    function stopFocusTick() {
+      if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+    }
+
+    function tickFocus() {
+      if (!focusEndTime) return;
+      focusRemainingMs = Math.max(0, focusEndTime - Date.now());
+      if (focusRemainingMs <= 0) {
+        focusEndTime = null;
+        focusFinished = true;
+        stopFocusTick();
+        playGentleChime();
+      }
+      updateFocusUI();
+    }
+
+    function markFocusedTaskDone() {
+      if (focusTaskId) {
+        const t = state.tasks.find((x) => x.id === focusTaskId);
+        if (t && !t.completedDates.includes(selectedDate)) {
+          t.completedDates.push(selectedDate);
+          save();
+          render();
+        }
+      }
+      closeFocus();
+    }
+
+    function closeFocus() {
+      stopFocusTick();
+      focusEndTime = null;
+      focusFinished = false;
+      document.getElementById('focusScreen').classList.remove('open');
+    }
+
+    function updateFocusUI() {
+      const totalSec = Math.ceil(focusRemainingMs / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      document.getElementById('focusTimerText').textContent = `${mins}:${secs}`;
+
+      const totalMs = focusMinutes * 60 * 1000;
+      const progress = totalMs ? 1 - focusRemainingMs / totalMs : 0;
+      document.getElementById('focusRing').style.strokeDashoffset = String(RING_CIRC * (1 - progress));
+
+      const sub = focusFinished ? 'Session complete' : focusEndTime ? 'Focusing...' : focusRemainingMs < totalMs ? 'Paused' : 'Ready';
+      document.getElementById('focusTimerSub').textContent = sub;
+
+      const controls = document.getElementById('focusControls');
+      if (focusFinished) {
+        controls.innerHTML = `
+          <button class="primary-btn" onclick="markFocusedTaskDone()">Mark task done ✓</button>
+          <button class="secondary-btn" onclick="closeFocus()">Close</button>`;
+      } else {
+        controls.innerHTML = `
+          <button class="primary-btn" onclick="startPauseFocus()">${focusEndTime ? 'Pause' : focusRemainingMs < totalMs ? 'Resume' : 'Start focus'}</button>
+          <button class="secondary-btn" onclick="setFocusMinutes(${focusMinutes})">Reset</button>`;
+      }
+    }
+
+    /* Privacy Lock */
+    function showLockScreen() {
+      if (!state.profile.lock.enabled) return;
+      isLocked = true;
+      enteredPin = '';
+      document.getElementById('lockErr').textContent = '';
+      const isPin = state.profile.lock.type === 'pin';
+      document.getElementById('pinUi').style.display = isPin ? 'flex' : 'none';
+      document.getElementById('passUi').style.display = isPin ? 'none' : 'block';
+      document.getElementById('lockPromptSub').textContent = isPin
+        ? 'Enter your 4-digit PIN'
+        : 'Enter your secret password';
+      if (!isPin) document.getElementById('unlockPassInput').value = '';
+      updatePinDots();
+      document.getElementById('lockScreen').classList.add('open');
+    }
+
+    function hideLockScreen() {
+      isLocked = false;
+      enteredPin = '';
+      document.getElementById('lockScreen').classList.remove('open');
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) =>
+        d.classList.toggle('filled', idx < enteredPin.length)
+      );
+    }
+
+    function pressPin(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      document.getElementById('lockErr').textContent = '';
+      updatePinDots();
+      if (enteredPin.length === 4) {
+        setTimeout(async () => {
+          const h = await hashSecret(enteredPin);
+          if (h === state.profile.lock.hash) {
+            hideLockScreen();
+          } else {
+            enteredPin = '';
+            updatePinDots();
+            document.getElementById('lockErr').textContent = 'Wrong PIN. Try again.';
+          }
+        }, 120);
+      }
+    }
+
+    function backPin() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+    function clearPin() { enteredPin = ''; updatePinDots(); }
+
+    async function submitPassUnlock() {
+      const val = document.getElementById('unlockPassInput').value;
+      if (!val) return;
+      const h = await hashSecret(val);
+      if (h === state.profile.lock.hash) {
+        hideLockScreen();
+      } else {
+        document.getElementById('lockErr').textContent = 'Wrong password. Try again.';
+        document.getElementById('unlockPassInput').value = '';
+      }
+    }
+
+    function renderLockSettings() {
+      const lock = state.profile.lock;
+      const status = document.getElementById('lockStatusText');
+      const wrap = document.getElementById('lockControls');
+
+      if (lock.enabled) {
+        status.textContent = `Enabled (${lock.type === 'pin' ? '4-digit PIN' : 'Password'}). Stored offline only.`;
+        wrap.innerHTML = `
+          <div class="btn-row">
+            <button class="secondary-btn accent" onclick="closeModal('profileModal');showLockScreen()">Lock now</button>
+            <button class="secondary-btn" onclick="disableLock()">Turn off lock</button>
+          </div>`;
+      } else {
+        status.textContent = 'Optional offline lock. (Face ID needs an online server, so PIN or word password works reliably offline.)';
+        wrap.innerHTML = `
+          <div class="seg" style="margin-top:8px;margin-bottom:8px">
+            <button class="${setupLockType === 'pin' ? 'active' : ''}" onclick="setupLockType='pin';renderLockSettings()">4-digit PIN</button>
+            <button class="${setupLockType === 'password' ? 'active' : ''}" onclick="setupLockType='password';renderLockSettings()">Name / Password</button>
+          </div>
+          <input id="newLockInput" class="input" style="margin-bottom:8px"
+            type="${setupLockType === 'pin' ? 'tel' : 'password'}"
+            inputmode="${setupLockType === 'pin' ? 'numeric' : 'text'}"
+            maxlength="${setupLockType === 'pin' ? '4' : '40'}"
+            placeholder="${setupLockType === 'pin' ? 'Choose 4-digit PIN' : 'Choose word or name password'}" />
+          <button class="secondary-btn accent" style="width:100%" onclick="enableLock()">Enable lock</button>`;
+      }
+    }
+
+    function setLockMsg(text, isErr) {
+      const el = document.getElementById('lockSetupStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('err', Boolean(isErr));
+    }
+
+    async function enableLock() {
+      const input = document.getElementById('newLockInput');
+      const val = (input?.value || '').trim();
+      if (setupLockType === 'pin' && !/^\d{4}$/.test(val)) {
+        setLockMsg('Enter exactly 4 digits.', true);
+        return;
+      }
+      if (setupLockType === 'password' && val.length < 2) {
+        setLockMsg('Use at least 2 characters.', true);
+        return;
+      }
+      const h = await hashSecret(val);
+      state.profile.lock = { enabled: true, type: setupLockType, hash: h };
+      save();
+      setLockMsg('Privacy Lock enabled. Remember your passcode!');
+      renderLockSettings();
+    }
+
+    function disableLock() {
+      if (!confirm('Turn off Privacy Lock?')) return;
+      state.profile.lock = { enabled: false, type: 'pin', hash: '' };
+      save();
+      setLockMsg('Privacy Lock turned off.');
+      renderLockSettings();
+    }
+
+    // Re-lock automatically if app stayed in background > 30 seconds
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        hiddenAt = Date.now();
+      } else {
+        if (focusEndTime) tickFocus();
+        if (state.profile.lock.enabled && hiddenAt && Date.now() - hiddenAt > 30000) {
+          showLockScreen();
+        }
+      }
+    });
+
+    /* Generate & download crisp 180x180 PNG Home Screen icon */
+    function downloadAppIcon() {
+      const c = document.createElement('canvas');
+      c.width = 180;
+      c.height = 180;
+      const ctx = c.getContext('2d');
+
+      // Matte black background
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, 180, 180);
+
+      // Soft rounded yellow badge
+      ctx.fillStyle = '#FACC15';
+      const x = 32, y = 32, w = 116, h = 116, r = 34;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bold black checkmark
+      ctx.strokeStyle = '#0A0A0A';
+      ctx.lineWidth = 15;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(62, 92);
+      ctx.lineTo(82, 112);
+      ctx.lineTo(120, 70);
+      ctx.stroke();
+
+      c.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'apple-touch-icon.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }, 'image/png');
     }
 
     /* Profile & Photo */
@@ -1308,6 +2024,8 @@
         ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>`
         : '';
       setBackupStatus('');
+      setLockMsg('');
+      renderLockSettings();
       openModal('profileModal');
     }
 
@@ -1348,12 +2066,7 @@
 
     function exportBackup() {
       try {
-        const payload = {
-          app: 'Steadily',
-          version: 3,
-          exportedAt: new Date().toISOString(),
-          data: state,
-        };
+        const payload = { app: 'Steadily', version: 4, exportedAt: new Date().toISOString(), data: state };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1439,6 +2152,7 @@
 
     render();
     if (!state.profile.onboarded) renderOnboarding();
+    if (state.profile.lock.enabled) showLockScreen();
   </script>
 </body>
 </html>
