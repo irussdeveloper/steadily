@@ -1,4 +1,4 @@
-const CACHE = 'steadily-v5';
+const CACHE = 'steadily-v6';
 const FILES = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
