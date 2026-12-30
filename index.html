@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Steadily</title>
+
+  <!-- Makes it behave like a full-screen iPhone app -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Steadily" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --card: #141414;
+      --surface: #1C1C1C;
+      --border: #262626;
+      --text: #F5F5F5;
+      --muted: #8E8E93;
+      --dim: #52525B;
+      --yellow: #FACC15;
+      --yellow-soft: rgba(250, 204, 21, 0.14);
+      --yellow-border: rgba(250, 204, 21, 0.32);
+      --on-yellow: #0A0A0A;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    .app {
+      height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* Header */
+    .header {
+      padding: 14px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-top: 2px;
+    }
+    .avatar-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--yellow);
+      background: var(--card);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Scroll Area */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 20px 24px;
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .progress-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .progress-label { font-size: 15px; font-weight: 600; }
+    .progress-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .percent-big {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--yellow);
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+    .track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .track.thin { height: 7px; }
+    .fill {
+      height: 100%;
+      background: var(--yellow);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .gentle-msg {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+    .gentle-msg.done { color: var(--yellow); font-weight: 600; }
+
+    .jump-today {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    /* Sections & Buttons */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 12px;
+    }
+    .section-title { font-size: 17px; font-weight: 600; }
+    .add-pill {
+      background: var(--yellow);
+      color: var(--on-yellow);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Task Rows */
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .task-row.done { background: #111; border-color: #1E1E1E; }
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--on-yellow);
+      flex-shrink: 0;
+    }
+    .task-row.done .check { background: var(--yellow); }
+    .task-title { font-size: 15.5px; font-weight: 500; word-break: break-word; }
+    .task-row.done .task-title { color: var(--dim); text-decoration: line-through; }
+    .task-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .delete-x {
+      background: none;
+      border: none;
+      color: var(--dim);
+      font-size: 20px;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    /* Goal Cards */
+    .goal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .goal-title { font-size: 16px; font-weight: 600; }
+    .goal-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .goal-pct { font-size: 18px; font-weight: 700; color: var(--yellow); }
+    .goal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .goal-link {
+      background: none;
+      border: none;
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    /* Calendar */
+    .cal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .cal-nav {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .cal-week, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+    }
+    .cal-week div {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 8px;
+    }
+    .cal-day {
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      gap: 3px;
+    }
+    .cal-day.today { border-color: var(--yellow-border); color: var(--yellow); font-weight: 700; }
+    .cal-day.selected { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .cal-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+
+    /* Bottom Tabs */
+    .tabs {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px 8px calc(12px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--yellow); }
+    .tab-btn span.ico { font-size: 19px; line-height: 1; }
+
+    .empty {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .sheet-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--yellow); }
+    .seg { display: flex; gap: 8px; margin-bottom: 14px; }
+    .seg button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--on-yellow);
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      background: var(--yellow);
+      color: var(--on-yellow);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .info-box {
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    /* Onboarding */
+    .onboarding {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(28px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom));
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .onboarding.open { display: flex; }
+    .ob-dots { display: flex; justify-content: center; gap: 8px; }
+    .ob-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--surface); }
+    .ob-dot.active { width: 24px; background: var(--yellow); }
+    .ob-body {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ob-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--on-yellow);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .ob-title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .ob-sub { font-size: 15.5px; color: var(--muted); line-height: 1.5; max-width: 300px; }
+    .ob-footer { display: flex; align-items: center; gap: 12px; }
+    .skip-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 16px;
+      cursor: pointer;
+    }
+    .photo-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px dashed var(--yellow-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 600;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <div id="headerEyebrow" class="eyebrow">Today</div>
+        <div id="headerTitle" class="header-title">Keep going</div>
+      </div>
+      <button id="avatarBtn" class="avatar-btn" onclick="openProfile()">ME</button>
+    </div>
+
+    <div id="content" class="content"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="today" onclick="setTab('today')">
+        <span class="ico">◉</span><span>Today</span>
+      </button>
+      <button class="tab-btn" data-tab="goals" onclick="setTab('goals')">
+        <span class="ico">⚑</span><span>Goals</span>
+      </button>
+      <button class="tab-btn" data-tab="calendar" onclick="setTab('calendar')">
+        <span class="ico">▦</span><span>Calendar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Task Sheet -->
+  <div id="taskModal" class="overlay" onclick="closeIfBg(event,'taskModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>New task</span>
+        <button class="sheet-close" onclick="closeModal('taskModal')">×</button>
+      </div>
+      <input id="taskInput" class="input" placeholder="e.g., Read 15 pages" />
+      <div class="seg">
+        <button id="segDaily" class="active" onclick="setRepeat(true)">Daily task</button>
+        <button id="segOnce" onclick="setRepeat(false)">This day only</button>
+      </div>
+      <div id="goalChipsWrap"></div>
+      <button class="primary-btn" onclick="saveTask()">Save task</button>
+    </div>
+  </div>
+
+  <!-- Add Goal Sheet -->
+  <div id="goalModal" class="overlay" onclick="closeIfBg(event,'goalModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>New goal</span>
+        <button class="sheet-close" onclick="closeModal('goalModal')">×</button>
+      </div>
+      <input id="goalInput" class="input" placeholder="e.g., Read every evening" />
+      <input id="goalNoteInput" class="input" placeholder="Short note (optional)" />
+      <button class="primary-btn" onclick="saveGoal()">Create goal</button>
+    </div>
+  </div>
+
+  <!-- Profile Sheet -->
+  <div id="profileModal" class="overlay" onclick="closeIfBg(event,'profileModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>Profile</span>
+        <button class="sheet-close" onclick="closeModal('profileModal')">×</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div id="profileAvatar" class="photo-circle" style="width:64px;height:64px;margin:0" onclick="triggerPhoto()">Photo</div>
+        <div style="flex:1">
+          <input id="profileName" class="input" style="margin-bottom:4px" placeholder="Your name" oninput="updateName(this.value)" />
+          <div style="font-size:12px;color:var(--muted)">
+            Tap circle to choose photo
+            <span id="removePhotoWrap"></span>
+          </div>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>100% offline.</strong> Everything is saved only on this iPhone — no account, no tracking.
+        Your gentle <em>“You can still make it”</em> reminder appears whenever you open the app with incomplete tasks.
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding -->
+  <div id="onboarding" class="onboarding">
+    <div id="obDots" class="ob-dots"></div>
+    <div id="obBody" class="ob-body"></div>
+    <div id="obFooter" class="ob-footer"></div>
+  </div>
+
+  <input id="photoInput" type="file" accept="image/*" style="display:none" onchange="handlePhoto(event)" />
+
+  <script>
+    const KEY = 'steadily_iphone_v1';
+
+    function dateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function shiftKey(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return dateKey(d);
+    }
+
+    function emptyState() {
+      return {
+        profile: { name: '', photo: null, onboarded: false },
+        goals: [],
+        tasks: [],
+      };
+    }
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? JSON.parse(raw) : emptyState();
+      } catch {
+        return emptyState();
+      }
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+    }
+
+    function readable(key) {
+      if (key === dateKey()) return 'Today';
+      if (key === shiftKey(-1)) return 'Yesterday';
+      if (key === shiftKey(1)) return 'Tomorrow';
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function tasksFor(key) {
+      return state.tasks.filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key));
+    }
+
+    function statsFor(key) {
+      const active = tasksFor(key);
+      const total = active.length;
+      const done = active.filter((t) => t.completedDates.includes(key)).length;
+      return { active, total, done, remaining: total - done, percent: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    let state = load();
+    let tab = 'today';
+    let selectedDate = dateKey();
+    let calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let draftRepeat = true;
+    let draftGoalId = null;
+    let obStep = 0;
+
+    function renderAvatar(el, fallbackText) {
+      if (state.profile.photo) {
+        el.innerHTML = `<img src="${state.profile.photo}" alt="profile" />`;
+      } else {
+        el.textContent = fallbackText;
+      }
+    }
+
+    function initials() {
+      const n = (state.profile.name || '').trim();
+      return n ? n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() : 'ME';
+    }
+
+    function renderHeader() {
+      document.getElementById('headerEyebrow').textContent = readable(selectedDate);
+      const suffix = state.profile.name ? `, ${state.profile.name}` : '';
+      document.getElementById('headerTitle').textContent =
+        tab === 'today' ? `Keep going${suffix}` : tab === 'goals' ? 'Goals' : 'Calendar';
+      renderAvatar(document.getElementById('avatarBtn'), initials());
+    }
+
+    function taskHtml(t, key) {
+      const done = t.completedDates.includes(key);
+      const goal = state.goals.find((g) => g.id === t.goalId);
+      const meta = [goal ? goal.title : '', t.repeatDaily ? 'Daily' : ''].filter(Boolean).join(' · ');
+      return `
+        <div class="task-row ${done ? 'done' : ''}" onclick="toggleTask('${t.id}','${key}')">
+          <div class="check">${done ? '✓' : ''}</div>
+          <div style="flex:1;min-width:0">
+            <div class="task-title">${esc(t.title)}</div>
+            ${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}
+          </div>
+          <button class="delete-x" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
+        </div>`;
+    }
+
+    function render() {
+      renderHeader();
+      document.querySelectorAll('.tab-btn').forEach((b) =>
+        b.classList.toggle('active', b.dataset.tab === tab)
+      );
+
+      const content = document.getElementById('content');
+      const st = statsFor(selectedDate);
+
+      if (tab === 'today') {
+        const gentle = st.total === 0
+          ? 'Start small. Add one task for today.'
+          : st.remaining === 0
+            ? 'All done. Nicely paced.'
+            : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
+
+        content.innerHTML = `
+          <div class="progress-card">
+            <div class="progress-top">
+              <div>
+                <div class="progress-label">${selectedDate === dateKey() ? "Today's progress" : readable(selectedDate) + ' progress'}</div>
+                <div class="progress-sub">${st.done} of ${st.total} tasks completed</div>
+              </div>
+              <div class="percent-big">${st.percent}%</div>
+            </div>
+            <div class="track"><div class="fill" style="width:${st.percent}%"></div></div>
+            <div class="gentle-msg ${st.total > 0 && st.remaining === 0 ? 'done' : ''}">${gentle}</div>
+          </div>
+          ${selectedDate !== dateKey() ? `<button class="jump-today" onclick="selectedDate=dateKey();render()">← Jump back to today</button>` : ''}
+          <div class="section-row">
+            <div class="section-title">Tasks</div>
+            <button class="add-pill" onclick="openTaskModal(null)">+ Add task</button>
+          </div>
+          ${st.active.length
+            ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>`
+            : `<div class="empty">Nothing planned yet.<br/>Tap <strong>+ Add task</strong> to begin.</div>`}
+        `;
+      } else if (tab === 'goals') {
+        content.innerHTML = `
+          <div class="section-row">
+            <div class="section-title">Your goals</div>
+            <button class="add-pill" onclick="openModal('goalModal')">+ New goal</button>
+          </div>
+          ${state.goals.length === 0
+            ? `<div class="empty">No goals yet.<br/>Create a goal to group your daily steps.</div>`
+            : `<div class="list">${state.goals.map((g) => {
+                const linked = st.active.filter((t) => t.goalId === g.id);
+                const done = linked.filter((t) => t.completedDates.includes(selectedDate)).length;
+                const pct = linked.length ? Math.round((done / linked.length) * 100) : 0;
+                return `
+                  <div class="goal-card">
+                    <div class="goal-top">
+                      <div>
+                        <div class="goal-title">${esc(g.title)}</div>
+                        ${g.note ? `<div class="goal-note">${esc(g.note)}</div>` : ''}
+                      </div>
+                      <div class="goal-pct">${pct}%</div>
+                    </div>
+                    <div class="track thin"><div class="fill" style="width:${pct}%"></div></div>
+                    <div class="goal-footer">
+                      <span>${linked.length ? `${done}/${linked.length} done (${readable(selectedDate)})` : 'No tasks linked yet'}</span>
+                      <div style="display:flex;gap:12px">
+                        <button class="goal-link" onclick="openTaskModal('${g.id}')">+ Task</button>
+                        <button class="goal-link" style="color:var(--dim)" onclick="deleteGoal('${g.id}')">Delete</button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}</div>`}
+        `;
+      } else {
+        const y = calCursor.getFullYear();
+        const m = calCursor.getMonth();
+        const first = new Date(y, m, 1).getDay();
+        const days = new Date(y, m + 1, 0).getDate();
+        const monthLabel = calCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        const today = dateKey();
+
+        let cells = '';
+        for (let i = 0; i < first; i++) cells += '<div></div>';
+        for (let d = 1; d <= days; d++) {
+          const k = dateKey(new Date(y, m, d));
+          const ds = statsFor(k);
+          const isSel = k === selectedDate;
+          const isTod = k === today;
+          const dotColor = ds.total === 0 ? 'transparent'
+            : isSel ? '#0A0A0A'
+            : ds.done === ds.total ? '#FACC15'
+            : ds.done > 0 ? '#A18A22'
+            : '#52525B';
+          cells += `
+            <button class="cal-day ${isTod && !isSel ? 'today' : ''} ${isSel ? 'selected' : ''}"
+              onclick="selectedDate='${k}';render()">
+              <span>${d}</span>
+              <span class="cal-dot" style="background:${dotColor}"></span>
+            </button>`;
+        }
+
+        content.innerHTML = `
+          <div class="cal-card">
+            <div class="cal-head">
+              <button class="cal-nav" onclick="shiftMonth(-1)">‹</button>
+              <span>${monthLabel}</span>
+              <button class="cal-nav" onclick="shiftMonth(1)">›</button>
+            </div>
+            <div class="cal-week"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
+            <div class="cal-grid">${cells}</div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="cal-dot" style="background:#FACC15"></span>All done</span>
+              <span class="legend-item"><span class="cal-dot" style="background:#A18A22"></span>Partial</span>
+              <span class="legend-item"><span class="cal-dot" style="background:#52525B"></span>Pending</span>
+            </div>
+          </div>
+          <div class="section-row">
+            <div>
+              <div class="section-title">${readable(selectedDate)}</div>
+              <div class="task-meta">${st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div>
+            </div>
+            <button class="add-pill" onclick="openTaskModal(null)">+ Add</button>
+          </div>
+          ${st.active.length
+            ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>`
+            : `<div class="empty">No tasks planned on ${readable(selectedDate)}.</div>`}
+        `;
+      }
+    }
+
+    function setTab(t) { tab = t; render(); }
+    function shiftMonth(delta) { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1); render(); }
+
+    function toggleTask(id, key) {
+      const t = state.tasks.find((x) => x.id === id);
+      if (!t) return;
+      const i = t.completedDates.indexOf(key);
+      if (i >= 0) t.completedDates.splice(i, 1);
+      else t.completedDates.push(key);
+      save(); render();
+    }
+
+    function deleteTask(id) {
+      if (!confirm('Remove this task?')) return;
+      state.tasks = state.tasks.filter((t) => t.id !== id);
+      save(); render();
+    }
+
+    function deleteGoal(id) {
+      if (!confirm('Delete this goal? Linked tasks will remain as standalone tasks.')) return;
+      state.goals = state.goals.filter((g) => g.id !== id);
+      state.tasks.forEach((t) => { if (t.goalId === id) t.goalId = null; });
+      save(); render();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeIfBg(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openTaskModal(goalId) {
+      draftGoalId = goalId;
+      draftRepeat = true;
+      setRepeat(true);
+      document.getElementById('taskInput').value = '';
+      renderGoalChips();
+      openModal('taskModal');
+    }
+
+    function setRepeat(daily) {
+      draftRepeat = daily;
+      document.getElementById('segDaily').classList.toggle('active', daily);
+      document.getElementById('segOnce').classList.toggle('active', !daily);
+      document.getElementById('segOnce').textContent = `${readable(selectedDate)} only`;
+    }
+
+    function renderGoalChips() {
+      const wrap = document.getElementById('goalChipsWrap');
+      if (!state.goals.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600">Link to goal (optional)</div>
+        <div class="chips">
+          <button class="chip ${draftGoalId === null ? 'active' : ''}" onclick="draftGoalId=null;renderGoalChips()">None</button>
+          ${state.goals.map((g) => `
+            <button class="chip ${draftGoalId === g.id ? 'active' : ''}" onclick="draftGoalId='${g.id}';renderGoalChips()">${esc(g.title)}</button>
+          `).join('')}
+        </div>`;
+    }
+
+    function saveTask() {
+      const title = document.getElementById('taskInput').value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: 't-' + Date.now(),
+        goalId: draftGoalId,
+        title,
+        repeatDaily: draftRepeat,
+        createdDate: selectedDate,
+        dueDate: draftRepeat ? undefined : selectedDate,
+        completedDates: [],
+      });
+      save(); closeModal('taskModal'); render();
+    }
+
+    function saveGoal() {
+      const title = document.getElementById('goalInput').value.trim();
+      if (!title) return;
+      state.goals.unshift({ id: 'g-' + Date.now(), title, note: document.getElementById('goalNoteInput').value.trim() });
+      document.getElementById('goalInput').value = '';
+      document.getElementById('goalNoteInput').value = '';
+      save(); closeModal('goalModal'); render();
+    }
+
+    function openProfile() {
+      document.getElementById('profileName').value = state.profile.name;
+      renderAvatar(document.getElementById('profileAvatar'), 'Photo');
+      document.getElementById('removePhotoWrap').innerHTML = state.profile.photo
+        ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>`
+        : '';
+      openModal('profileModal');
+    }
+
+    function updateName(v) { state.profile.name = v; save(); renderHeader(); }
+    function triggerPhoto() { document.getElementById('photoInput').click(); }
+    function removePhoto() { state.profile.photo = null; save(); openProfile(); renderHeader(); }
+
+    // Resize photo so it safely stays tiny inside offline storage
+    function handlePhoto(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const size = 256;
+          c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          const min = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, size, size);
+          state.profile.photo = c.toDataURL('image/jpeg', 0.8);
+          save(); renderHeader();
+          if (document.getElementById('profileModal').classList.contains('open')) openProfile();
+          if (document.getElementById('onboarding').classList.contains('open')) renderOnboarding();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderOnboarding() {
+      document.getElementById('onboarding').classList.add('open');
+      document.getElementById('obDots').innerHTML = [0, 1, 2]
+        .map((i) => `<div class="ob-dot ${obStep === i ? 'active' : ''}"></div>`).join('');
+      const body = document.getElementById('obBody');
+      const footer = document.getElementById('obFooter');
+
+      if (obStep === 0) {
+        body.innerHTML = `<div class="ob-badge">✓</div><div class="ob-title">Steadily</div><div class="ob-sub">Set goals, check off daily tasks, and watch your progress move forward — without clutter.</div>`;
+      } else if (obStep === 1) {
+        body.innerHTML = `<div class="ob-badge">🛡</div><div class="ob-title">Fully offline</div><div class="ob-sub">Your goals, photos, and progress live strictly on your iPhone. No account, no internet needed, zero tracking.</div>`;
+      } else {
+        body.innerHTML = `
+          <div class="photo-circle" onclick="triggerPhoto()">${state.profile.photo ? `<img src="${state.profile.photo}"/>` : 'Add photo'}</div>
+          <div class="ob-title" style="font-size:26px">Make it yours</div>
+          <div class="ob-sub" style="margin-bottom:20px">Optional name and profile photo.</div>
+          <input class="input" value="${esc(state.profile.name)}" placeholder="Your name (optional)" oninput="updateName(this.value)" />`;
+      }
+
+      footer.innerHTML = obStep < 2
+        ? `<button class="skip-btn" onclick="obStep=2;renderOnboarding()">Skip</button><button class="primary-btn" onclick="obStep++;renderOnboarding()">Continue</button>`
+        : `<button class="primary-btn" onclick="finishOnboarding()">Start tracking</button>`;
+    }
+
+    function finishOnboarding() {
+      state.profile.onboarded = true;
+      save();
+      document.getElementById('onboarding').classList.remove('open');
+      render();
+    }
+
+    // Register offline cache
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    render();
+    if (!state.profile.onboarded) renderOnboarding();
+  </script>
+</body>
+</html>
