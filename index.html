@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <title>Steadily</title>
 
-  <!-- Makes it behave like a full-screen iPhone app -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -52,7 +51,7 @@
 
     /* Header */
     .header {
-      padding: 14px 20px 14px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,7 +94,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 0 20px 24px;
+      padding: 0 20px 26px;
     }
 
     /* Progress Card */
@@ -104,7 +103,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .progress-top {
       display: flex;
@@ -144,6 +143,74 @@
     }
     .gentle-msg.done { color: var(--yellow); font-weight: 600; }
 
+    /* Weekly Summary Bar */
+    .week-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px 12px;
+      margin-bottom: 16px;
+    }
+    .week-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .week-avg { color: var(--yellow); }
+    .week-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+    }
+    .week-col {
+      background: none;
+      border: none;
+      padding: 2px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .bar-track {
+      width: 10px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .week-col.active .bar-track {
+      border-color: var(--yellow-border);
+    }
+    .bar-fill {
+      width: 100%;
+      background: #A18A22;
+      border-radius: 999px;
+      transition: height 0.25s ease;
+    }
+    .bar-fill.full { background: var(--yellow); }
+    .week-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .week-col.today .week-label { color: var(--text); }
+    .week-col.active .week-label {
+      color: var(--yellow);
+      border-bottom-color: var(--yellow);
+    }
+
     .jump-today {
       display: inline-flex;
       align-items: center;
@@ -182,18 +249,19 @@
     .list { display: flex; flex-direction: column; gap: 10px; }
     .task-row {
       display: flex;
-      align-items: center;
-      gap: 13px;
+      align-items: flex-start;
+      gap: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 10px 13px 14px;
       cursor: pointer;
     }
     .task-row.done { background: #111; border-color: #1E1E1E; }
     .check {
       width: 24px;
       height: 24px;
+      margin-top: 1px;
       border-radius: 50%;
       border: 1.5px solid var(--yellow);
       display: flex;
@@ -205,17 +273,63 @@
       flex-shrink: 0;
     }
     .task-row.done .check { background: var(--yellow); }
-    .task-title { font-size: 15.5px; font-weight: 500; word-break: break-word; }
+
+    .task-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .prio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .prio-dot.high { background: var(--yellow); }
+    .prio-dot.normal { background: #8E8E93; }
+    .prio-dot.easy { background: transparent; border: 1.5px solid var(--dim); }
+    .task-row.done .prio-dot { opacity: 0.4; }
+
+    .task-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      word-break: break-word;
+    }
     .task-row.done .task-title { color: var(--dim); text-decoration: line-through; }
-    .task-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .delete-x {
+
+    .task-note {
+      font-size: 12.5px;
+      color: #A1A1AA;
+      margin-top: 3px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .task-row.done .task-note { color: var(--dim); }
+
+    .task-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-top: -1px;
+    }
+    .icon-btn {
       background: none;
       border: none;
       color: var(--dim);
-      font-size: 20px;
-      padding: 4px 6px;
+      font-size: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
+    .icon-btn.del { font-size: 20px; }
 
     /* Goal Cards */
     .goal-card {
@@ -233,8 +347,8 @@
       align-items: flex-start;
       gap: 10px;
     }
-    .goal-title { font-size: 16px; font-weight: 600; }
-    .goal-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .goal-title { font-size: 16px; font-weight: 600; word-break: break-word; }
+    .goal-note { font-size: 13px; color: var(--muted); margin-top: 2px; word-break: break-word; }
     .goal-pct { font-size: 18px; font-weight: 700; color: var(--yellow); }
     .goal-footer {
       display: flex;
@@ -242,16 +356,20 @@
       align-items: center;
       font-size: 12px;
       color: var(--muted);
+      gap: 8px;
     }
+    .goal-actions { display: flex; gap: 12px; flex-shrink: 0; }
     .goal-link {
       background: none;
       border: none;
       color: var(--yellow);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       padding: 2px 0;
     }
+    .goal-link.subtle { color: var(--muted); }
+    .goal-link.danger { color: var(--dim); }
 
     /* Calendar */
     .cal-card {
@@ -355,6 +473,21 @@
       line-height: 1.45;
     }
 
+    /* Priority legend hint */
+    .prio-hint {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    .prio-hint span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     /* Modals */
     .overlay {
       position: fixed;
@@ -369,6 +502,9 @@
     .sheet {
       width: 100%;
       max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--card);
       border-top: 1px solid var(--border);
       border-radius: 24px 24px 0 0;
@@ -389,6 +525,13 @@
       font-size: 24px;
       cursor: pointer;
     }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: block;
+    }
     .input {
       width: 100%;
       background: var(--surface);
@@ -399,12 +542,13 @@
       font-size: 16px;
       margin-bottom: 12px;
       outline: none;
+      font-family: inherit;
     }
     .input:focus { border-color: var(--yellow); }
     .seg { display: flex; gap: 8px; margin-bottom: 14px; }
     .seg button {
       flex: 1;
-      padding: 10px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -412,6 +556,10 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .seg button.active {
       background: var(--yellow-soft);
@@ -445,6 +593,42 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Backup section in Profile */
+    .backup-box {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+    .backup-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .secondary-btn {
+      flex: 1;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secondary-btn.accent {
+      border-color: var(--yellow-border);
+      color: var(--yellow);
+      background: var(--yellow-soft);
+    }
+    .status-msg {
+      font-size: 12.5px;
+      margin-top: 8px;
+      color: var(--yellow);
+      min-height: 16px;
+    }
+    .status-msg.err { color: #F87171; }
+
     .info-box {
       background: var(--yellow-soft);
       border: 1px solid var(--yellow-border);
@@ -453,7 +637,7 @@
       font-size: 12.5px;
       line-height: 1.45;
       color: var(--text);
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     /* Onboarding */
@@ -548,44 +732,55 @@
     </div>
   </div>
 
-  <!-- Add Task Sheet -->
+  <!-- Add / Edit Task Sheet -->
   <div id="taskModal" class="overlay" onclick="closeIfBg(event,'taskModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <span>New task</span>
+        <span id="taskModalTitle">New task</span>
         <button class="sheet-close" onclick="closeModal('taskModal')">×</button>
       </div>
       <input id="taskInput" class="input" placeholder="e.g., Read 15 pages" />
+      <input id="taskNoteInput" class="input" placeholder="Simple note (optional)" />
+
+      <span class="field-label">Priority</span>
+      <div class="seg">
+        <button id="prioHigh" onclick="setPriority('high')"><span class="prio-dot high"></span>High</button>
+        <button id="prioNormal" class="active" onclick="setPriority('normal')"><span class="prio-dot normal"></span>Normal</button>
+        <button id="prioEasy" onclick="setPriority('easy')"><span class="prio-dot easy"></span>Easy</button>
+      </div>
+
+      <span class="field-label">Schedule</span>
       <div class="seg">
         <button id="segDaily" class="active" onclick="setRepeat(true)">Daily task</button>
         <button id="segOnce" onclick="setRepeat(false)">This day only</button>
       </div>
+
       <div id="goalChipsWrap"></div>
-      <button class="primary-btn" onclick="saveTask()">Save task</button>
+      <button id="taskSaveBtn" class="primary-btn" onclick="saveTask()">Save task</button>
     </div>
   </div>
 
-  <!-- Add Goal Sheet -->
+  <!-- Add / Edit Goal Sheet -->
   <div id="goalModal" class="overlay" onclick="closeIfBg(event,'goalModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <span>New goal</span>
+        <span id="goalModalTitle">New goal</span>
         <button class="sheet-close" onclick="closeModal('goalModal')">×</button>
       </div>
       <input id="goalInput" class="input" placeholder="e.g., Read every evening" />
       <input id="goalNoteInput" class="input" placeholder="Short note (optional)" />
-      <button class="primary-btn" onclick="saveGoal()">Create goal</button>
+      <button id="goalSaveBtn" class="primary-btn" onclick="saveGoal()">Create goal</button>
     </div>
   </div>
 
-  <!-- Profile Sheet -->
+  <!-- Profile & Backup Sheet -->
   <div id="profileModal" class="overlay" onclick="closeIfBg(event,'profileModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <span>Profile</span>
+        <span>Profile & Backup</span>
         <button class="sheet-close" onclick="closeModal('profileModal')">×</button>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px">
         <div id="profileAvatar" class="photo-circle" style="width:64px;height:64px;margin:0" onclick="triggerPhoto()">Photo</div>
         <div style="flex:1">
           <input id="profileName" class="input" style="margin-bottom:4px" placeholder="Your name" oninput="updateName(this.value)" />
@@ -595,9 +790,22 @@
           </div>
         </div>
       </div>
+
+      <div class="backup-box">
+        <span class="field-label">Backup & Restore</span>
+        <div style="font-size:12.5px;color:var(--muted);line-height:1.4">
+          Save a tiny backup file to your iPhone Files app so you never lose progress if you switch phones.
+        </div>
+        <div class="backup-row">
+          <button class="secondary-btn accent" onclick="exportBackup()">Save backup</button>
+          <button class="secondary-btn" onclick="triggerRestore()">Restore backup</button>
+        </div>
+        <div id="backupStatus" class="status-msg"></div>
+      </div>
+
       <div class="info-box">
-        <strong>100% offline.</strong> Everything is saved only on this iPhone — no account, no tracking.
-        Your gentle <em>“You can still make it”</em> reminder appears whenever you open the app with incomplete tasks.
+        <strong>100% offline.</strong> Everything stays only on this iPhone — no account, no tracking.
+        Your gentle <em>“You can still make it”</em> message appears whenever tasks are unfinished.
       </div>
     </div>
   </div>
@@ -610,9 +818,13 @@
   </div>
 
   <input id="photoInput" type="file" accept="image/*" style="display:none" onchange="handlePhoto(event)" />
+  <input id="restoreInput" type="file" accept=".json,application/json" style="display:none" onchange="handleRestore(event)" />
 
   <script>
+    // Same storage key as v1/v2 so all existing data carries over automatically!
     const KEY = 'steadily_iphone_v1';
+    const PRIO_ORDER = { high: 0, normal: 1, easy: 2 };
+    const PRIO_LABEL = { high: 'High', normal: 'Normal', easy: 'Easy' };
 
     function dateKey(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -624,6 +836,11 @@
       return dateKey(d);
     }
 
+    function fromKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
     function emptyState() {
       return {
         profile: { name: '', photo: null, onboarded: false },
@@ -632,10 +849,42 @@
       };
     }
 
+    function normalizeState(raw) {
+      const base = emptyState();
+      const src = raw && typeof raw === 'object' ? raw : {};
+      return {
+        profile: {
+          name: typeof src.profile?.name === 'string' ? src.profile.name : '',
+          photo: typeof src.profile?.photo === 'string' ? src.profile.photo : null,
+          onboarded: Boolean(src.profile?.onboarded),
+        },
+        goals: Array.isArray(src.goals)
+          ? src.goals.filter((g) => g && g.id && g.title).map((g) => ({
+              id: String(g.id),
+              title: String(g.title),
+              note: typeof g.note === 'string' ? g.note : '',
+            }))
+          : base.goals,
+        tasks: Array.isArray(src.tasks)
+          ? src.tasks.filter((t) => t && t.id && t.title).map((t) => ({
+              id: String(t.id),
+              goalId: t.goalId ? String(t.goalId) : null,
+              title: String(t.title),
+              note: typeof t.note === 'string' ? t.note : '',
+              priority: PRIO_ORDER[t.priority] !== undefined ? t.priority : 'normal',
+              repeatDaily: Boolean(t.repeatDaily),
+              createdDate: typeof t.createdDate === 'string' ? t.createdDate : dateKey(),
+              dueDate: t.dueDate ? String(t.dueDate) : undefined,
+              completedDates: Array.isArray(t.completedDates) ? t.completedDates : [],
+            }))
+          : base.tasks,
+      };
+    }
+
     function load() {
       try {
         const raw = localStorage.getItem(KEY);
-        return raw ? JSON.parse(raw) : emptyState();
+        return raw ? normalizeState(JSON.parse(raw)) : emptyState();
       } catch {
         return emptyState();
       }
@@ -655,12 +904,14 @@
       if (key === dateKey()) return 'Today';
       if (key === shiftKey(-1)) return 'Yesterday';
       if (key === shiftKey(1)) return 'Tomorrow';
-      const [y, m, d] = key.split('-').map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      return fromKey(key).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
     function tasksFor(key) {
-      return state.tasks.filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key));
+      return state.tasks
+        .filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key))
+        .slice()
+        .sort((a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1));
     }
 
     function statsFor(key) {
@@ -676,6 +927,9 @@
     let calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let draftRepeat = true;
     let draftGoalId = null;
+    let draftPriority = 'normal';
+    let editingTaskId = null;
+    let editingGoalId = null;
     let obStep = 0;
 
     function renderAvatar(el, fallbackText) {
@@ -699,18 +953,71 @@
       renderAvatar(document.getElementById('avatarBtn'), initials());
     }
 
+    function weeklySummaryHtml() {
+      const today = dateKey();
+      const days = [];
+      let sumPct = 0;
+      let counted = 0;
+
+      for (let i = -6; i <= 0; i++) {
+        const k = shiftKey(i);
+        const st = statsFor(k);
+        const label = fromKey(k).toLocaleDateString(undefined, { weekday: 'narrow' });
+        if (st.total > 0) {
+          sumPct += st.percent;
+          counted++;
+        }
+        days.push({ k, label, pct: st.percent, total: st.total, isToday: k === today, isSel: k === selectedDate });
+      }
+
+      const avg = counted > 0 ? Math.round(sumPct / counted) : 0;
+
+      return `
+        <div class="week-card">
+          <div class="week-head">
+            <span>Last 7 days</span>
+            <span class="week-avg">${counted > 0 ? `${avg}% avg` : 'No data yet'}</span>
+          </div>
+          <div class="week-bars">
+            ${days.map((d) => `
+              <button class="week-col ${d.isToday ? 'today' : ''} ${d.isSel ? 'active' : ''}"
+                onclick="selectedDate='${d.k}';render()" aria-label="${d.k}: ${d.pct}%">
+                <div class="bar-track">
+                  <div class="bar-fill ${d.pct === 100 && d.total > 0 ? 'full' : ''}"
+                    style="height:${d.total > 0 ? Math.max(d.pct, d.pct > 0 ? 12 : 0) : 0}%"></div>
+                </div>
+                <span class="week-label">${d.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
     function taskHtml(t, key) {
       const done = t.completedDates.includes(key);
       const goal = state.goals.find((g) => g.id === t.goalId);
-      const meta = [goal ? goal.title : '', t.repeatDaily ? 'Daily' : ''].filter(Boolean).join(' · ');
+      const prio = t.priority || 'normal';
+      const meta = [
+        goal ? goal.title : '',
+        t.repeatDaily ? 'Daily' : '',
+        prio !== 'normal' ? PRIO_LABEL[prio] : '',
+      ].filter(Boolean).join(' · ');
+
       return `
         <div class="task-row ${done ? 'done' : ''}" onclick="toggleTask('${t.id}','${key}')">
           <div class="check">${done ? '✓' : ''}</div>
           <div style="flex:1;min-width:0">
-            <div class="task-title">${esc(t.title)}</div>
+            <div class="task-title-row">
+              <span class="prio-dot ${prio}"></span>
+              <div class="task-title">${esc(t.title)}</div>
+            </div>
+            ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
             ${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}
           </div>
-          <button class="delete-x" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
+          <div class="row-actions">
+            <button class="icon-btn" title="Edit task" onclick="event.stopPropagation();openTaskModal(null,'${t.id}')">✎</button>
+            <button class="icon-btn del" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
+          </div>
         </div>`;
     }
 
@@ -742,20 +1049,30 @@
             <div class="track"><div class="fill" style="width:${st.percent}%"></div></div>
             <div class="gentle-msg ${st.total > 0 && st.remaining === 0 ? 'done' : ''}">${gentle}</div>
           </div>
+
+          ${weeklySummaryHtml()}
+
           ${selectedDate !== dateKey() ? `<button class="jump-today" onclick="selectedDate=dateKey();render()">← Jump back to today</button>` : ''}
+
           <div class="section-row">
             <div class="section-title">Tasks</div>
-            <button class="add-pill" onclick="openTaskModal(null)">+ Add task</button>
+            <button class="add-pill" onclick="openTaskModal(null,null)">+ Add task</button>
           </div>
+
           ${st.active.length
-            ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>`
+            ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>
+               <div class="prio-hint">
+                 <span><i class="prio-dot high"></i>High</span>
+                 <span><i class="prio-dot normal"></i>Normal</span>
+                 <span><i class="prio-dot easy"></i>Easy</span>
+               </div>`
             : `<div class="empty">Nothing planned yet.<br/>Tap <strong>+ Add task</strong> to begin.</div>`}
         `;
       } else if (tab === 'goals') {
         content.innerHTML = `
           <div class="section-row">
             <div class="section-title">Your goals</div>
-            <button class="add-pill" onclick="openModal('goalModal')">+ New goal</button>
+            <button class="add-pill" onclick="openGoalModal(null)">+ New goal</button>
           </div>
           ${state.goals.length === 0
             ? `<div class="empty">No goals yet.<br/>Create a goal to group your daily steps.</div>`
@@ -766,7 +1083,7 @@
                 return `
                   <div class="goal-card">
                     <div class="goal-top">
-                      <div>
+                      <div style="min-width:0;flex:1">
                         <div class="goal-title">${esc(g.title)}</div>
                         ${g.note ? `<div class="goal-note">${esc(g.note)}</div>` : ''}
                       </div>
@@ -775,9 +1092,10 @@
                     <div class="track thin"><div class="fill" style="width:${pct}%"></div></div>
                     <div class="goal-footer">
                       <span>${linked.length ? `${done}/${linked.length} done (${readable(selectedDate)})` : 'No tasks linked yet'}</span>
-                      <div style="display:flex;gap:12px">
-                        <button class="goal-link" onclick="openTaskModal('${g.id}')">+ Task</button>
-                        <button class="goal-link" style="color:var(--dim)" onclick="deleteGoal('${g.id}')">Delete</button>
+                      <div class="goal-actions">
+                        <button class="goal-link" onclick="openTaskModal('${g.id}',null)">+ Task</button>
+                        <button class="goal-link subtle" onclick="openGoalModal('${g.id}')">Edit</button>
+                        <button class="goal-link danger" onclick="deleteGoal('${g.id}')">Delete</button>
                       </div>
                     </div>
                   </div>`;
@@ -831,7 +1149,7 @@
               <div class="section-title">${readable(selectedDate)}</div>
               <div class="task-meta">${st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div>
             </div>
-            <button class="add-pill" onclick="openTaskModal(null)">+ Add</button>
+            <button class="add-pill" onclick="openTaskModal(null,null)">+ Add</button>
           </div>
           ${st.active.length
             ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>`
@@ -869,13 +1187,28 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeIfBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-    function openTaskModal(goalId) {
-      draftGoalId = goalId;
-      draftRepeat = true;
-      setRepeat(true);
-      document.getElementById('taskInput').value = '';
+    /* Task Add / Edit */
+    function openTaskModal(goalId, editId) {
+      editingTaskId = editId || null;
+      const existing = editingTaskId ? state.tasks.find((t) => t.id === editingTaskId) : null;
+
+      document.getElementById('taskModalTitle').textContent = existing ? 'Edit task' : 'New task';
+      document.getElementById('taskSaveBtn').textContent = existing ? 'Save changes' : 'Save task';
+      document.getElementById('taskInput').value = existing ? existing.title : '';
+      document.getElementById('taskNoteInput').value = existing ? (existing.note || '') : '';
+
+      draftGoalId = existing ? existing.goalId : goalId;
+      setPriority(existing ? (existing.priority || 'normal') : 'normal');
+      setRepeat(existing ? existing.repeatDaily : true);
       renderGoalChips();
       openModal('taskModal');
+    }
+
+    function setPriority(p) {
+      draftPriority = p;
+      document.getElementById('prioHigh').classList.toggle('active', p === 'high');
+      document.getElementById('prioNormal').classList.toggle('active', p === 'normal');
+      document.getElementById('prioEasy').classList.toggle('active', p === 'easy');
     }
 
     function setRepeat(daily) {
@@ -889,7 +1222,7 @@
       const wrap = document.getElementById('goalChipsWrap');
       if (!state.goals.length) { wrap.innerHTML = ''; return; }
       wrap.innerHTML = `
-        <div style="font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600">Link to goal (optional)</div>
+        <span class="field-label">Link to goal (optional)</span>
         <div class="chips">
           <button class="chip ${draftGoalId === null ? 'active' : ''}" onclick="draftGoalId=null;renderGoalChips()">None</button>
           ${state.goals.map((g) => `
@@ -901,33 +1234,80 @@
     function saveTask() {
       const title = document.getElementById('taskInput').value.trim();
       if (!title) return;
-      state.tasks.unshift({
-        id: 't-' + Date.now(),
-        goalId: draftGoalId,
-        title,
-        repeatDaily: draftRepeat,
-        createdDate: selectedDate,
-        dueDate: draftRepeat ? undefined : selectedDate,
-        completedDates: [],
-      });
+      const note = document.getElementById('taskNoteInput').value.trim();
+
+      if (editingTaskId) {
+        const t = state.tasks.find((x) => x.id === editingTaskId);
+        if (t) {
+          t.title = title;
+          t.note = note;
+          t.priority = draftPriority;
+          t.goalId = draftGoalId;
+          t.repeatDaily = draftRepeat;
+          if (draftRepeat) {
+            t.createdDate = t.createdDate || t.dueDate || selectedDate;
+            t.dueDate = undefined;
+          } else {
+            t.dueDate = t.dueDate || selectedDate;
+          }
+        }
+      } else {
+        state.tasks.unshift({
+          id: 't-' + Date.now(),
+          goalId: draftGoalId,
+          title,
+          note,
+          priority: draftPriority,
+          repeatDaily: draftRepeat,
+          createdDate: selectedDate,
+          dueDate: draftRepeat ? undefined : selectedDate,
+          completedDates: [],
+        });
+      }
+
+      editingTaskId = null;
       save(); closeModal('taskModal'); render();
+    }
+
+    /* Goal Add / Edit */
+    function openGoalModal(editId) {
+      editingGoalId = editId || null;
+      const existing = editingGoalId ? state.goals.find((g) => g.id === editingGoalId) : null;
+
+      document.getElementById('goalModalTitle').textContent = existing ? 'Edit goal' : 'New goal';
+      document.getElementById('goalSaveBtn').textContent = existing ? 'Save changes' : 'Create goal';
+      document.getElementById('goalInput').value = existing ? existing.title : '';
+      document.getElementById('goalNoteInput').value = existing ? (existing.note || '') : '';
+      openModal('goalModal');
     }
 
     function saveGoal() {
       const title = document.getElementById('goalInput').value.trim();
       if (!title) return;
-      state.goals.unshift({ id: 'g-' + Date.now(), title, note: document.getElementById('goalNoteInput').value.trim() });
-      document.getElementById('goalInput').value = '';
-      document.getElementById('goalNoteInput').value = '';
+      const note = document.getElementById('goalNoteInput').value.trim();
+
+      if (editingGoalId) {
+        const g = state.goals.find((x) => x.id === editingGoalId);
+        if (g) {
+          g.title = title;
+          g.note = note;
+        }
+      } else {
+        state.goals.unshift({ id: 'g-' + Date.now(), title, note });
+      }
+
+      editingGoalId = null;
       save(); closeModal('goalModal'); render();
     }
 
+    /* Profile & Photo */
     function openProfile() {
       document.getElementById('profileName').value = state.profile.name;
       renderAvatar(document.getElementById('profileAvatar'), 'Photo');
       document.getElementById('removePhotoWrap').innerHTML = state.profile.photo
         ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>`
         : '';
+      setBackupStatus('');
       openModal('profileModal');
     }
 
@@ -935,7 +1315,6 @@
     function triggerPhoto() { document.getElementById('photoInput').click(); }
     function removePhoto() { state.profile.photo = null; save(); openProfile(); renderHeader(); }
 
-    // Resize photo so it safely stays tiny inside offline storage
     function handlePhoto(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -959,6 +1338,70 @@
       reader.readAsDataURL(file);
     }
 
+    /* Backup & Restore */
+    function setBackupStatus(text, isErr) {
+      const el = document.getElementById('backupStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('err', Boolean(isErr));
+    }
+
+    function exportBackup() {
+      try {
+        const payload = {
+          app: 'Steadily',
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          data: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `steadily-backup-${dateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        setBackupStatus('Backup file saved. Check your Files / Downloads.');
+      } catch {
+        setBackupStatus('Could not create backup file.', true);
+      }
+    }
+
+    function triggerRestore() {
+      const input = document.getElementById('restoreInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleRestore(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const candidate = parsed && parsed.data ? parsed.data : parsed;
+          if (!candidate || !Array.isArray(candidate.tasks) || !Array.isArray(candidate.goals)) {
+            setBackupStatus('That file is not a valid Steadily backup.', true);
+            return;
+          }
+          if (!confirm('Restore this backup? This replaces the data currently on this iPhone.')) return;
+          state = normalizeState(candidate);
+          state.profile.onboarded = true;
+          save();
+          render();
+          openProfile();
+          setBackupStatus('Backup restored successfully.');
+        } catch {
+          setBackupStatus('Could not read that backup file.', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* Onboarding */
     function renderOnboarding() {
       document.getElementById('onboarding').classList.add('open');
       document.getElementById('obDots').innerHTML = [0, 1, 2]
@@ -990,7 +1433,6 @@
       render();
     }
 
-    // Register offline cache
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
