@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,6 +27,9 @@
       --yellow-soft: rgba(250, 204, 21, 0.14);
       --yellow-border: rgba(250, 204, 21, 0.32);
       --on-yellow: #0A0A0A;
+      --miss-bg: #2A1414;
+      --miss-border: rgba(248, 113, 113, 0.5);
+      --danger: #F87171;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -111,6 +115,7 @@
       align-items: flex-end;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 10px;
     }
     .progress-label { font-size: 15px; font-weight: 600; }
     .progress-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
@@ -120,6 +125,7 @@
       color: var(--yellow);
       line-height: 1;
       letter-spacing: -1.5px;
+      flex-shrink: 0;
     }
     .track {
       width: 100%;
@@ -143,12 +149,7 @@
       gap: 10px;
       margin-top: 12px;
     }
-    .gentle-msg {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.35;
-      flex: 1;
-    }
+    .gentle-msg { font-size: 13px; color: var(--muted); line-height: 1.35; flex: 1; }
     .gentle-msg.done { color: var(--yellow); font-weight: 600; }
     .rest-btn {
       background: var(--surface);
@@ -168,12 +169,8 @@
     }
 
     /* Streaks Row */
-    .streak-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .streak-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .streak-row.tri { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .streak-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -183,6 +180,15 @@
       align-items: center;
       justify-content: space-between;
     }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .mini-stat-val { font-size: 18px; font-weight: 700; color: var(--yellow); }
+    .mini-stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
     .streak-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .streak-sub { font-size: 10.5px; color: var(--dim); margin-top: 2px; }
     .streak-val { font-size: 22px; font-weight: 700; color: var(--yellow); letter-spacing: -0.5px; }
@@ -196,58 +202,16 @@
       padding: 14px 16px 12px;
       margin-bottom: 16px;
     }
-    .week-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .week-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
     .week-avg { color: var(--yellow); }
-    .week-bars {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      align-items: end;
-    }
-    .week-col {
-      background: none;
-      border: none;
-      padding: 2px 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .bar-track {
-      width: 10px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
+    .week-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; }
+    .week-col { background: none; border: none; padding: 2px 0 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .bar-track { width: 10px; height: 36px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: flex-end; overflow: hidden; }
     .week-col.rest .bar-track { border-color: var(--yellow-border); border-style: dashed; }
     .week-col.active .bar-track { border-color: var(--yellow); }
-    .bar-fill {
-      width: 100%;
-      background: #A18A22;
-      border-radius: 999px;
-      transition: height 0.25s ease;
-    }
+    .bar-fill { width: 100%; background: #A18A22; border-radius: 999px; transition: height 0.25s ease; }
     .bar-fill.full { background: var(--yellow); }
-    .week-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      padding-bottom: 2px;
-      border-bottom: 2px solid transparent;
-    }
+    .week-label { font-size: 11px; font-weight: 600; color: var(--muted); padding-bottom: 2px; border-bottom: 2px solid transparent; }
     .week-col.today .week-label { color: var(--text); }
     .week-col.active .week-label { color: var(--yellow); border-bottom-color: var(--yellow); }
 
@@ -267,12 +231,7 @@
     }
 
     /* Sections & Buttons */
-    .section-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 6px 0 12px;
-    }
+    .section-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; gap: 8px; }
     .section-title { font-size: 17px; font-weight: 600; }
     .add-pill {
       background: var(--yellow);
@@ -283,6 +242,7 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Task Rows */
@@ -313,20 +273,17 @@
       flex-shrink: 0;
     }
     .task-row.done .check { background: var(--yellow); }
-
     .task-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .prio-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .prio-dot.high { background: var(--yellow); }
     .prio-dot.normal { background: #8E8E93; }
     .prio-dot.easy { background: transparent; border: 1.5px solid var(--dim); }
     .task-row.done .prio-dot { opacity: 0.4; }
-
     .task-title { font-size: 15px; font-weight: 500; word-break: break-word; }
     .task-row.done .task-title { color: var(--dim); text-decoration: line-through; }
     .task-note { font-size: 12px; color: #A1A1AA; margin-top: 3px; line-height: 1.35; word-break: break-word; }
     .task-row.done .task-note { color: var(--dim); }
     .task-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-
     .row-actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; margin-top: -1px; }
     .icon-btn {
       background: none;
@@ -364,6 +321,190 @@
     .goal-link.subtle { color: var(--muted); }
     .goal-link.danger { color: var(--dim); }
 
+    /* Challenge Sub-nav */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .sub-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--yellow);
+      color: var(--on-yellow);
+      font-weight: 700;
+    }
+
+    /* Challenge Hero Dashboard */
+    .ch-hero {
+      background: linear-gradient(160deg, #19170D 0%, #141414 58%);
+      border: 1px solid var(--yellow-border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .ch-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--yellow);
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ch-title { font-size: 20px; font-weight: 700; margin-top: 9px; letter-spacing: -0.3px; }
+    .ch-target { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .ch-countdown {
+      margin: 14px 0 12px;
+      background: rgba(10, 10, 10, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cd-time {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+    .cd-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* Challenge Heatmap Grid */
+    .ch-heatmap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .ch-day-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--dim);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ch-day-box.done { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+    .ch-day-box.partial { background: #7D6812; border-color: #A18A22; color: #F5F5F5; }
+    .ch-day-box.miss { background: var(--miss-bg); border-color: var(--miss-border); color: var(--danger); }
+    .ch-day-box.pending { background: var(--surface); color: var(--muted); }
+    .ch-day-box.future { opacity: 0.45; cursor: default; }
+    .ch-day-box.today { box-shadow: 0 0 0 1.5px var(--yellow); }
+    .ch-day-box.sel { outline: 2px solid var(--text); outline-offset: 1px; }
+
+    /* Template Cards */
+    .tpl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tpl-tasks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tpl-tag {
+      font-size: 11px;
+      color: #D4D4D8;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    /* Badges & XP */
+    .xp-card {
+      background: linear-gradient(160deg, #1A170C 0%, #141414 60%);
+      border: 1px solid var(--yellow-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .badge-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0.55;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      border-color: var(--yellow-border);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--card));
+    }
+    .badge-ico { font-size: 20px; margin-bottom: 2px; }
+    .badge-name { font-size: 13.5px; font-weight: 700; }
+    .badge-desc { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .badge-xp { font-size: 10.5px; color: var(--yellow); font-weight: 700; margin-top: 3px; }
+
+    /* Social Leaderboard */
+    .friend-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .friend-row.me { border-color: var(--yellow-border); background: rgba(250, 204, 21, 0.06); }
+    .friend-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-badge.ongoing { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-soft); }
+    .status-badge.completed { color: var(--on-yellow); background: var(--yellow); border-color: var(--yellow); }
+    .status-badge.failed { color: var(--danger); border-color: var(--miss-border); background: var(--miss-bg); }
+
     /* Year Heatmap */
     .heatmap-card {
       background: var(--card);
@@ -372,36 +513,10 @@
       padding: 15px 16px;
       margin-bottom: 14px;
     }
-    .heatmap-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .heatmap-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
-    .heatmap-grid {
-      display: grid;
-      grid-template-rows: repeat(7, 10px);
-      grid-auto-flow: column;
-      grid-auto-columns: 10px;
-      gap: 3px;
-      width: max-content;
-    }
-    .hm-cell {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      background: #1C1C1C;
-    }
+    .heatmap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+    .heatmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .heatmap-grid { display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column; grid-auto-columns: 10px; gap: 3px; width: max-content; }
+    .hm-cell { width: 10px; height: 10px; border-radius: 2px; border: none; padding: 0; cursor: pointer; background: #1C1C1C; }
     .hm-cell.l1 { background: #4A3E0C; }
     .hm-cell.l2 { background: #7D6812; }
     .hm-cell.l3 { background: #C2A41A; }
@@ -409,14 +524,7 @@
     .hm-cell.rest { background: #1C1C1C; outline: 1px dashed rgba(250, 204, 21, 0.7); outline-offset: -1px; }
     .hm-cell.sel { outline: 1.5px solid #F5F5F5; outline-offset: 0.5px; }
     .hm-cell.future { background: transparent; cursor: default; }
-    .heatmap-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .heatmap-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 11px; color: var(--muted); }
     .hm-legend { display: flex; align-items: center; gap: 3px; }
     .hm-swatch { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 
@@ -428,24 +536,8 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .cal-nav {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: none;
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
+    .cal-nav { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: none; color: var(--text); font-size: 18px; cursor: pointer; }
     .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
     .cal-week div { font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 8px; }
     .cal-day {
@@ -466,16 +558,7 @@
     .cal-day.today { border-color: var(--yellow-border); color: var(--yellow); font-weight: 700; }
     .cal-day.selected { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
-    .cal-legend {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .cal-legend { display: flex; justify-content: center; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 5px; }
 
     /* Bottom Tabs */
@@ -483,7 +566,7 @@
       display: flex;
       border-top: 1px solid var(--border);
       background: var(--bg);
-      padding: 10px 8px calc(12px + env(safe-area-inset-bottom));
+      padding: 10px 4px calc(12px + env(safe-area-inset-bottom));
       flex-shrink: 0;
     }
     .tab-btn {
@@ -495,12 +578,12 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .tab-btn.active { color: var(--yellow); }
-    .tab-btn span.ico { font-size: 19px; line-height: 1; }
+    .tab-btn span.ico { font-size: 18px; line-height: 1; }
 
     .empty {
       background: var(--card);
@@ -512,14 +595,7 @@
       font-size: 14px;
       line-height: 1.45;
     }
-    .prio-hint {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 14px;
-      font-size: 11.5px;
-      color: var(--dim);
-    }
+    .prio-hint { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 11.5px; color: var(--dim); }
     .prio-hint span { display: inline-flex; align-items: center; gap: 5px; }
 
     /* Modals */
@@ -544,14 +620,7 @@
       border-radius: 24px 24px 0 0;
       padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
     }
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 18px;
-      font-weight: 700;
-    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 18px; font-weight: 700; }
     .sheet-close { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
     .field-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 7px; display: block; }
     .input {
@@ -559,60 +628,56 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 12px 13px;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       margin-bottom: 12px;
       outline: none;
       font-family: inherit;
     }
     .input:focus { border-color: var(--yellow); }
-    .seg { display: flex; gap: 8px; margin-bottom: 14px; }
+    .seg { display: flex; gap: 7px; margin-bottom: 14px; }
     .seg button {
       flex: 1;
-      padding: 10px 8px;
+      padding: 9px 6px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
     .seg button.active { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .chip {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
     .chip.active { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
     .primary-btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border-radius: 14px;
       border: none;
       background: var(--yellow);
       color: var(--on-yellow);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .section-box {
-      border-top: 1px solid var(--border);
-      margin-top: 14px;
-      padding-top: 14px;
-    }
-    .btn-row { display: flex; gap: 10px; margin-top: 8px; }
+    .section-box { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
     .secondary-btn {
       flex: 1;
       padding: 11px 10px;
@@ -620,17 +685,14 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .secondary-btn.accent {
-      border-color: var(--yellow-border);
-      color: var(--yellow);
-      background: var(--yellow-soft);
-    }
-    .status-msg { font-size: 12px; margin-top: 8px; color: var(--yellow); min-height: 15px; }
-    .status-msg.err { color: #F87171; }
+    .secondary-btn.accent { border-color: var(--yellow-border); color: var(--yellow); background: var(--yellow-soft); }
+    .secondary-btn.danger { border-color: var(--miss-border); color: var(--danger); background: var(--miss-bg); }
+    .status-msg { font-size: 12px; margin-top: 8px; color: var(--yellow); min-height: 15px; line-height: 1.35; }
+    .status-msg.err { color: var(--danger); }
     .info-box {
       background: var(--yellow-soft);
       border: 1px solid var(--yellow-border);
@@ -641,6 +703,25 @@
       color: var(--text);
       margin-top: 12px;
     }
+    .draft-task-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .draft-task-row .input { margin-bottom: 0; flex: 1; padding: 10px 12px; font-size: 14px; }
+    .draft-rm {
+      width: 34px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Focus Timer Full-Screen Overlay */
     .focus-screen {
@@ -657,34 +738,14 @@
       margin: 0 auto;
     }
     .focus-screen.open { display: flex; }
-    .focus-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .focus-top { width: 100%; display: flex; justify-content: space-between; align-items: center; }
     .focus-center { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
     .focus-task { font-size: 21px; font-weight: 700; text-align: center; max-width: 320px; }
     .focus-note { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: -10px; max-width: 300px; }
     .ring-wrap { position: relative; width: 244px; height: 244px; display: flex; align-items: center; justify-content: center; }
     .ring-wrap svg { transform: rotate(-90deg); }
-    .timer-text {
-      position: absolute;
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-    .timer-sub {
-      position: absolute;
-      top: 158px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--yellow);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+    .timer-text { position: absolute; font-size: 48px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; color: var(--text); }
+    .timer-sub { position: absolute; top: 158px; font-size: 12px; font-weight: 600; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; }
     .focus-controls { width: 100%; display: flex; flex-direction: column; gap: 10px; }
 
     /* Lock Screen */
@@ -701,44 +762,17 @@
     }
     .lock-screen.open { display: flex; }
     .lock-inner { width: 100%; max-width: 310px; display: flex; flex-direction: column; align-items: center; }
-    .lock-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--yellow-soft);
-      border: 1px solid var(--yellow-border);
-      color: var(--yellow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 16px;
-    }
+    .lock-badge { width: 56px; height: 56px; border-radius: 50%; background: var(--yellow-soft); border: 1px solid var(--yellow-border); color: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
     .lock-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
     .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; text-align: center; }
     .pin-dots { display: flex; gap: 16px; margin-bottom: 26px; }
     .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--yellow); background: transparent; transition: 0.12s; }
     .pin-dot.filled { background: var(--yellow); }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 74px);
-      gap: 14px;
-      justify-content: center;
-    }
-    .key-btn {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 25px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .keypad { display: grid; grid-template-columns: repeat(3, 74px); gap: 14px; justify-content: center; }
+    .key-btn { width: 74px; height: 74px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 25px; font-weight: 600; cursor: pointer; }
     .key-btn:active { background: var(--yellow); color: var(--on-yellow); }
     .key-btn.ghost { background: transparent; border-color: transparent; font-size: 18px; color: var(--muted); }
-    .lock-err { color: #F87171; font-size: 13px; min-height: 18px; margin-top: 14px; text-align: center; }
+    .lock-err { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 14px; text-align: center; }
 
     /* Onboarding */
     .onboarding {
@@ -758,64 +792,16 @@
     .ob-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--surface); }
     .ob-dot.active { width: 24px; background: var(--yellow); }
     .ob-body { text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .ob-badge {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: var(--on-yellow);
-      font-size: 32px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
+    .ob-badge { width: 72px; height: 72px; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
     .ob-title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; }
     .ob-sub { font-size: 15.5px; color: var(--muted); line-height: 1.5; max-width: 300px; }
     .ob-footer { display: flex; align-items: center; gap: 12px; }
     .skip-btn { background: none; border: none; color: var(--muted); font-size: 15px; font-weight: 600; padding: 14px 16px; cursor: pointer; }
-    .photo-circle {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1.5px dashed var(--yellow-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--yellow);
-      font-size: 12px;
-      font-weight: 600;
-      overflow: hidden;
-      cursor: pointer;
-      margin-bottom: 18px;
-    }
+    .photo-circle { width: 88px; height: 88px; border-radius: 50%; background: var(--card); border: 1.5px dashed var(--yellow-border); display: flex; align-items: center; justify-content: center; color: var(--yellow); font-size: 12px; font-weight: 600; overflow: hidden; cursor: pointer; margin-bottom: 18px; }
     .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-    .app-icon-preview {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: #0A0A0A;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .app-icon-inner {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--yellow);
-      color: var(--on-yellow);
-      font-size: 17px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .app-icon-preview { width: 44px; height: 44px; border-radius: 11px; background: #0A0A0A; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .app-icon-inner { width: 30px; height: 30px; border-radius: 9px; background: var(--yellow); color: var(--on-yellow); font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
   </style>
 </head>
 <body>
@@ -836,6 +822,9 @@
       </button>
       <button class="tab-btn" data-tab="goals" onclick="setTab('goals')">
         <span class="ico">⚑</span><span>Goals</span>
+      </button>
+      <button class="tab-btn" data-tab="challenges" onclick="setTab('challenges')">
+        <span class="ico">⚡</span><span>Challenges</span>
       </button>
       <button class="tab-btn" data-tab="calendar" onclick="setTab('calendar')">
         <span class="ico">▦</span><span>Calendar</span>
@@ -884,6 +873,71 @@
     </div>
   </div>
 
+  <!-- Create Challenge Sheet -->
+  <div id="challengeModal" class="overlay" onclick="closeIfBg(event,'challengeModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span id="chModalTitle">Create challenge</span>
+        <button class="sheet-close" onclick="closeModal('challengeModal')">×</button>
+      </div>
+
+      <span class="field-label">Challenge name</span>
+      <input id="chNameInput" class="input" placeholder="e.g., 30-Day Discipline Sprint" />
+
+      <span class="field-label">Target outcome / level</span>
+      <input id="chTargetInput" class="input" placeholder="e.g., Run 5K without stopping" />
+
+      <span class="field-label">Category</span>
+      <div id="chCatChips" class="chips"></div>
+
+      <span class="field-label">Duration</span>
+      <div id="chDurChips" class="chips"></div>
+
+      <div class="two-col">
+        <div>
+          <span class="field-label">Start date</span>
+          <input id="chStartInput" type="date" class="input" onchange="syncEndFromDuration()" />
+        </div>
+        <div>
+          <span class="field-label">Target end date</span>
+          <input id="chEndInput" type="date" class="input" onchange="syncDurationFromEnd()" />
+        </div>
+      </div>
+
+      <div id="chGoalLinkWrap"></div>
+
+      <span class="field-label">Daily tasks (every day of challenge)</span>
+      <div id="chDraftTasks"></div>
+      <button class="secondary-btn" style="width:100%;margin-bottom:14px" onclick="addDraftChTask()">+ Add another daily task</button>
+
+      <div id="chFormErr" class="status-msg err" style="margin-bottom:6px;margin-top:0"></div>
+      <button class="primary-btn" onclick="saveChallenge()">Start challenge</button>
+    </div>
+  </div>
+
+  <!-- Social / Friend Compare Sheet -->
+  <div id="socialModal" class="overlay" onclick="closeIfBg(event,'socialModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span>Challenge with Friends</span>
+        <button class="sheet-close" onclick="closeModal('socialModal')">×</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.4;margin-bottom:12px">
+        100% offline — share your progress code via WhatsApp or SMS, and paste a friend's code to compare side by side.
+      </div>
+      <span class="field-label">Your progress code</span>
+      <input id="myShareCode" class="input" readonly style="font-size:11.5px;margin-bottom:8px" />
+      <button class="secondary-btn accent" style="width:100%" onclick="copyShareCode()">Copy my code</button>
+
+      <div class="section-box">
+        <span class="field-label">Paste a friend's code</span>
+        <input id="friendCodeInput" class="input" placeholder="Paste STEADILY1:... code here" style="font-size:12.5px" />
+        <button class="primary-btn" onclick="importFriendCode()">Add / update friend</button>
+      </div>
+      <div id="socialMsg" class="status-msg"></div>
+    </div>
+  </div>
+
   <!-- Profile, Lock, Backup & Icon Sheet -->
   <div id="profileModal" class="overlay" onclick="closeIfBg(event,'profileModal')">
     <div class="sheet">
@@ -903,7 +957,6 @@
         </div>
       </div>
 
-      <!-- Privacy Lock -->
       <div class="section-box">
         <span class="field-label">Privacy Lock (offline)</span>
         <div id="lockStatusText" style="font-size:12.5px;color:var(--muted);line-height:1.4"></div>
@@ -911,7 +964,6 @@
         <div id="lockSetupStatus" class="status-msg"></div>
       </div>
 
-      <!-- Custom App Icon -->
       <div class="section-box">
         <span class="field-label">Custom Home Screen Icon</span>
         <div style="display:flex;align-items:center;gap:12px">
@@ -925,7 +977,6 @@
         </div>
       </div>
 
-      <!-- Backup & Restore -->
       <div class="section-box">
         <span class="field-label">Backup & Restore</span>
         <div class="btn-row">
@@ -936,7 +987,7 @@
       </div>
 
       <div class="info-box">
-        <strong>100% offline.</strong> Your data, streaks, and lock stay strictly on this iPhone — zero tracking, zero servers.
+        <strong>100% offline.</strong> Your data, challenges, streaks, badges, and lock stay strictly on this iPhone — zero tracking, zero servers.
       </div>
     </div>
   </div>
@@ -1026,9 +1077,84 @@
     const PRIO_ORDER = { high: 0, normal: 1, easy: 2 };
     const PRIO_LABEL = { high: 'High', normal: 'Normal', easy: 'Easy' };
     const RING_CIRC = 2 * Math.PI * 108;
+    const CH_DURATIONS = [7, 21, 30, 60, 90];
+    const CH_CATEGORIES = ['Fitness', 'Discipline', 'Studying', 'Reading', 'Productivity', 'Business Learning', 'Self-Improvement'];
+
+    const CH_TEMPLATES = [
+      {
+        id: 'tpl-fitness',
+        category: 'Fitness',
+        name: '21-Day Move & Strength',
+        duration: 21,
+        target: 'Build consistent daily strength and stamina',
+        tasks: ['30 min workout or brisk walk', '10 min stretching', 'Drink 2.5L water'],
+      },
+      {
+        id: 'tpl-discipline',
+        category: 'Discipline',
+        name: '7-Day Discipline Reset',
+        duration: 7,
+        target: 'Reset habits and keep every promise to yourself',
+        tasks: ['Wake up on time (no snooze)', 'No junk scroll first hour', 'Plan tomorrow before bed'],
+      },
+      {
+        id: 'tpl-study',
+        category: 'Studying',
+        name: '30-Day Deep Study',
+        duration: 30,
+        target: 'Master core topics with distraction-free focus',
+        tasks: ['2x 25 min deep study blocks', 'Active recall notes (10 min)', 'Review weak spots'],
+      },
+      {
+        id: 'tpl-reading',
+        category: 'Reading',
+        name: '30-Day Page Turner',
+        duration: 30,
+        target: 'Finish 1–2 meaningful books effortlessly',
+        tasks: ['Read 20 pages', 'Write 1 key takeaway'],
+      },
+      {
+        id: 'tpl-prod',
+        category: 'Productivity',
+        name: '21-Day Zero-Drift Focus',
+        duration: 21,
+        target: 'Finish what actually matters before noon',
+        tasks: ['Pick 1 top priority task', '90 min phone-free work', 'Evening 3-min desk reset'],
+      },
+      {
+        id: 'tpl-biz',
+        category: 'Business Learning',
+        name: '60-Day Founder Sprint',
+        duration: 60,
+        target: 'Build real skills in sales, product & finance',
+        tasks: ['Study 1 business concept (30 min)', 'Write 1 actionable idea', 'Ship or practice 1 small step'],
+      },
+      {
+        id: 'tpl-self',
+        category: 'Self-Improvement',
+        name: '90-Day Level Up',
+        duration: 90,
+        target: 'Step into a calmer, stronger, sharper version of you',
+        tasks: ['20 min movement', '20 min learning or reading', '5 min quiet reflection', 'Sleep on schedule'],
+      },
+    ];
+
+    const LEVELS = [
+      { level: 1, name: 'Starter', minXp: 0 },
+      { level: 2, name: 'Steady', minXp: 200 },
+      { level: 3, name: 'Builder', minXp: 550 },
+      { level: 4, name: 'Consistent', minXp: 1100 },
+      { level: 5, name: 'Focused', minXp: 1900 },
+      { level: 6, name: 'Unstoppable', minXp: 3000 },
+    ];
 
     function dateKey(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function fromKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
     }
 
     function shiftKey(offset, baseKey) {
@@ -1037,9 +1163,11 @@
       return dateKey(d);
     }
 
-    function fromKey(key) {
-      const [y, m, d] = key.split('-').map(Number);
-      return new Date(y, m - 1, d);
+    // DST-safe integer day difference (b - a)
+    function diffDays(aKey, bKey) {
+      const [y1, m1, d1] = aKey.split('-').map(Number);
+      const [y2, m2, d2] = bKey.split('-').map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
     }
 
     function emptyState() {
@@ -1053,6 +1181,43 @@
         goals: [],
         tasks: [],
         restDates: [],
+        challenges: [],
+      };
+    }
+
+    function normalizeChallenge(c) {
+      if (!c || !c.id || !c.name) return null;
+      const startDate = typeof c.startDate === 'string' ? c.startDate : dateKey();
+      const duration = Math.max(1, Number(c.duration) || 30);
+      const endDate = typeof c.endDate === 'string' ? c.endDate : shiftKey(duration - 1, startDate);
+      const dailyTasks = Array.isArray(c.dailyTasks)
+        ? c.dailyTasks.filter((t) => t && t.id && t.title).map((t) => ({
+            id: String(t.id),
+            title: String(t.title),
+            completedDates: Array.isArray(t.completedDates) ? t.completedDates.filter((d) => typeof d === 'string') : [],
+          }))
+        : [];
+      const friends = Array.isArray(c.friends)
+        ? c.friends.filter((f) => f && f.name).map((f) => ({
+            name: String(f.name),
+            pct: Math.max(0, Math.min(100, Number(f.pct) || 0)),
+            streak: Math.max(0, Number(f.streak) || 0),
+            doneDays: Math.max(0, Number(f.doneDays) || 0),
+            updatedAt: typeof f.updatedAt === 'string' ? f.updatedAt : dateKey(),
+          }))
+        : [];
+      return {
+        id: String(c.id),
+        name: String(c.name),
+        category: typeof c.category === 'string' ? c.category : 'Self-Improvement',
+        target: typeof c.target === 'string' ? c.target : '',
+        goalId: c.goalId ? String(c.goalId) : null,
+        duration: Math.max(1, diffDays(startDate, endDate) + 1),
+        startDate,
+        endDate,
+        status: ['ongoing', 'completed', 'failed'].includes(c.status) ? c.status : 'ongoing',
+        dailyTasks,
+        friends,
       };
     }
 
@@ -1091,6 +1256,7 @@
             }))
           : [],
         restDates: Array.isArray(src.restDates) ? src.restDates.filter((d) => typeof d === 'string') : [],
+        challenges: Array.isArray(src.challenges) ? src.challenges.map(normalizeChallenge).filter(Boolean) : [],
       };
     }
 
@@ -1120,6 +1286,11 @@
       return fromKey(key).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
+    function shortDate(key) {
+      return fromKey(key).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    /* Existing Daily Tasks & Goals Logic (Untouched) */
     function tasksFor(key) {
       return state.tasks
         .filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key))
@@ -1127,9 +1298,7 @@
         .sort((a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1));
     }
 
-    function isRestDay(key) {
-      return state.restDates.includes(key);
-    }
+    function isRestDay(key) { return state.restDates.includes(key); }
 
     function statsFor(key) {
       const active = tasksFor(key);
@@ -1153,20 +1322,13 @@
 
     function computeStreaks() {
       const today = dateKey();
-
-      // Current streak: if today isn't complete yet, start checking from yesterday
       let current = 0;
       let cursor = isDayKept(today) ? today : shiftKey(-1, today);
       for (let i = 0; i < 730; i++) {
-        if (isDayKept(cursor)) {
-          current++;
-          cursor = shiftKey(-1, cursor);
-        } else {
-          break;
-        }
+        if (isDayKept(cursor)) { current++; cursor = shiftKey(-1, cursor); }
+        else break;
       }
 
-      // Best streak from earliest recorded date up to today
       const candidates = [today];
       state.tasks.forEach((t) => {
         if (t.createdDate) candidates.push(t.createdDate);
@@ -1180,24 +1342,167 @@
       const minFloor = shiftKey(-365, today);
       if (start < minFloor) start = minFloor;
 
-      let best = 0;
-      let run = 0;
-      let scan = start;
+      let best = 0, run = 0, scan = start;
       for (let i = 0; i < 400; i++) {
-        if (isDayKept(scan)) {
-          run++;
-          if (run > best) best = run;
-        } else {
-          run = 0;
-        }
+        if (isDayKept(scan)) { run++; if (run > best) best = run; }
+        else run = 0;
         if (scan >= today) break;
         scan = shiftKey(1, scan);
       }
-
       return { current, best };
     }
 
-    /* Secure-ish offline hash (SHA-256 via Web Crypto on HTTPS) */
+    /* Challenge Stats, Streaks, Rewards & XP */
+    function getChallengeDayStats(ch, key) {
+      const total = ch.dailyTasks.length;
+      const done = ch.dailyTasks.filter((t) => t.completedDates.includes(key)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { total, done, remaining: total - done, pct };
+    }
+
+    function getChallengeMetrics(ch) {
+      const today = dateKey();
+      const totalDays = Math.max(1, diffDays(ch.startDate, ch.endDate) + 1);
+      const elapsedRaw = diffDays(ch.startDate, today) + 1;
+      const dayNumber = Math.max(0, Math.min(totalDays, elapsedRaw));
+      const remainingDays = Math.max(0, diffDays(today, ch.endDate));
+      const started = today >= ch.startDate;
+      const ended = today > ch.endDate;
+
+      let totalPossible = 0;
+      let totalDone = 0;
+      let fullDays = 0;
+      let missedDays = 0;
+      let bestStreak = 0;
+      let run = 0;
+
+      const dayList = [];
+      for (let i = 0; i < totalDays; i++) {
+        const k = shiftKey(i, ch.startDate);
+        const ds = getChallengeDayStats(ch, k);
+        const isPast = k < today;
+        const isToday = k === today;
+        const isFuture = k > today;
+
+        totalPossible += ds.total;
+        totalDone += ds.done;
+
+        let stateCls = 'pending';
+        if (ds.total > 0 && ds.done === ds.total) {
+          stateCls = 'done';
+          fullDays++;
+          if (k <= today) { run++; if (run > bestStreak) bestStreak = run; }
+        } else if (ds.done > 0) {
+          stateCls = 'partial';
+          if (k <= today) run = 0;
+        } else if (isPast) {
+          stateCls = 'miss';
+          missedDays++;
+          run = 0;
+        } else if (isFuture) {
+          stateCls = 'future';
+        }
+
+        dayList.push({ day: i + 1, key: k, isPast, isToday, isFuture, stateCls, ...ds });
+      }
+
+      // Current streak inside challenge
+      let curStreak = 0;
+      const checkCap = ended ? ch.endDate : today;
+      let sc = checkCap;
+      if (sc >= ch.startDate) {
+        const scStats = getChallengeDayStats(ch, sc);
+        if (!(scStats.total > 0 && scStats.done === scStats.total) && sc === today) {
+          sc = shiftKey(-1, today);
+        }
+        while (sc >= ch.startDate) {
+          const st = getChallengeDayStats(ch, sc);
+          if (st.total > 0 && st.done === st.total) {
+            curStreak++;
+            sc = shiftKey(-1, sc);
+          } else break;
+        }
+      }
+
+      const overallPct = totalPossible ? Math.round((totalDone / totalPossible) * 100) : 0;
+      return {
+        totalDays,
+        dayNumber,
+        remainingDays,
+        started,
+        ended,
+        totalDone,
+        totalPossible,
+        fullDays,
+        missedDays,
+        curStreak,
+        bestStreak,
+        overallPct,
+        dayList,
+      };
+    }
+
+    function autoUpdateChallengeStatuses() {
+      const today = dateKey();
+      let changed = false;
+      state.challenges.forEach((ch) => {
+        if (ch.status !== 'ongoing') return;
+        const m = getChallengeMetrics(ch);
+        if (today > ch.endDate) {
+          ch.status = m.overallPct >= 80 ? 'completed' : 'failed';
+          changed = true;
+        } else if (today === ch.endDate && m.totalDays > 0 && m.fullDays === m.totalDays) {
+          ch.status = 'completed';
+          changed = true;
+        }
+      });
+      if (changed) save();
+    }
+
+    function computeChallengeRewards() {
+      let taskChecks = 0;
+      let fullDays = 0;
+      let maxStreak = 0;
+      let completedCount = 0;
+
+      state.challenges.forEach((ch) => {
+        const m = getChallengeMetrics(ch);
+        taskChecks += m.totalDone;
+        fullDays += m.fullDays;
+        if (m.bestStreak > maxStreak) maxStreak = m.bestStreak;
+        if (ch.status === 'completed') completedCount++;
+      });
+
+      const badges = [
+        { id: 'first', ico: '✨', name: 'First Step', desc: 'Complete 1 challenge task', xp: 50, unlocked: taskChecks >= 1 },
+        { id: 'day1', ico: '☀️', name: 'Full Day', desc: 'Finish all tasks on 1 day', xp: 50, unlocked: fullDays >= 1 },
+        { id: 's3', ico: '🔥', name: '3-Day Spark', desc: 'Hit a 3-day challenge streak', xp: 75, unlocked: maxStreak >= 3 },
+        { id: 's7', ico: '⚡', name: '7-Day Habit', desc: 'Hit a 7-day challenge streak', xp: 125, unlocked: maxStreak >= 7 },
+        { id: 's21', ico: '🛡️', name: '21-Day Builder', desc: 'Hit a 21-day challenge streak', xp: 250, unlocked: maxStreak >= 21 },
+        { id: 's30', ico: '👑', name: '30-Day Iron', desc: 'Hit a 30-day challenge streak', xp: 400, unlocked: maxStreak >= 30 },
+        { id: 'fin1', ico: '🏆', name: 'Finisher', desc: 'Complete 1 full challenge', xp: 300, unlocked: completedCount >= 1 },
+        { id: 'fin3', ico: '💎', name: 'Triple Threat', desc: 'Complete 3 challenges', xp: 500, unlocked: completedCount >= 3 },
+      ];
+
+      const badgeXp = badges.reduce((s, b) => s + (b.unlocked ? b.xp : 0), 0);
+      const totalXp = taskChecks * 15 + fullDays * 25 + badgeXp;
+
+      let lvl = LEVELS[0];
+      let nextLvl = LEVELS[1];
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (totalXp >= LEVELS[i].minXp) {
+          lvl = LEVELS[i];
+          nextLvl = LEVELS[i + 1] || null;
+        }
+      }
+      const lvlPct = nextLvl
+        ? Math.min(100, Math.round(((totalXp - lvl.minXp) / (nextLvl.minXp - lvl.minXp)) * 100))
+        : 100;
+
+      return { totalXp, lvl, nextLvl, lvlPct, badges, taskChecks, fullDays, maxStreak, completedCount };
+    }
+
+    /* Hash helper */
     async function hashSecret(value) {
       const text = `steadily:${value.trim()}`;
       if (window.crypto && crypto.subtle) {
@@ -1205,15 +1510,18 @@
         return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
       }
       let h = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        h ^= text.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
       return String(h >>> 0);
     }
 
+    /* App State */
     let state = load();
+    autoUpdateChallengeStatuses();
+
     let tab = 'today';
+    let chSub = 'active';
+    let activeChallengeId = null;
+    let selectedChDate = dateKey();
     let selectedDate = dateKey();
     let calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let draftRepeat = true;
@@ -1223,26 +1531,44 @@
     let editingGoalId = null;
     let obStep = 0;
 
+    // Challenge form drafts
+    let draftChCat = 'Self-Improvement';
+    let draftChDuration = 30;
+    let draftChGoalId = null;
+    let draftChTasks = [''];
+    let countdownInterval = null;
+
     // Lock state
     let isLocked = state.profile.lock.enabled;
     let enteredPin = '';
     let hiddenAt = 0;
     let setupLockType = 'pin';
 
-    // Focus timer state
+    // Focus timer state (supports regular tasks & challenge tasks!)
     let focusTaskId = null;
+    let focusChallengeId = null;
     let focusMinutes = 25;
     let focusRemainingMs = 25 * 60 * 1000;
     let focusEndTime = null;
     let focusInterval = null;
     let focusFinished = false;
 
-    function renderAvatar(el, fallbackText) {
-      if (state.profile.photo) {
-        el.innerHTML = `<img src="${state.profile.photo}" alt="profile" />`;
-      } else {
-        el.textContent = fallbackText;
+    function getActiveChallenge() {
+      const ongoing = state.challenges.filter((c) => c.status === 'ongoing');
+      if (activeChallengeId) {
+        const found = ongoing.find((c) => c.id === activeChallengeId);
+        if (found) return found;
       }
+      if (ongoing.length) {
+        activeChallengeId = ongoing[0].id;
+        return ongoing[0];
+      }
+      return null;
+    }
+
+    function renderAvatar(el, fallbackText) {
+      if (state.profile.photo) el.innerHTML = `<img src="${state.profile.photo}" alt="profile" />`;
+      else el.textContent = fallbackText;
     }
 
     function initials() {
@@ -1251,10 +1577,14 @@
     }
 
     function renderHeader() {
-      document.getElementById('headerEyebrow').textContent = readable(selectedDate);
+      document.getElementById('headerEyebrow').textContent =
+        tab === 'challenges' ? 'Challenge mode' : readable(selectedDate);
       const suffix = state.profile.name ? `, ${state.profile.name}` : '';
       document.getElementById('headerTitle').textContent =
-        tab === 'today' ? `Keep going${suffix}` : tab === 'goals' ? 'Goals' : 'Calendar';
+        tab === 'today' ? `Keep going${suffix}`
+          : tab === 'goals' ? 'Goals'
+          : tab === 'challenges' ? 'Challenges'
+          : 'Calendar';
       renderAvatar(document.getElementById('avatarBtn'), initials());
     }
 
@@ -1262,27 +1592,21 @@
       const i = state.restDates.indexOf(key);
       if (i >= 0) state.restDates.splice(i, 1);
       else state.restDates.push(key);
-      save();
-      render();
+      save(); render();
     }
 
     function weeklySummaryHtml() {
       const today = dateKey();
       const days = [];
-      let sumPct = 0;
-      let counted = 0;
+      let sumPct = 0, counted = 0;
 
       for (let i = -6; i <= 0; i++) {
         const k = shiftKey(i);
         const st = statsFor(k);
         const label = fromKey(k).toLocaleDateString(undefined, { weekday: 'narrow' });
-        if (st.total > 0 && !st.rest) {
-          sumPct += st.percent;
-          counted++;
-        }
+        if (st.total > 0 && !st.rest) { sumPct += st.percent; counted++; }
         days.push({ k, label, pct: st.percent, total: st.total, rest: st.rest, isToday: k === today, isSel: k === selectedDate });
       }
-
       const avg = counted > 0 ? Math.round(sumPct / counted) : 0;
 
       return `
@@ -1308,25 +1632,19 @@
 
     function heatmapHtml() {
       const today = dateKey();
-      const todayDate = fromKey(today);
-      const endDow = todayDate.getDay(); // 0=Sun..6=Sat
+      const endDow = fromKey(today).getDay();
       const totalDays = 51 * 7 + (endDow + 1);
       const startKey = shiftKey(-(totalDays - 1), today);
 
-      let cells = '';
-      let activeDays = 0;
-      let cursor = startKey;
-
+      let cells = '', activeDays = 0, cursor = startKey;
       for (let i = 0; i < 52 * 7; i++) {
         if (cursor > today) {
           cells += `<span class="hm-cell future"></span>`;
         } else {
           const st = statsFor(cursor);
           let cls = '';
-          if (st.rest) {
-            cls = 'rest';
-            activeDays++;
-          } else if (st.total > 0 && st.done > 0) {
+          if (st.rest) { cls = 'rest'; activeDays++; }
+          else if (st.total > 0 && st.done > 0) {
             activeDays++;
             cls = st.percent === 100 ? 'l4' : st.percent >= 70 ? 'l3' : st.percent >= 40 ? 'l2' : 'l1';
           }
@@ -1337,11 +1655,9 @@
       }
 
       const selSt = statsFor(selectedDate);
-      const selSummary = selSt.rest
-        ? `${readable(selectedDate)} · Rest day`
-        : selSt.total > 0
-          ? `${readable(selectedDate)} · ${selSt.percent}%`
-          : `${readable(selectedDate)} · No tasks`;
+      const selSummary = selSt.rest ? `${readable(selectedDate)} · Rest day`
+        : selSt.total > 0 ? `${readable(selectedDate)} · ${selSt.percent}%`
+        : `${readable(selectedDate)} · No tasks`;
 
       return `
         <div class="heatmap-card">
@@ -1378,11 +1694,7 @@
       const done = t.completedDates.includes(key);
       const goal = state.goals.find((g) => g.id === t.goalId);
       const prio = t.priority || 'normal';
-      const meta = [
-        goal ? goal.title : '',
-        t.repeatDaily ? 'Daily' : '',
-        prio !== 'normal' ? PRIO_LABEL[prio] : '',
-      ].filter(Boolean).join(' · ');
+      const meta = [goal ? goal.title : '', t.repeatDaily ? 'Daily' : '', prio !== 'normal' ? PRIO_LABEL[prio] : ''].filter(Boolean).join(' · ');
 
       return `
         <div class="task-row ${done ? 'done' : ''}" onclick="toggleTask('${t.id}','${key}')">
@@ -1396,14 +1708,329 @@
             ${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}
           </div>
           <div class="row-actions">
-            ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}')">▶</button>` : ''}
+            ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}',null)">▶</button>` : ''}
             <button class="icon-btn" title="Edit task" onclick="event.stopPropagation();openTaskModal(null,'${t.id}')">✎</button>
             <button class="icon-btn del" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
           </div>
         </div>`;
     }
 
+    /* Countdown Timer for Challenge Dashboard */
+    function stopCountdown() {
+      if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    }
+
+    function updateCountdownEl() {
+      const el = document.getElementById('chCountdownVal');
+      const subEl = document.getElementById('chCountdownLbl');
+      const ch = getActiveChallenge();
+      if (!el || !ch) { stopCountdown(); return; }
+
+      const now = new Date();
+      const [ey, em, ed] = ch.endDate.split('-').map(Number);
+      const endMs = new Date(ey, em - 1, ed, 23, 59, 59).getTime();
+      const [sy, sm, sd] = ch.startDate.split('-').map(Number);
+      const startMs = new Date(sy, sm - 1, sd, 0, 0, 0).getTime();
+
+      if (now.getTime() < startMs) {
+        const diff = startMs - now.getTime();
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+        if (subEl) subEl.textContent = `Starts ${shortDate(ch.startDate)}`;
+        return;
+      }
+
+      const diff = Math.max(0, endMs - now.getTime());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      if (subEl) subEl.textContent = diff > 0 ? `Until ${shortDate(ch.endDate)}` : 'Final moments';
+    }
+
+    function renderChallengesTab() {
+      const ongoing = state.challenges.filter((c) => c.status === 'ongoing');
+      const completed = state.challenges.filter((c) => c.status === 'completed');
+      const failed = state.challenges.filter((c) => c.status === 'failed');
+      const rewards = computeChallengeRewards();
+
+      const nav = `
+        <div class="sub-tabs">
+          <button class="sub-tab ${chSub === 'active' ? 'active' : ''}" onclick="setChSub('active')">Active${ongoing.length ? ` (${ongoing.length})` : ''}</button>
+          <button class="sub-tab ${chSub === 'explore' ? 'active' : ''}" onclick="setChSub('explore')">Explore</button>
+          <button class="sub-tab ${chSub === 'history' ? 'active' : ''}" onclick="setChSub('history')">History</button>
+          <button class="sub-tab ${chSub === 'awards' ? 'active' : ''}" onclick="setChSub('awards')">Awards</button>
+        </div>`;
+
+      if (chSub === 'active') {
+        const ch = getActiveChallenge();
+        if (!ch) {
+          return `${nav}
+            <div class="progress-card" style="text-align:center;padding:28px 20px">
+              <div style="font-size:32px;margin-bottom:8px">⚡</div>
+              <div style="font-size:18px;font-weight:700;margin-bottom:6px">No active challenge</div>
+              <div style="font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:18px">
+                Pick a 7, 21, 30, 60, or 90-day challenge — set a target date and check off daily tasks to reach that level.
+              </div>
+              <button class="primary-btn" style="margin-bottom:10px" onclick="openChallengeModal(null)">+ Create custom challenge</button>
+              <button class="secondary-btn accent" style="width:100%" onclick="setChSub('explore')">Browse pre-built challenges</button>
+            </div>`;
+        }
+
+        const m = getChallengeMetrics(ch);
+        const today = dateKey();
+        if (selectedChDate < ch.startDate || selectedChDate > ch.endDate || selectedChDate > today) {
+          selectedChDate = today < ch.startDate ? ch.startDate : today > ch.endDate ? ch.endDate : today;
+        }
+        const dayStats = getChallengeDayStats(ch, selectedChDate);
+        const linkedGoal = ch.goalId ? state.goals.find((g) => g.id === ch.goalId) : null;
+
+        const motive = !m.started
+          ? `Ready for Day 1 on ${shortDate(ch.startDate)}.`
+          : dayStats.total > 0 && dayStats.done === dayStats.total
+            ? `Day cleared! Every step compounds.`
+            : m.remainingDays === 0
+              ? `Final day — finish strong!`
+              : `You can still make it — ${dayStats.remaining} ${dayStats.remaining === 1 ? 'task' : 'tasks'} left on ${readable(selectedChDate)}.`;
+
+        const switcher = ongoing.length > 1
+          ? `<div class="chips">${ongoing.map((c) => `
+              <button class="chip ${c.id === ch.id ? 'active' : ''}" onclick="selectActiveChallenge('${c.id}')">${esc(c.name)}</button>
+            `).join('')}</div>`
+          : '';
+
+        const leaderboard = ch.friends.length
+          ? `<div class="goal-card" style="margin-top:14px">
+              <div class="section-row" style="margin:0">
+                <span style="font-size:14px;font-weight:700">Friends comparison</span>
+                <button class="goal-link" onclick="openSocialModal('${ch.id}')">+ Add / share</button>
+              </div>
+              <div class="list" style="gap:8px">
+                ${[
+                  { name: `${state.profile.name || 'You'} (You)`, pct: m.overallPct, streak: m.curStreak, doneDays: m.fullDays, me: true },
+                  ...ch.friends.map((f) => ({ ...f, me: false })),
+                ]
+                  .sort((a, b) => b.pct - a.pct || b.streak - a.streak)
+                  .map((p) => `
+                    <div class="friend-row ${p.me ? 'me' : ''}">
+                      <div class="friend-top">
+                        <strong>${esc(p.name)}</strong>
+                        <span style="color:var(--yellow);font-weight:700">${p.pct}% · ${p.streak}d</span>
+                      </div>
+                      <div class="track thin"><div class="fill" style="width:${p.pct}%"></div></div>
+                    </div>`).join('')}
+              </div>
+            </div>`
+          : '';
+
+        return `${nav}
+          <div class="section-row" style="margin-top:0">
+            <span class="section-title">Dashboard</span>
+            <button class="add-pill" onclick="openChallengeModal(null)">+ New</button>
+          </div>
+          ${switcher}
+
+          <div class="ch-hero">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="ch-cat">${esc(ch.category)}</span>
+              <span style="font-size:12px;color:var(--muted);font-weight:600">Day ${m.started ? m.dayNumber : 0} / ${m.totalDays}</span>
+            </div>
+            <div class="ch-title">${esc(ch.name)}</div>
+            ${ch.target ? `<div class="ch-target">Target: ${esc(ch.target)}</div>` : ''}
+            ${linkedGoal ? `<div class="task-meta" style="color:var(--yellow)">Linked goal: ${esc(linkedGoal.title)}</div>` : ''}
+
+            <div class="ch-countdown">
+              <div>
+                <div class="cd-lbl">Countdown to target date</div>
+                <div id="chCountdownVal" class="cd-time">--d --h --m --s</div>
+              </div>
+              <div id="chCountdownLbl" class="cd-lbl" style="text-align:right">Until ${shortDate(ch.endDate)}</div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <span style="font-size:12.5px;color:var(--muted);font-weight:600">Overall completion</span>
+              <span style="font-size:18px;font-weight:700;color:var(--yellow)">${m.overallPct}%</span>
+            </div>
+            <div class="track"><div class="fill" style="width:${m.overallPct}%"></div></div>
+
+            <div class="streak-row tri" style="margin-top:12px;margin-bottom:0">
+              <div class="mini-stat">
+                <div class="mini-stat-val">${m.curStreak}d</div>
+                <div class="mini-stat-lbl">Streak</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val">${m.fullDays}</div>
+                <div class="mini-stat-lbl">Days won</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val">${m.remainingDays}d</div>
+                <div class="mini-stat-lbl">Left</div>
+              </div>
+            </div>
+            <div class="gentle-msg ${dayStats.total > 0 && dayStats.done === dayStats.total ? 'done' : ''}" style="margin-top:11px">${motive}</div>
+          </div>
+
+          <div class="section-row">
+            <div>
+              <div class="section-title">Daily check-in · ${readable(selectedChDate)}</div>
+              <div class="task-meta">${dayStats.done} of ${dayStats.total} done (${dayStats.pct}%)</div>
+            </div>
+            <button class="goal-link" onclick="openSocialModal('${ch.id}')">Friends</button>
+          </div>
+          <div class="track thin" style="margin-bottom:12px"><div class="fill" style="width:${dayStats.pct}%"></div></div>
+
+          <div class="list" style="margin-bottom:16px">
+            ${ch.dailyTasks.map((t) => {
+              const done = t.completedDates.includes(selectedChDate);
+              return `
+                <div class="task-row ${done ? 'done' : ''}" onclick="toggleChallengeTask('${ch.id}','${t.id}','${selectedChDate}')">
+                  <div class="check">${done ? '✓' : ''}</div>
+                  <div style="flex:1;min-width:0">
+                    <div class="task-title">${esc(t.title)}</div>
+                    <div class="task-meta">${done ? 'Completed (+15 XP)' : 'Tap to check in'}</div>
+                  </div>
+                  ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}','${ch.id}')">▶</button>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="cal-card" style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;font-weight:700">Challenge heatmap</span>
+              <span style="font-size:11.5px;color:var(--muted)">${m.missedDays} missed</span>
+            </div>
+            <div class="ch-heatmap">
+              ${m.dayList.map((d) => `
+                <button class="ch-day-box ${d.stateCls} ${d.isToday ? 'today' : ''} ${d.key === selectedChDate ? 'sel' : ''}"
+                  onclick="${d.isFuture ? '' : `selectedChDate='${d.key}';render()`}"
+                  title="Day ${d.day} (${d.key})">${d.day}</button>
+              `).join('')}
+            </div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="hm-swatch" style="background:var(--yellow)"></span>Done</span>
+              <span class="legend-item"><span class="hm-swatch" style="background:#7D6812"></span>Partial</span>
+              <span class="legend-item"><span class="hm-swatch" style="background:var(--miss-bg);border:1px solid var(--miss-border)"></span>Missed</span>
+              <span class="legend-item"><span class="hm-swatch" style="background:var(--surface);border:1px solid var(--border)"></span>Pending</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="secondary-btn" onclick="openSocialModal('${ch.id}')">Share w/ friends</button>
+            <button class="secondary-btn accent" onclick="setChallengeStatus('${ch.id}','completed')">Complete</button>
+            <button class="secondary-btn danger" onclick="setChallengeStatus('${ch.id}','failed')">End early</button>
+          </div>
+          ${leaderboard}`;
+      }
+
+      if (chSub === 'explore') {
+        return `${nav}
+          <div class="section-row" style="margin-top:0">
+            <span class="section-title">Pre-built challenges</span>
+            <button class="add-pill" onclick="openChallengeModal(null)">+ Custom</button>
+          </div>
+          <div class="list">
+            ${CH_TEMPLATES.map((tpl) => `
+              <div class="tpl-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <span class="ch-cat">${esc(tpl.category)}</span>
+                  <span style="font-size:12px;color:var(--yellow);font-weight:700">${tpl.duration} days</span>
+                </div>
+                <div>
+                  <div class="goal-title">${esc(tpl.name)}</div>
+                  <div class="goal-note">${esc(tpl.target)}</div>
+                </div>
+                <div class="tpl-tasks">
+                  ${tpl.tasks.map((t) => `<span class="tpl-tag">${esc(t)}</span>`).join('')}
+                </div>
+                <button class="secondary-btn accent" style="width:100%" onclick="openChallengeModal('${tpl.id}')">Use template</button>
+              </div>
+            `).join('')}
+          </div>`;
+      }
+
+      if (chSub === 'history') {
+        const cardHtml = (c) => {
+          const m = getChallengeMetrics(c);
+          return `
+            <div class="goal-card">
+              <div class="goal-top">
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
+                    <span class="status-badge ${c.status}">${c.status}</span>
+                    <span style="font-size:11px;color:var(--muted)">${esc(c.category)} · ${m.totalDays}d</span>
+                  </div>
+                  <div class="goal-title">${esc(c.name)}</div>
+                  <div class="goal-note">${shortDate(c.startDate)} → ${shortDate(c.endDate)} · Best streak ${m.bestStreak}d</div>
+                </div>
+                <div class="goal-pct">${m.overallPct}%</div>
+              </div>
+              <div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div>
+              <div class="goal-footer">
+                <span>${m.fullDays}/${m.totalDays} days won</span>
+                <div class="goal-actions">
+                  ${c.status === 'ongoing'
+                    ? `<button class="goal-link" onclick="selectActiveChallenge('${c.id}');setChSub('active')">Open</button>`
+                    : `<button class="goal-link" onclick="restartChallenge('${c.id}')">Restart</button>`}
+                  <button class="goal-link danger" onclick="deleteChallenge('${c.id}')">Delete</button>
+                </div>
+              </div>
+            </div>`;
+        };
+
+        const group = (title, items) => items.length
+          ? `<div class="section-row" style="margin-top:12px"><span class="section-title">${title} (${items.length})</span></div>
+             <div class="list">${items.map(cardHtml).join('')}</div>`
+          : '';
+
+        const totalAll = state.challenges.length;
+        return `${nav}
+          ${totalAll === 0
+            ? `<div class="empty">No challenge history yet.<br/>Start a challenge from <strong>Explore</strong> or create your own.</div>`
+            : `${group('Ongoing', ongoing)}${group('Completed', completed)}${group('Failed', failed)}`}`;
+      }
+
+      // Awards sub-tab
+      const unlockedCount = rewards.badges.filter((b) => b.unlocked).length;
+      return `${nav}
+        <div class="xp-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+            <div>
+              <div class="eyebrow">Level ${rewards.lvl.level}</div>
+              <div style="font-size:22px;font-weight:700;margin-top:2px">${rewards.lvl.name}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:22px;font-weight:700;color:var(--yellow)">${rewards.totalXp} XP</div>
+              <div style="font-size:11px;color:var(--muted)">${rewards.nextLvl ? `${rewards.nextLvl.minXp - rewards.totalXp} XP to Lv.${rewards.nextLvl.level}` : 'Max level!'}</div>
+            </div>
+          </div>
+          <div class="track"><div class="fill" style="width:${rewards.lvlPct}%"></div></div>
+          <div class="streak-row tri" style="margin-top:12px;margin-bottom:0">
+            <div class="mini-stat"><div class="mini-stat-val">${rewards.taskChecks}</div><div class="mini-stat-lbl">Check-ins</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">${rewards.maxStreak}d</div><div class="mini-stat-lbl">Top streak</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">${rewards.completedCount}</div><div class="mini-stat-lbl">Won</div></div>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <span class="section-title">Badges (${unlockedCount}/${rewards.badges.length})</span>
+        </div>
+        <div class="badge-grid">
+          ${rewards.badges.map((b) => `
+            <div class="badge-card ${b.unlocked ? 'unlocked' : ''}">
+              <div class="badge-ico">${b.ico}</div>
+              <div class="badge-name">${b.name}</div>
+              <div class="badge-desc">${b.desc}</div>
+              <div class="badge-xp">${b.unlocked ? `Unlocked · +${b.xp} XP` : `Locked · +${b.xp} XP`}</div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
     function render() {
+      stopCountdown();
       renderHeader();
       document.querySelectorAll('.tab-btn').forEach((b) =>
         b.classList.toggle('active', b.dataset.tab === tab)
@@ -1414,13 +2041,29 @@
 
       if (tab === 'today') {
         const streaks = computeStreaks();
-        const gentle = st.rest
-          ? 'Rest day active — your streak is safe.'
-          : st.total === 0
-            ? 'Start small. Add one task for today.'
-            : st.remaining === 0
-              ? 'All done. Nicely paced.'
-              : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
+        const ongoingCh = state.challenges.filter((c) => c.status === 'ongoing');
+        const chStrip = ongoingCh.length
+          ? (() => {
+              const ch = getActiveChallenge();
+              const ds = getChallengeDayStats(ch, dateKey());
+              const m = getChallengeMetrics(ch);
+              return `
+                <button class="goal-card" style="width:100%;text-align:left;cursor:pointer;margin-bottom:14px;border-color:var(--yellow-border)"
+                  onclick="tab='challenges';chSub='active';render()">
+                  <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+                    <span class="eyebrow">Active challenge · Day ${m.started ? m.dayNumber : 0}/${m.totalDays}</span>
+                    <span style="font-size:12px;color:var(--yellow);font-weight:700">${ds.done}/${ds.total} today →</span>
+                  </div>
+                  <div style="font-size:15px;font-weight:600">${esc(ch.name)}</div>
+                  <div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div>
+                </button>`;
+            })()
+          : '';
+
+        const gentle = st.rest ? 'Rest day active — your streak is safe.'
+          : st.total === 0 ? 'Start small. Add one task for today.'
+          : st.remaining === 0 ? 'All done. Nicely paced.'
+          : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
 
         content.innerHTML = `
           <div class="progress-card">
@@ -1442,21 +2085,16 @@
 
           <div class="streak-row">
             <div class="streak-card">
-              <div>
-                <div class="streak-label">Current streak</div>
-                <div class="streak-sub">Never miss twice</div>
-              </div>
+              <div><div class="streak-label">Current streak</div><div class="streak-sub">Never miss twice</div></div>
               <div class="streak-val">${streaks.current}<span>d</span></div>
             </div>
             <div class="streak-card">
-              <div>
-                <div class="streak-label">Best streak</div>
-                <div class="streak-sub">All-time record</div>
-              </div>
+              <div><div class="streak-label">Best streak</div><div class="streak-sub">All-time record</div></div>
               <div class="streak-val">${streaks.best}<span>d</span></div>
             </div>
           </div>
 
+          ${chStrip}
           ${weeklySummaryHtml()}
 
           ${selectedDate !== dateKey() ? `<button class="jump-today" onclick="selectedDate=dateKey();render()">← Jump back to today</button>` : ''}
@@ -1509,6 +2147,12 @@
                   </div>`;
               }).join('')}</div>`}
         `;
+      } else if (tab === 'challenges') {
+        content.innerHTML = renderChallengesTab();
+        if (chSub === 'active' && getActiveChallenge()) {
+          updateCountdownEl();
+          countdownInterval = setInterval(updateCountdownEl, 1000);
+        }
       } else {
         const y = calCursor.getFullYear();
         const m = calCursor.getMonth();
@@ -1524,13 +2168,12 @@
           const ds = statsFor(k);
           const isSel = k === selectedDate;
           const isTod = k === today;
-          const dotColor = ds.rest
-            ? (isSel ? '#0A0A0A' : '#FACC15')
+          const dotColor = ds.rest ? (isSel ? '#0A0A0A' : '#FACC15')
             : ds.total === 0 ? 'transparent'
-              : isSel ? '#0A0A0A'
-              : ds.done === ds.total ? '#FACC15'
-              : ds.done > 0 ? '#A18A22'
-              : '#52525B';
+            : isSel ? '#0A0A0A'
+            : ds.done === ds.total ? '#FACC15'
+            : ds.done > 0 ? '#A18A22'
+            : '#52525B';
           cells += `
             <button class="cal-day ${isTod && !isSel ? 'today' : ''} ${isSel ? 'selected' : ''}"
               onclick="selectedDate='${k}';render()">
@@ -1567,15 +2210,17 @@
             : `<div class="empty">No tasks planned on ${readable(selectedDate)}.</div>`}
         `;
 
-        // Auto-scroll heatmap to the right (most recent weeks)
         const hmScroll = document.getElementById('heatmapScroll');
         if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
       }
     }
 
     function setTab(t) { tab = t; render(); }
+    function setChSub(s) { chSub = s; render(); }
+    function selectActiveChallenge(id) { activeChallengeId = id; selectedChDate = dateKey(); render(); }
     function shiftMonth(delta) { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1); render(); }
 
+    /* Regular Tasks & Goals Actions */
     function toggleTask(id, key) {
       const t = state.tasks.find((x) => x.id === id);
       if (!t) return;
@@ -1602,16 +2247,13 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeIfBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-    /* Task Add / Edit */
     function openTaskModal(goalId, editId) {
       editingTaskId = editId || null;
       const existing = editingTaskId ? state.tasks.find((t) => t.id === editingTaskId) : null;
-
       document.getElementById('taskModalTitle').textContent = existing ? 'Edit task' : 'New task';
       document.getElementById('taskSaveBtn').textContent = existing ? 'Save changes' : 'Save task';
       document.getElementById('taskInput').value = existing ? existing.title : '';
       document.getElementById('taskNoteInput').value = existing ? (existing.note || '') : '';
-
       draftGoalId = existing ? existing.goalId : goalId;
       setPriority(existing ? (existing.priority || 'normal') : 'normal');
       setRepeat(existing ? existing.repeatDaily : true);
@@ -1650,45 +2292,27 @@
       const title = document.getElementById('taskInput').value.trim();
       if (!title) return;
       const note = document.getElementById('taskNoteInput').value.trim();
-
       if (editingTaskId) {
         const t = state.tasks.find((x) => x.id === editingTaskId);
         if (t) {
-          t.title = title;
-          t.note = note;
-          t.priority = draftPriority;
-          t.goalId = draftGoalId;
-          t.repeatDaily = draftRepeat;
-          if (draftRepeat) {
-            t.createdDate = t.createdDate || t.dueDate || selectedDate;
-            t.dueDate = undefined;
-          } else {
-            t.dueDate = t.dueDate || selectedDate;
-          }
+          t.title = title; t.note = note; t.priority = draftPriority;
+          t.goalId = draftGoalId; t.repeatDaily = draftRepeat;
+          if (draftRepeat) { t.createdDate = t.createdDate || t.dueDate || selectedDate; t.dueDate = undefined; }
+          else { t.dueDate = t.dueDate || selectedDate; }
         }
       } else {
         state.tasks.unshift({
-          id: 't-' + Date.now(),
-          goalId: draftGoalId,
-          title,
-          note,
-          priority: draftPriority,
-          repeatDaily: draftRepeat,
-          createdDate: selectedDate,
-          dueDate: draftRepeat ? undefined : selectedDate,
-          completedDates: [],
+          id: 't-' + Date.now(), goalId: draftGoalId, title, note, priority: draftPriority,
+          repeatDaily: draftRepeat, createdDate: selectedDate, dueDate: draftRepeat ? undefined : selectedDate, completedDates: [],
         });
       }
-
       editingTaskId = null;
       save(); closeModal('taskModal'); render();
     }
 
-    /* Goal Add / Edit */
     function openGoalModal(editId) {
       editingGoalId = editId || null;
       const existing = editingGoalId ? state.goals.find((g) => g.id === editingGoalId) : null;
-
       document.getElementById('goalModalTitle').textContent = existing ? 'Edit goal' : 'New goal';
       document.getElementById('goalSaveBtn').textContent = existing ? 'Save changes' : 'Create goal';
       document.getElementById('goalInput').value = existing ? existing.title : '';
@@ -1700,19 +2324,277 @@
       const title = document.getElementById('goalInput').value.trim();
       if (!title) return;
       const note = document.getElementById('goalNoteInput').value.trim();
-
       if (editingGoalId) {
         const g = state.goals.find((x) => x.id === editingGoalId);
         if (g) { g.title = title; g.note = note; }
       } else {
         state.goals.unshift({ id: 'g-' + Date.now(), title, note });
       }
-
       editingGoalId = null;
       save(); closeModal('goalModal'); render();
     }
 
-    /* Focus Timer */
+    /* Challenge Create / Check-in / Manage */
+    function openChallengeModal(templateId) {
+      const tpl = templateId ? CH_TEMPLATES.find((t) => t.id === templateId) : null;
+      document.getElementById('chModalTitle').textContent = tpl ? 'Start template' : 'Create challenge';
+      document.getElementById('chNameInput').value = tpl ? tpl.name : '';
+      document.getElementById('chTargetInput').value = tpl ? tpl.target : '';
+      draftChCat = tpl ? tpl.category : 'Self-Improvement';
+      draftChDuration = tpl ? tpl.duration : 30;
+      draftChGoalId = null;
+      draftChTasks = tpl ? tpl.tasks.slice() : ['', ''];
+
+      const start = dateKey();
+      document.getElementById('chStartInput').value = start;
+      document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start);
+      document.getElementById('chFormErr').textContent = '';
+
+      renderChModalPickers();
+      openModal('challengeModal');
+    }
+
+    function renderChModalPickers() {
+      document.getElementById('chCatChips').innerHTML = CH_CATEGORIES.map((cat) => `
+        <button class="chip ${draftChCat === cat ? 'active' : ''}" onclick="draftChCat='${cat}';renderChModalPickers()">${cat}</button>
+      `).join('');
+
+      document.getElementById('chDurChips').innerHTML = CH_DURATIONS.map((d) => `
+        <button class="chip ${draftChDuration === d ? 'active' : ''}" onclick="pickChDuration(${d})">${d} days</button>
+      `).join('');
+
+      const gWrap = document.getElementById('chGoalLinkWrap');
+      if (state.goals.length) {
+        gWrap.innerHTML = `
+          <span class="field-label">Link to existing goal (optional)</span>
+          <div class="chips">
+            <button class="chip ${draftChGoalId === null ? 'active' : ''}" onclick="draftChGoalId=null;renderChModalPickers()">None</button>
+            ${state.goals.map((g) => `
+              <button class="chip ${draftChGoalId === g.id ? 'active' : ''}" onclick="draftChGoalId='${g.id}';renderChModalPickers()">${esc(g.title)}</button>
+            `).join('')}
+          </div>`;
+      } else gWrap.innerHTML = '';
+
+      document.getElementById('chDraftTasks').innerHTML = draftChTasks.map((val, i) => `
+        <div class="draft-task-row">
+          <input class="input" value="${esc(val)}" placeholder="Daily task ${i + 1}" oninput="draftChTasks[${i}]=this.value" />
+          ${draftChTasks.length > 1 ? `<button class="draft-rm" onclick="draftChTasks.splice(${i},1);renderChModalPickers()">×</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function pickChDuration(d) {
+      draftChDuration = d;
+      syncEndFromDuration();
+      renderChModalPickers();
+    }
+
+    function syncEndFromDuration() {
+      const start = document.getElementById('chStartInput').value || dateKey();
+      document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start);
+    }
+
+    function syncDurationFromEnd() {
+      const start = document.getElementById('chStartInput').value;
+      const end = document.getElementById('chEndInput').value;
+      if (!start || !end) return;
+      const len = diffDays(start, end) + 1;
+      draftChDuration = len >= 1 ? len : 1;
+      document.querySelectorAll('#chDurChips .chip').forEach((c) => c.classList.remove('active'));
+    }
+
+    function addDraftChTask() {
+      if (draftChTasks.length >= 10) return;
+      draftChTasks.push('');
+      renderChModalPickers();
+    }
+
+    function saveChallenge() {
+      const errEl = document.getElementById('chFormErr');
+      const name = document.getElementById('chNameInput').value.trim();
+      const target = document.getElementById('chTargetInput').value.trim();
+      const startDate = document.getElementById('chStartInput').value;
+      const endDate = document.getElementById('chEndInput').value;
+      const tasks = draftChTasks.map((s) => s.trim()).filter(Boolean);
+
+      if (!name) { errEl.textContent = 'Enter a challenge name.'; return; }
+      if (!startDate || !endDate || endDate < startDate) { errEl.textContent = 'Pick a valid target end date.'; return; }
+      if (tasks.length === 0) { errEl.textContent = 'Add at least 1 daily task.'; return; }
+
+      const id = 'ch-' + Date.now();
+      const duration = diffDays(startDate, endDate) + 1;
+      state.challenges.unshift({
+        id,
+        name,
+        category: draftChCat,
+        target,
+        goalId: draftChGoalId,
+        duration,
+        startDate,
+        endDate,
+        status: 'ongoing',
+        dailyTasks: tasks.map((title, idx) => ({
+          id: `ct-${Date.now()}-${idx}`,
+          title,
+          completedDates: [],
+        })),
+        friends: [],
+      });
+
+      activeChallengeId = id;
+      selectedChDate = dateKey() < startDate ? startDate : dateKey();
+      tab = 'challenges';
+      chSub = 'active';
+      save();
+      closeModal('challengeModal');
+      render();
+    }
+
+    function toggleChallengeTask(chId, taskId, key) {
+      const ch = state.challenges.find((c) => c.id === chId);
+      if (!ch) return;
+      const t = ch.dailyTasks.find((x) => x.id === taskId);
+      if (!t) return;
+      const i = t.completedDates.indexOf(key);
+      if (i >= 0) t.completedDates.splice(i, 1);
+      else t.completedDates.push(key);
+      autoUpdateChallengeStatuses();
+      save();
+      render();
+    }
+
+    function setChallengeStatus(chId, status) {
+      const ch = state.challenges.find((c) => c.id === chId);
+      if (!ch) return;
+      const msg = status === 'completed'
+        ? 'Mark this challenge as Completed?'
+        : 'End this challenge early? It will move to Failed in History.';
+      if (!confirm(msg)) return;
+      ch.status = status;
+      save();
+      chSub = 'history';
+      render();
+    }
+
+    function restartChallenge(chId) {
+      const old = state.challenges.find((c) => c.id === chId);
+      if (!old) return;
+      const start = dateKey();
+      const id = 'ch-' + Date.now();
+      state.challenges.unshift({
+        id,
+        name: old.name,
+        category: old.category,
+        target: old.target,
+        goalId: old.goalId,
+        duration: old.duration,
+        startDate: start,
+        endDate: shiftKey(old.duration - 1, start),
+        status: 'ongoing',
+        dailyTasks: old.dailyTasks.map((t, i) => ({ id: `ct-${Date.now()}-${i}`, title: t.title, completedDates: [] })),
+        friends: [],
+      });
+      activeChallengeId = id;
+      selectedChDate = start;
+      chSub = 'active';
+      save(); render();
+    }
+
+    function deleteChallenge(chId) {
+      if (!confirm('Delete this challenge permanently?')) return;
+      state.challenges = state.challenges.filter((c) => c.id !== chId);
+      if (activeChallengeId === chId) activeChallengeId = null;
+      save(); render();
+    }
+
+    /* Offline Social Share Codes (UTF-8 safe base64) */
+    let socialChallengeId = null;
+
+    function encodeShare(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return 'STEADILY1:' + btoa(bin);
+    }
+
+    function decodeShare(code) {
+      const clean = String(code || '').trim();
+      if (!clean.startsWith('STEADILY1:')) throw new Error('Invalid');
+      const bin = atob(clean.slice(10));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function openSocialModal(chId) {
+      socialChallengeId = chId;
+      const ch = state.challenges.find((c) => c.id === chId);
+      if (!ch) return;
+      const m = getChallengeMetrics(ch);
+      const code = encodeShare({
+        n: (state.profile.name || 'Friend').slice(0, 24),
+        c: ch.name.slice(0, 40),
+        p: m.overallPct,
+        s: m.curStreak,
+        d: m.fullDays,
+        u: dateKey(),
+      });
+      document.getElementById('myShareCode').value = code;
+      document.getElementById('friendCodeInput').value = '';
+      document.getElementById('socialMsg').textContent = '';
+      document.getElementById('socialMsg').className = 'status-msg';
+      openModal('socialModal');
+    }
+
+    function copyShareCode() {
+      const input = document.getElementById('myShareCode');
+      const msg = document.getElementById('socialMsg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(() => {
+          msg.className = 'status-msg';
+          msg.textContent = 'Code copied! Paste it in WhatsApp or SMS to a friend.';
+        }).catch(() => {
+          input.select();
+          document.execCommand('copy');
+          msg.textContent = 'Code selected — tap Copy to share.';
+        });
+      } else {
+        input.select();
+        document.execCommand('copy');
+        msg.textContent = 'Code copied!';
+      }
+    }
+
+    function importFriendCode() {
+      const ch = state.challenges.find((c) => c.id === socialChallengeId);
+      const msg = document.getElementById('socialMsg');
+      if (!ch) return;
+      try {
+        const data = decodeShare(document.getElementById('friendCodeInput').value);
+        if (!data || typeof data.n !== 'string') throw new Error('bad');
+        const entry = {
+          name: data.n.slice(0, 24),
+          pct: Math.max(0, Math.min(100, Number(data.p) || 0)),
+          streak: Math.max(0, Number(data.s) || 0),
+          doneDays: Math.max(0, Number(data.d) || 0),
+          updatedAt: typeof data.u === 'string' ? data.u : dateKey(),
+        };
+        const idx = ch.friends.findIndex((f) => f.name.toLowerCase() === entry.name.toLowerCase());
+        if (idx >= 0) ch.friends[idx] = entry;
+        else ch.friends.push(entry);
+        save();
+        document.getElementById('friendCodeInput').value = '';
+        msg.className = 'status-msg';
+        msg.textContent = `Updated ${entry.name} (${entry.pct}%, ${entry.streak}d streak)!`;
+        render();
+      } catch {
+        msg.className = 'status-msg err';
+        msg.textContent = 'That does not look like a valid STEADILY1 code.';
+      }
+    }
+
+    /* Focus Timer (Shared by Regular & Challenge tasks) */
     function playGentleChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1725,19 +2607,24 @@
         osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
         gain.gain.setValueAtTime(0.08, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.95);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.95);
       } catch {}
     }
 
-    function openFocus(taskId) {
-      const task = state.tasks.find((t) => t.id === taskId);
+    function openFocus(taskId, chId) {
+      let task = null;
+      focusChallengeId = chId || null;
+      if (focusChallengeId) {
+        const ch = state.challenges.find((c) => c.id === focusChallengeId);
+        task = ch ? ch.dailyTasks.find((t) => t.id === taskId) : null;
+      } else {
+        task = state.tasks.find((t) => t.id === taskId);
+      }
       if (!task) return;
       focusTaskId = taskId;
       document.getElementById('focusTaskTitle').textContent = task.title;
-      document.getElementById('focusTaskNote').textContent = task.note || '';
+      document.getElementById('focusTaskNote').textContent = task.note || (focusChallengeId ? 'Challenge daily task' : '');
       setFocusMinutes(focusMinutes);
       document.getElementById('focusScreen').classList.add('open');
     }
@@ -1769,29 +2656,32 @@
       }
     }
 
-    function stopFocusTick() {
-      if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
-    }
+    function stopFocusTick() { if (focusInterval) { clearInterval(focusInterval); focusInterval = null; } }
 
     function tickFocus() {
       if (!focusEndTime) return;
       focusRemainingMs = Math.max(0, focusEndTime - Date.now());
       if (focusRemainingMs <= 0) {
-        focusEndTime = null;
-        focusFinished = true;
-        stopFocusTick();
-        playGentleChime();
+        focusEndTime = null; focusFinished = true;
+        stopFocusTick(); playGentleChime();
       }
       updateFocusUI();
     }
 
     function markFocusedTaskDone() {
-      if (focusTaskId) {
+      if (focusChallengeId && focusTaskId) {
+        const ch = state.challenges.find((c) => c.id === focusChallengeId);
+        const t = ch ? ch.dailyTasks.find((x) => x.id === focusTaskId) : null;
+        if (t && !t.completedDates.includes(selectedChDate)) {
+          t.completedDates.push(selectedChDate);
+          autoUpdateChallengeStatuses();
+          save(); render();
+        }
+      } else if (focusTaskId) {
         const t = state.tasks.find((x) => x.id === focusTaskId);
         if (t && !t.completedDates.includes(selectedDate)) {
           t.completedDates.push(selectedDate);
-          save();
-          render();
+          save(); render();
         }
       }
       closeFocus();
@@ -1799,64 +2689,41 @@
 
     function closeFocus() {
       stopFocusTick();
-      focusEndTime = null;
-      focusFinished = false;
+      focusEndTime = null; focusFinished = false;
+      focusChallengeId = null;
       document.getElementById('focusScreen').classList.remove('open');
     }
 
     function updateFocusUI() {
       const totalSec = Math.ceil(focusRemainingMs / 1000);
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      document.getElementById('focusTimerText').textContent = `${mins}:${secs}`;
-
+      document.getElementById('focusTimerText').textContent =
+        `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
       const totalMs = focusMinutes * 60 * 1000;
       const progress = totalMs ? 1 - focusRemainingMs / totalMs : 0;
       document.getElementById('focusRing').style.strokeDashoffset = String(RING_CIRC * (1 - progress));
-
-      const sub = focusFinished ? 'Session complete' : focusEndTime ? 'Focusing...' : focusRemainingMs < totalMs ? 'Paused' : 'Ready';
-      document.getElementById('focusTimerSub').textContent = sub;
-
-      const controls = document.getElementById('focusControls');
-      if (focusFinished) {
-        controls.innerHTML = `
-          <button class="primary-btn" onclick="markFocusedTaskDone()">Mark task done ✓</button>
-          <button class="secondary-btn" onclick="closeFocus()">Close</button>`;
-      } else {
-        controls.innerHTML = `
-          <button class="primary-btn" onclick="startPauseFocus()">${focusEndTime ? 'Pause' : focusRemainingMs < totalMs ? 'Resume' : 'Start focus'}</button>
-          <button class="secondary-btn" onclick="setFocusMinutes(${focusMinutes})">Reset</button>`;
-      }
+      document.getElementById('focusTimerSub').textContent =
+        focusFinished ? 'Session complete' : focusEndTime ? 'Focusing...' : focusRemainingMs < totalMs ? 'Paused' : 'Ready';
+      document.getElementById('focusControls').innerHTML = focusFinished
+        ? `<button class="primary-btn" onclick="markFocusedTaskDone()">Mark task done ✓</button><button class="secondary-btn" onclick="closeFocus()">Close</button>`
+        : `<button class="primary-btn" onclick="startPauseFocus()">${focusEndTime ? 'Pause' : focusRemainingMs < totalMs ? 'Resume' : 'Start focus'}</button><button class="secondary-btn" onclick="setFocusMinutes(${focusMinutes})">Reset</button>`;
     }
 
     /* Privacy Lock */
     function showLockScreen() {
       if (!state.profile.lock.enabled) return;
-      isLocked = true;
-      enteredPin = '';
+      isLocked = true; enteredPin = '';
       document.getElementById('lockErr').textContent = '';
       const isPin = state.profile.lock.type === 'pin';
       document.getElementById('pinUi').style.display = isPin ? 'flex' : 'none';
       document.getElementById('passUi').style.display = isPin ? 'none' : 'block';
-      document.getElementById('lockPromptSub').textContent = isPin
-        ? 'Enter your 4-digit PIN'
-        : 'Enter your secret password';
+      document.getElementById('lockPromptSub').textContent = isPin ? 'Enter your 4-digit PIN' : 'Enter your secret password';
       if (!isPin) document.getElementById('unlockPassInput').value = '';
       updatePinDots();
       document.getElementById('lockScreen').classList.add('open');
     }
 
-    function hideLockScreen() {
-      isLocked = false;
-      enteredPin = '';
-      document.getElementById('lockScreen').classList.remove('open');
-    }
-
-    function updatePinDots() {
-      document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) =>
-        d.classList.toggle('filled', idx < enteredPin.length)
-      );
-    }
+    function hideLockScreen() { isLocked = false; enteredPin = ''; document.getElementById('lockScreen').classList.remove('open'); }
+    function updatePinDots() { document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length)); }
 
     function pressPin(digit) {
       if (enteredPin.length >= 4) return;
@@ -1866,13 +2733,8 @@
       if (enteredPin.length === 4) {
         setTimeout(async () => {
           const h = await hashSecret(enteredPin);
-          if (h === state.profile.lock.hash) {
-            hideLockScreen();
-          } else {
-            enteredPin = '';
-            updatePinDots();
-            document.getElementById('lockErr').textContent = 'Wrong PIN. Try again.';
-          }
+          if (h === state.profile.lock.hash) hideLockScreen();
+          else { enteredPin = ''; updatePinDots(); document.getElementById('lockErr').textContent = 'Wrong PIN. Try again.'; }
         }, 120);
       }
     }
@@ -1884,28 +2746,19 @@
       const val = document.getElementById('unlockPassInput').value;
       if (!val) return;
       const h = await hashSecret(val);
-      if (h === state.profile.lock.hash) {
-        hideLockScreen();
-      } else {
-        document.getElementById('lockErr').textContent = 'Wrong password. Try again.';
-        document.getElementById('unlockPassInput').value = '';
-      }
+      if (h === state.profile.lock.hash) hideLockScreen();
+      else { document.getElementById('lockErr').textContent = 'Wrong password. Try again.'; document.getElementById('unlockPassInput').value = ''; }
     }
 
     function renderLockSettings() {
       const lock = state.profile.lock;
       const status = document.getElementById('lockStatusText');
       const wrap = document.getElementById('lockControls');
-
       if (lock.enabled) {
         status.textContent = `Enabled (${lock.type === 'pin' ? '4-digit PIN' : 'Password'}). Stored offline only.`;
-        wrap.innerHTML = `
-          <div class="btn-row">
-            <button class="secondary-btn accent" onclick="closeModal('profileModal');showLockScreen()">Lock now</button>
-            <button class="secondary-btn" onclick="disableLock()">Turn off lock</button>
-          </div>`;
+        wrap.innerHTML = `<div class="btn-row"><button class="secondary-btn accent" onclick="closeModal('profileModal');showLockScreen()">Lock now</button><button class="secondary-btn" onclick="disableLock()">Turn off lock</button></div>`;
       } else {
-        status.textContent = 'Optional offline lock. (Face ID needs an online server, so PIN or word password works reliably offline.)';
+        status.textContent = 'Optional offline lock. (PIN or word password works reliably in Airplane Mode.)';
         wrap.innerHTML = `
           <div class="seg" style="margin-top:8px;margin-bottom:8px">
             <button class="${setupLockType === 'pin' ? 'active' : ''}" onclick="setupLockType='pin';renderLockSettings()">4-digit PIN</button>
@@ -1923,95 +2776,53 @@
     function setLockMsg(text, isErr) {
       const el = document.getElementById('lockSetupStatus');
       if (!el) return;
-      el.textContent = text;
-      el.classList.toggle('err', Boolean(isErr));
+      el.textContent = text; el.classList.toggle('err', Boolean(isErr));
     }
 
     async function enableLock() {
-      const input = document.getElementById('newLockInput');
-      const val = (input?.value || '').trim();
-      if (setupLockType === 'pin' && !/^\d{4}$/.test(val)) {
-        setLockMsg('Enter exactly 4 digits.', true);
-        return;
-      }
-      if (setupLockType === 'password' && val.length < 2) {
-        setLockMsg('Use at least 2 characters.', true);
-        return;
-      }
-      const h = await hashSecret(val);
-      state.profile.lock = { enabled: true, type: setupLockType, hash: h };
-      save();
-      setLockMsg('Privacy Lock enabled. Remember your passcode!');
-      renderLockSettings();
+      const val = (document.getElementById('newLockInput')?.value || '').trim();
+      if (setupLockType === 'pin' && !/^\d{4}$/.test(val)) { setLockMsg('Enter exactly 4 digits.', true); return; }
+      if (setupLockType === 'password' && val.length < 2) { setLockMsg('Use at least 2 characters.', true); return; }
+      state.profile.lock = { enabled: true, type: setupLockType, hash: await hashSecret(val) };
+      save(); setLockMsg('Privacy Lock enabled. Remember your passcode!'); renderLockSettings();
     }
 
     function disableLock() {
       if (!confirm('Turn off Privacy Lock?')) return;
       state.profile.lock = { enabled: false, type: 'pin', hash: '' };
-      save();
-      setLockMsg('Privacy Lock turned off.');
-      renderLockSettings();
+      save(); setLockMsg('Privacy Lock turned off.'); renderLockSettings();
     }
 
-    // Re-lock automatically if app stayed in background > 30 seconds
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        hiddenAt = Date.now();
-      } else {
+      if (document.hidden) hiddenAt = Date.now();
+      else {
         if (focusEndTime) tickFocus();
-        if (state.profile.lock.enabled && hiddenAt && Date.now() - hiddenAt > 30000) {
-          showLockScreen();
-        }
+        if (state.profile.lock.enabled && hiddenAt && Date.now() - hiddenAt > 30000) showLockScreen();
       }
     });
 
-    /* Generate & download crisp 180x180 PNG Home Screen icon */
+    /* App Icon Generator */
     function downloadAppIcon() {
       const c = document.createElement('canvas');
-      c.width = 180;
-      c.height = 180;
+      c.width = 180; c.height = 180;
       const ctx = c.getContext('2d');
-
-      // Matte black background
-      ctx.fillStyle = '#0A0A0A';
-      ctx.fillRect(0, 0, 180, 180);
-
-      // Soft rounded yellow badge
+      ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, 180, 180);
       ctx.fillStyle = '#FACC15';
       const x = 32, y = 32, w = 116, h = 116, r = 34;
       ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-      ctx.fill();
-
-      // Bold black checkmark
-      ctx.strokeStyle = '#0A0A0A';
-      ctx.lineWidth = 15;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(62, 92);
-      ctx.lineTo(82, 112);
-      ctx.lineTo(120, 70);
-      ctx.stroke();
-
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(62, 92); ctx.lineTo(82, 112); ctx.lineTo(120, 70); ctx.stroke();
       c.toBlob((blob) => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = 'apple-touch-icon.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = 'apple-touch-icon.png';
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       }, 'image/png');
     }
@@ -2021,12 +2832,8 @@
       document.getElementById('profileName').value = state.profile.name;
       renderAvatar(document.getElementById('profileAvatar'), 'Photo');
       document.getElementById('removePhotoWrap').innerHTML = state.profile.photo
-        ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>`
-        : '';
-      setBackupStatus('');
-      setLockMsg('');
-      renderLockSettings();
-      openModal('profileModal');
+        ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>` : '';
+      setBackupStatus(''); setLockMsg(''); renderLockSettings(); openModal('profileModal');
     }
 
     function updateName(v) { state.profile.name = v; save(); renderHeader(); }
@@ -2041,8 +2848,7 @@
         const img = new Image();
         img.onload = () => {
           const c = document.createElement('canvas');
-          const size = 256;
-          c.width = size; c.height = size;
+          const size = 256; c.width = size; c.height = size;
           const ctx = c.getContext('2d');
           const min = Math.min(img.width, img.height);
           ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, size, size);
@@ -2060,33 +2866,23 @@
     function setBackupStatus(text, isErr) {
       const el = document.getElementById('backupStatus');
       if (!el) return;
-      el.textContent = text;
-      el.classList.toggle('err', Boolean(isErr));
+      el.textContent = text; el.classList.toggle('err', Boolean(isErr));
     }
 
     function exportBackup() {
       try {
-        const payload = { app: 'Steadily', version: 4, exportedAt: new Date().toISOString(), data: state };
+        const payload = { app: 'Steadily', version: 5, exportedAt: new Date().toISOString(), data: state };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `steadily-backup-${dateKey()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = `steadily-backup-${dateKey()}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
-        setBackupStatus('Backup file saved. Check your Files / Downloads.');
-      } catch {
-        setBackupStatus('Could not create backup file.', true);
-      }
+        setBackupStatus('Backup file saved (includes Challenges!).');
+      } catch { setBackupStatus('Could not create backup file.', true); }
     }
 
-    function triggerRestore() {
-      const input = document.getElementById('restoreInput');
-      input.value = '';
-      input.click();
-    }
+    function triggerRestore() { const input = document.getElementById('restoreInput'); input.value = ''; input.click(); }
 
     function handleRestore(e) {
       const file = e.target.files?.[0];
@@ -2097,19 +2893,15 @@
           const parsed = JSON.parse(String(reader.result));
           const candidate = parsed && parsed.data ? parsed.data : parsed;
           if (!candidate || !Array.isArray(candidate.tasks) || !Array.isArray(candidate.goals)) {
-            setBackupStatus('That file is not a valid Steadily backup.', true);
-            return;
+            setBackupStatus('That file is not a valid Steadily backup.', true); return;
           }
           if (!confirm('Restore this backup? This replaces the data currently on this iPhone.')) return;
           state = normalizeState(candidate);
           state.profile.onboarded = true;
-          save();
-          render();
-          openProfile();
+          autoUpdateChallengeStatuses();
+          save(); render(); openProfile();
           setBackupStatus('Backup restored successfully.');
-        } catch {
-          setBackupStatus('Could not read that backup file.', true);
-        }
+        } catch { setBackupStatus('Could not read that backup file.', true); }
       };
       reader.readAsText(file);
     }
@@ -2121,11 +2913,10 @@
         .map((i) => `<div class="ob-dot ${obStep === i ? 'active' : ''}"></div>`).join('');
       const body = document.getElementById('obBody');
       const footer = document.getElementById('obFooter');
-
       if (obStep === 0) {
-        body.innerHTML = `<div class="ob-badge">✓</div><div class="ob-title">Steadily</div><div class="ob-sub">Set goals, check off daily tasks, and watch your progress move forward — without clutter.</div>`;
+        body.innerHTML = `<div class="ob-badge">✓</div><div class="ob-title">Steadily</div><div class="ob-sub">Set goals, run daily challenges, and watch your progress move forward — without clutter.</div>`;
       } else if (obStep === 1) {
-        body.innerHTML = `<div class="ob-badge">🛡</div><div class="ob-title">Fully offline</div><div class="ob-sub">Your goals, photos, and progress live strictly on your iPhone. No account, no internet needed, zero tracking.</div>`;
+        body.innerHTML = `<div class="ob-badge">🛡</div><div class="ob-title">Fully offline</div><div class="ob-sub">Your goals, challenges, photos, and streaks live strictly on this phone. Zero tracking.</div>`;
       } else {
         body.innerHTML = `
           <div class="photo-circle" onclick="triggerPhoto()">${state.profile.photo ? `<img src="${state.profile.photo}"/>` : 'Add photo'}</div>
@@ -2133,7 +2924,6 @@
           <div class="ob-sub" style="margin-bottom:20px">Optional name and profile photo.</div>
           <input class="input" value="${esc(state.profile.name)}" placeholder="Your name (optional)" oninput="updateName(this.value)" />`;
       }
-
       footer.innerHTML = obStep < 2
         ? `<button class="skip-btn" onclick="obStep=2;renderOnboarding()">Skip</button><button class="primary-btn" onclick="obStep++;renderOnboarding()">Continue</button>`
         : `<button class="primary-btn" onclick="finishOnboarding()">Start tracking</button>`;
@@ -2156,3 +2946,4 @@
   </script>
 </body>
 </html>
+```
