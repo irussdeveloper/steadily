@@ -35,46 +35,21 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       overscroll-behavior: none;
     }
 
-    .app {
-      height: 100dvh;
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      padding-top: env(safe-area-inset-top);
-    }
-
-    /* Header */
-    .header {
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
+    .app { height: 100dvh; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; background: var(--bg); padding-top: env(safe-area-inset-top); }
+    .header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
     .eyebrow { font-size: 11px; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.9px; }
     .header-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-top: 2px; }
-    .avatar-btn {
-      width: 42px; height: 42px; border-radius: 50%;
-      border: 1.5px solid var(--yellow); background: var(--card); color: var(--yellow);
-      font-size: 13px; font-weight: 700; padding: 0; overflow: hidden;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .avatar-btn { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--yellow); background: var(--card); color: var(--yellow); font-size: 13px; font-weight: 700; padding: 0; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
     .content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 20px 26px; }
 
-    /* Progress Card */
     .progress-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 12px; }
     .progress-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
     .progress-label { font-size: 15px; font-weight: 600; }
@@ -89,7 +64,6 @@
     .rest-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
     .rest-btn.active { background: var(--yellow-soft); border-color: var(--yellow); color: var(--yellow); }
 
-    /* Streaks */
     .streak-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .streak-row.tri { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .streak-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
@@ -101,7 +75,6 @@
     .streak-val { font-size: 22px; font-weight: 700; color: var(--yellow); letter-spacing: -0.5px; }
     .streak-val span { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 2px; }
 
-    /* Weekly Bar */
     .week-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 12px; margin-bottom: 16px; }
     .week-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
     .week-avg { color: var(--yellow); }
@@ -117,12 +90,10 @@
     .week-col.active .week-label { color: var(--yellow); border-bottom-color: var(--yellow); }
 
     .jump-today { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow-soft); border: 1px solid var(--yellow-border); color: var(--yellow); padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; cursor: pointer; }
-
     .section-row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; gap: 8px; }
     .section-title { font-size: 17px; font-weight: 600; }
     .add-pill { background: var(--yellow); color: var(--on-yellow); border: none; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-    /* Tasks */
     .list { display: flex; flex-direction: column; gap: 10px; }
     .task-row { display: flex; align-items: flex-start; gap: 11px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 8px 13px 13px; cursor: pointer; }
     .task-row.done { background: #111; border-color: #1E1E1E; }
@@ -144,7 +115,6 @@
     .icon-btn.play { color: var(--yellow); font-size: 12px; }
     .icon-btn.del { font-size: 19px; }
 
-    /* Goal Cards */
     .goal-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .goal-title { font-size: 16px; font-weight: 600; word-break: break-word; }
@@ -156,12 +126,10 @@
     .goal-link.subtle { color: var(--muted); }
     .goal-link.danger { color: var(--dim); }
 
-    /* Challenge Sub-nav */
     .sub-tabs { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
     .sub-tab { flex: 1; background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600; padding: 8px 4px; border-radius: 9px; cursor: pointer; }
     .sub-tab.active { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
 
-    /* Challenge Hero */
     .ch-hero { background: linear-gradient(160deg, #19170D 0%, #141414 58%); border: 1px solid var(--yellow-border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
     .ch-cat { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--yellow); background: var(--yellow-soft); border: 1px solid var(--yellow-border); padding: 3px 9px; border-radius: 999px; }
     .ch-title { font-size: 20px; font-weight: 700; margin-top: 9px; letter-spacing: -0.3px; }
@@ -201,7 +169,6 @@
     .status-badge.completed { color: var(--on-yellow); background: var(--yellow); border-color: var(--yellow); }
     .status-badge.failed { color: var(--danger); border-color: var(--miss-border); background: var(--miss-bg); }
 
-    /* Year Heatmap */
     .heatmap-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 14px; }
     .heatmap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
     .heatmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
@@ -218,7 +185,6 @@
     .hm-legend { display: flex; align-items: center; gap: 3px; }
     .hm-swatch { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 
-    /* Calendar */
     .cal-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
     .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
     .cal-nav { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: none; color: var(--text); font-size: 18px; cursor: pointer; }
@@ -231,7 +197,6 @@
     .cal-legend { display: flex; justify-content: center; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 5px; }
 
-    /* Bottom Tabs */
     .tabs { display: flex; border-top: 1px solid var(--border); background: var(--bg); padding: 10px 4px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; }
     .tab-btn { flex: 1; background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { color: var(--yellow); }
@@ -241,7 +206,6 @@
     .prio-hint { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 11.5px; color: var(--dim); }
     .prio-hint span { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Modals */
     .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: flex-end; justify-content: center; z-index: 40; }
     .overlay.open { display: flex; }
     .sheet { width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--card); border-top: 1px solid var(--border); border-radius: 24px 24px 0 0; padding: 20px 20px calc(22px + env(safe-area-inset-bottom)); }
@@ -257,6 +221,7 @@
     .chip { padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .chip.active { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
     .primary-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--yellow); color: var(--on-yellow); font-size: 15.5px; font-weight: 700; cursor: pointer; }
+    .primary-btn:disabled { opacity: 0.6; }
     .section-box { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; }
     .secondary-btn { flex: 1; padding: 11px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
@@ -286,10 +251,10 @@
     /* Lock Screen */
     .lock-screen { position: fixed; inset: 0; background: var(--bg); z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center; padding: calc(28px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom)); }
     .lock-screen.open { display: flex; }
-    .lock-inner { width: 100%; max-width: 310px; display: flex; flex-direction: column; align-items: center; }
+    .lock-inner { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; }
     .lock-badge { width: 56px; height: 56px; border-radius: 50%; background: var(--yellow-soft); border: 1px solid var(--yellow-border); color: var(--yellow); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
     .lock-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; text-align: center; }
+    .lock-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; text-align: center; line-height: 1.4; }
     .pin-dots { display: flex; gap: 16px; margin-bottom: 26px; }
     .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--yellow); background: transparent; transition: 0.12s; }
     .pin-dot.filled { background: var(--yellow); }
@@ -297,7 +262,13 @@
     .key-btn { width: 74px; height: 74px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 25px; font-weight: 600; cursor: pointer; }
     .key-btn:active { background: var(--yellow); color: var(--on-yellow); }
     .key-btn.ghost { background: transparent; border-color: transparent; font-size: 18px; color: var(--muted); }
-    .lock-err { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 14px; text-align: center; }
+    .lock-err { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 12px; text-align: center; line-height: 1.35; }
+
+    /* Supabase Sign-In Gate (above everything) */
+    .auth-screen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: calc(28px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom)); }
+    .auth-screen.open { display: flex; }
+    .pw-wrap { position: relative; width: 100%; }
+    .pw-toggle { position: absolute; right: 12px; top: 11px; background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px; }
 
     /* Onboarding */
     .onboarding { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; justify-content: space-between; padding: calc(28px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
@@ -331,44 +302,30 @@
     <div id="content" class="content"></div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="today" onclick="setTab('today')">
-        <span class="ico">◉</span><span>Today</span>
-      </button>
-      <button class="tab-btn" data-tab="goals" onclick="setTab('goals')">
-        <span class="ico">⚑</span><span>Goals</span>
-      </button>
-      <button class="tab-btn" data-tab="challenges" onclick="setTab('challenges')">
-        <span class="ico">⚡</span><span>Challenges</span>
-      </button>
-      <button class="tab-btn" data-tab="calendar" onclick="setTab('calendar')">
-        <span class="ico">▦</span><span>Calendar</span>
-      </button>
+      <button class="tab-btn active" data-tab="today" onclick="setTab('today')"><span class="ico">◉</span><span>Today</span></button>
+      <button class="tab-btn" data-tab="goals" onclick="setTab('goals')"><span class="ico">⚑</span><span>Goals</span></button>
+      <button class="tab-btn" data-tab="challenges" onclick="setTab('challenges')"><span class="ico">⚡</span><span>Challenges</span></button>
+      <button class="tab-btn" data-tab="calendar" onclick="setTab('calendar')"><span class="ico">▦</span><span>Calendar</span></button>
     </div>
   </div>
 
   <!-- Add / Edit Task Sheet -->
   <div id="taskModal" class="overlay" onclick="closeIfBg(event,'taskModal')">
     <div class="sheet">
-      <div class="sheet-head">
-        <span id="taskModalTitle">New task</span>
-        <button class="sheet-close" onclick="closeModal('taskModal')">×</button>
-      </div>
+      <div class="sheet-head"><span id="taskModalTitle">New task</span><button class="sheet-close" onclick="closeModal('taskModal')">×</button></div>
       <input id="taskInput" class="input" placeholder="e.g., Read 15 pages" />
       <input id="taskNoteInput" class="input" placeholder="Simple note (optional)" />
-
       <span class="field-label">Priority</span>
       <div class="seg">
         <button id="prioHigh" onclick="setPriority('high')"><span class="prio-dot high"></span>High</button>
         <button id="prioNormal" class="active" onclick="setPriority('normal')"><span class="prio-dot normal"></span>Normal</button>
         <button id="prioEasy" onclick="setPriority('easy')"><span class="prio-dot easy"></span>Easy</button>
       </div>
-
       <span class="field-label">Schedule</span>
       <div class="seg">
         <button id="segDaily" class="active" onclick="setRepeat(true)">Daily task</button>
         <button id="segOnce" onclick="setRepeat(false)">This day only</button>
       </div>
-
       <div id="goalChipsWrap"></div>
       <button id="taskSaveBtn" class="primary-btn" onclick="saveTask()">Save task</button>
     </div>
@@ -377,10 +334,7 @@
   <!-- Add / Edit Goal Sheet -->
   <div id="goalModal" class="overlay" onclick="closeIfBg(event,'goalModal')">
     <div class="sheet">
-      <div class="sheet-head">
-        <span id="goalModalTitle">New goal</span>
-        <button class="sheet-close" onclick="closeModal('goalModal')">×</button>
-      </div>
+      <div class="sheet-head"><span id="goalModalTitle">New goal</span><button class="sheet-close" onclick="closeModal('goalModal')">×</button></div>
       <input id="goalInput" class="input" placeholder="e.g., Read every evening" />
       <input id="goalNoteInput" class="input" placeholder="Short note (optional)" />
       <button id="goalSaveBtn" class="primary-btn" onclick="saveGoal()">Create goal</button>
@@ -390,40 +344,23 @@
   <!-- Create / Edit Challenge Sheet -->
   <div id="challengeModal" class="overlay" onclick="closeIfBg(event,'challengeModal')">
     <div class="sheet">
-      <div class="sheet-head">
-        <span id="chModalTitle">Create challenge</span>
-        <button class="sheet-close" onclick="closeModal('challengeModal')">×</button>
-      </div>
-
+      <div class="sheet-head"><span id="chModalTitle">Create challenge</span><button class="sheet-close" onclick="closeModal('challengeModal')">×</button></div>
       <span class="field-label">Challenge name</span>
       <input id="chNameInput" class="input" placeholder="e.g., 30-Day Discipline Sprint" />
-
       <span class="field-label">Target outcome / level</span>
       <input id="chTargetInput" class="input" placeholder="e.g., Run 5K without stopping" />
-
       <span class="field-label">Category</span>
       <div id="chCatChips" class="chips"></div>
-
       <span class="field-label">Duration</span>
       <div id="chDurChips" class="chips"></div>
-
       <div class="two-col">
-        <div>
-          <span class="field-label">Start date</span>
-          <input id="chStartInput" type="date" class="input" onchange="syncEndFromDuration()" />
-        </div>
-        <div>
-          <span class="field-label">Target end date</span>
-          <input id="chEndInput" type="date" class="input" onchange="syncDurationFromEnd()" />
-        </div>
+        <div><span class="field-label">Start date</span><input id="chStartInput" type="date" class="input" onchange="syncEndFromDuration()" /></div>
+        <div><span class="field-label">Target end date</span><input id="chEndInput" type="date" class="input" onchange="syncDurationFromEnd()" /></div>
       </div>
-
       <div id="chGoalLinkWrap"></div>
-
       <span class="field-label">Daily tasks (every day of challenge)</span>
       <div id="chDraftTasks"></div>
       <button class="secondary-btn" style="width:100%;margin-bottom:14px" onclick="addDraftChTask()">+ Add another daily task</button>
-
       <div id="chFormErr" class="status-msg err" style="margin-bottom:6px;margin-top:0"></div>
       <button id="chSaveBtn" class="primary-btn" onclick="saveChallenge()">Start challenge</button>
     </div>
@@ -432,17 +369,11 @@
   <!-- Social / Friend Compare Sheet -->
   <div id="socialModal" class="overlay" onclick="closeIfBg(event,'socialModal')">
     <div class="sheet">
-      <div class="sheet-head">
-        <span>Challenge with Friends</span>
-        <button class="sheet-close" onclick="closeModal('socialModal')">×</button>
-      </div>
-      <div style="font-size:12.5px;color:var(--muted);line-height:1.4;margin-bottom:12px">
-        100% offline — share your progress code via WhatsApp or SMS, and paste a friend's code to compare side by side.
-      </div>
+      <div class="sheet-head"><span>Challenge with Friends</span><button class="sheet-close" onclick="closeModal('socialModal')">×</button></div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.4;margin-bottom:12px">100% offline — share your progress code via WhatsApp or SMS, and paste a friend's code to compare side by side.</div>
       <span class="field-label">Your progress code</span>
       <input id="myShareCode" class="input" readonly style="font-size:11.5px;margin-bottom:8px" />
       <button class="secondary-btn accent" style="width:100%" onclick="copyShareCode()">Copy my code</button>
-
       <div class="section-box">
         <span class="field-label">Paste a friend's code</span>
         <input id="friendCodeInput" class="input" placeholder="Paste STEADILY1:... code here" style="font-size:12.5px" />
@@ -452,23 +383,26 @@
     </div>
   </div>
 
-  <!-- Profile, Lock, Backup & Icon Sheet -->
+  <!-- Profile, Account, Lock, Backup & Icon Sheet -->
   <div id="profileModal" class="overlay" onclick="closeIfBg(event,'profileModal')">
     <div class="sheet">
-      <div class="sheet-head">
-        <span>Profile & Settings</span>
-        <button class="sheet-close" onclick="closeModal('profileModal')">×</button>
-      </div>
-
+      <div class="sheet-head"><span>Profile & Settings</span><button class="sheet-close" onclick="closeModal('profileModal')">×</button></div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">
         <div id="profileAvatar" class="photo-circle" style="width:62px;height:62px;margin:0" onclick="triggerPhoto()">Photo</div>
         <div style="flex:1">
           <input id="profileName" class="input" style="margin-bottom:4px" placeholder="Your name" oninput="updateName(this.value)" />
-          <div style="font-size:12px;color:var(--muted)">
-            Tap circle to choose photo
-            <span id="removePhotoWrap"></span>
-          </div>
+          <div style="font-size:12px;color:var(--muted)">Tap circle to choose photo<span id="removePhotoWrap"></span></div>
         </div>
+      </div>
+
+      <!-- Signed-In Account -->
+      <div class="section-box">
+        <span class="field-label">Account Access</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div id="accountEmailText" style="font-size:13px;color:var(--text);word-break:break-all;flex:1"></div>
+          <button class="secondary-btn danger" style="flex:0 0 auto;padding:8px 14px" onclick="signOutUser()">Sign out</button>
+        </div>
+        <div style="font-size:11px;color:var(--dim);margin-top:6px">Signing out keeps your local goals & challenges safely on this phone.</div>
       </div>
 
       <div class="section-box">
@@ -482,13 +416,9 @@
         <span class="field-label">Custom Home Screen Icon</span>
         <div style="display:flex;align-items:center;gap:12px">
           <div class="app-icon-preview"><div class="app-icon-inner">✓</div></div>
-          <div style="font-size:12px;color:var(--muted);line-height:1.35;flex:1">
-            Download <code>apple-touch-icon.png</code>, upload it to GitHub, then re-add to Home Screen.
-          </div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.35;flex:1">Download <code>apple-touch-icon.png</code>, upload it to GitHub, then re-add to Home Screen.</div>
         </div>
-        <div class="btn-row">
-          <button class="secondary-btn accent" onclick="downloadAppIcon()">Download app icon (PNG)</button>
-        </div>
+        <div class="btn-row"><button class="secondary-btn accent" onclick="downloadAppIcon()">Download app icon (PNG)</button></div>
       </div>
 
       <div class="section-box">
@@ -500,79 +430,73 @@
         <div id="backupStatus" class="status-msg"></div>
       </div>
 
-      <div class="info-box">
-        <strong>100% offline.</strong> Your data, challenges, streaks, badges, and lock stay strictly on this iPhone — zero tracking, zero servers.
-      </div>
+      <div class="info-box"><strong>Private by default.</strong> Your goals, challenges, streaks, badges, and photo stay strictly on this phone. Login is only used to approve access.</div>
     </div>
   </div>
 
   <!-- Focus Timer Screen -->
   <div id="focusScreen" class="focus-screen">
-    <div class="focus-top">
-      <span class="eyebrow">Focus timer</span>
-      <button class="sheet-close" onclick="closeFocus()">×</button>
-    </div>
-
+    <div class="focus-top"><span class="eyebrow">Focus timer</span><button class="sheet-close" onclick="closeFocus()">×</button></div>
     <div class="focus-center">
       <div id="focusTaskTitle" class="focus-task"></div>
       <div id="focusTaskNote" class="focus-note"></div>
-
       <div class="chips" style="margin-bottom:4px">
         <button class="chip" data-min="5" onclick="setFocusMinutes(5)">5 min</button>
         <button class="chip" data-min="15" onclick="setFocusMinutes(15)">15 min</button>
         <button class="chip active" data-min="25" onclick="setFocusMinutes(25)">25 min</button>
         <button class="chip" data-min="45" onclick="setFocusMinutes(45)">45 min</button>
       </div>
-
       <div class="ring-wrap">
         <svg width="244" height="244" viewBox="0 0 244 244">
           <circle cx="122" cy="122" r="108" stroke="#1C1C1C" stroke-width="10" fill="none" />
-          <circle id="focusRing" cx="122" cy="122" r="108" stroke="#FACC15" stroke-width="10"
-            stroke-linecap="round" fill="none" stroke-dasharray="678.58" stroke-dashoffset="0" />
+          <circle id="focusRing" cx="122" cy="122" r="108" stroke="#FACC15" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="678.58" stroke-dashoffset="0" />
         </svg>
         <div id="focusTimerText" class="timer-text">25:00</div>
         <div id="focusTimerSub" class="timer-sub">Ready</div>
       </div>
     </div>
-
     <div id="focusControls" class="focus-controls"></div>
   </div>
 
-  <!-- Lock Screen -->
+  <!-- Lock Screen (PIN / Password) -->
   <div id="lockScreen" class="lock-screen">
     <div class="lock-inner">
       <div class="lock-badge">🔒</div>
       <div class="lock-title">Steadily Locked</div>
       <div id="lockPromptSub" class="lock-sub">Enter your passcode to continue</div>
-
       <div id="pinUi" style="display:none;flex-direction:column;align-items:center">
-        <div id="pinDots" class="pin-dots">
-          <span class="pin-dot"></span><span class="pin-dot"></span>
-          <span class="pin-dot"></span><span class="pin-dot"></span>
-        </div>
+        <div id="pinDots" class="pin-dots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
         <div class="keypad">
-          <button class="key-btn" onclick="pressPin('1')">1</button>
-          <button class="key-btn" onclick="pressPin('2')">2</button>
-          <button class="key-btn" onclick="pressPin('3')">3</button>
-          <button class="key-btn" onclick="pressPin('4')">4</button>
-          <button class="key-btn" onclick="pressPin('5')">5</button>
-          <button class="key-btn" onclick="pressPin('6')">6</button>
-          <button class="key-btn" onclick="pressPin('7')">7</button>
-          <button class="key-btn" onclick="pressPin('8')">8</button>
-          <button class="key-btn" onclick="pressPin('9')">9</button>
-          <button class="key-btn ghost" onclick="clearPin()">Clear</button>
-          <button class="key-btn" onclick="pressPin('0')">0</button>
-          <button class="key-btn ghost" onclick="backPin()">⌫</button>
+          <button class="key-btn" onclick="pressPin('1')">1</button><button class="key-btn" onclick="pressPin('2')">2</button><button class="key-btn" onclick="pressPin('3')">3</button>
+          <button class="key-btn" onclick="pressPin('4')">4</button><button class="key-btn" onclick="pressPin('5')">5</button><button class="key-btn" onclick="pressPin('6')">6</button>
+          <button class="key-btn" onclick="pressPin('7')">7</button><button class="key-btn" onclick="pressPin('8')">8</button><button class="key-btn" onclick="pressPin('9')">9</button>
+          <button class="key-btn ghost" onclick="clearPin()">Clear</button><button class="key-btn" onclick="pressPin('0')">0</button><button class="key-btn ghost" onclick="backPin()">⌫</button>
         </div>
       </div>
-
       <div id="passUi" style="display:none;width:100%">
-        <input id="unlockPassInput" type="password" class="input" placeholder="Enter your password"
-          onkeydown="if(event.key==='Enter')submitPassUnlock()" />
+        <input id="unlockPassInput" type="password" class="input" placeholder="Enter your password" onkeydown="if(event.key==='Enter')submitPassUnlock()" />
         <button class="primary-btn" onclick="submitPassUnlock()">Unlock</button>
       </div>
-
       <div id="lockErr" class="lock-err"></div>
+    </div>
+  </div>
+
+  <!-- Supabase Account Sign-In Screen -->
+  <div id="authScreen" class="auth-screen">
+    <div class="lock-inner">
+      <div class="ob-badge" style="width:62px;height:62px;font-size:28px;margin-bottom:18px">✓</div>
+      <div class="lock-title">Sign in to Steadily</div>
+      <div class="lock-sub">Invite-only access. Sign in once — then the app works offline anytime.</div>
+      <input id="authEmail" type="email" class="input" placeholder="Email address" autocapitalize="none" autocorrect="off" />
+      <div class="pw-wrap">
+        <input id="authPassword" type="password" class="input" placeholder="Password" style="padding-right:58px" onkeydown="if(event.key==='Enter')submitLogin()" />
+        <button id="pwToggleBtn" class="pw-toggle" type="button" onclick="toggleAuthPw()">Show</button>
+      </div>
+      <button id="authSubmitBtn" class="primary-btn" onclick="submitLogin()">Sign in</button>
+      <div id="authErr" class="lock-err"></div>
+      <div style="font-size:11.5px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.4">
+        Need access? Ask the app owner to add your email.<br/>Your goals & tasks stay strictly on your phone.
+      </div>
     </div>
   </div>
 
@@ -587,6 +511,17 @@
   <input id="restoreInput" type="file" accept=".json,application/json" style="display:none" onchange="handleRestore(event)" />
 
   <script>
+    // =========================================================================
+    // 👇 PASTE YOUR 2 SUPABASE VALUES RIGHT HERE (replace the text in quotes)
+    // =========================================================================
+    const SUPABASE_URL = 'https://moqhcbkejlfmkcpbjobr.superbase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fpTmndqOha9pNTE2GtWY_g_vXz1Sh1u';
+    // Example:
+    // const SUPABASE_URL = 'https://abcdefghijkl.supabase.co';
+    // const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xxxxxxxxxxxxx';
+    // =========================================================================
+
+    const AUTH_KEY = 'steadily_auth_v1';
     const KEY = 'steadily_iphone_v1';
     const PRIO_ORDER = { high: 0, normal: 1, easy: 2 };
     const PRIO_LABEL = { high: 'High', normal: 'Normal', easy: 'Easy' };
@@ -613,35 +548,205 @@
       { level: 6, name: 'Unstoppable', minXp: 3000 },
     ];
 
+    /* =====================================================================
+       SUPABASE AUTH (zero external SDK, works offline after 1st sign-in)
+       ===================================================================== */
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL.startsWith('https://') &&
+        !SUPABASE_URL.includes('PASTE_YOUR_') &&
+        SUPABASE_PUBLISHABLE_KEY.length > 10 &&
+        !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_YOUR_')
+      );
+    }
+
+    function loadAuth() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && parsed.access_token ? parsed : null;
+      } catch { return null; }
+    }
+
+    function saveAuth(session) {
+      try {
+        if (session) localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+        else localStorage.removeItem(AUTH_KEY);
+      } catch {}
+    }
+
+    let authSession = loadAuth();
+
+    function showAuthScreen(errText) {
+      document.getElementById('authErr').textContent = errText || '';
+      document.getElementById('authScreen').classList.add('open');
+    }
+
+    function hideAuthScreen() {
+      document.getElementById('authErr').textContent = '';
+      document.getElementById('authScreen').classList.remove('open');
+    }
+
+    function toggleAuthPw() {
+      const inp = document.getElementById('authPassword');
+      const btn = document.getElementById('pwToggleBtn');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    }
+
+    async function submitLogin() {
+      const errEl = document.getElementById('authErr');
+      const btn = document.getElementById('authSubmitBtn');
+      errEl.textContent = '';
+
+      if (!isSupabaseConfigured()) {
+        errEl.textContent = 'Paste your Supabase URL & Publishable key into index.html first.';
+        return;
+      }
+
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) {
+        errEl.textContent = 'Enter both your email and password.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const base = SUPABASE_URL.replace(/\/+$/, '');
+        const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.access_token) {
+          errEl.textContent = data.error_description || data.msg || 'Invalid email or password.';
+          return;
+        }
+
+        authSession = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || '',
+          email: data.user?.email || email,
+          userId: data.user?.id || '',
+          lastVerified: Date.now(),
+        };
+        saveAuth(authSession);
+        document.getElementById('authPassword').value = '';
+        hideAuthScreen();
+        afterAuthReady();
+      } catch {
+        errEl.textContent = 'Internet is required the first time you sign in.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      }
+    }
+
+    // Quietly verifies online that the user was NOT banned or deleted in Supabase.
+    // If offline (Airplane Mode), keeps the cached session safely!
+    async function verifySessionInBackground() {
+      if (!authSession || !isSupabaseConfigured() || !navigator.onLine) return;
+      const base = SUPABASE_URL.replace(/\/+$/, '');
+      try {
+        const res = await fetch(`${base}/auth/v1/user`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`,
+          },
+        });
+
+        if (res.ok) {
+          authSession.lastVerified = Date.now();
+          saveAuth(authSession);
+          return;
+        }
+
+        // Token expired — try refreshing
+        if ((res.status === 401 || res.status === 403) && authSession.refresh_token) {
+          const ref = await fetch(`${base}/auth/v1/token?grant_type=refresh_token`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ refresh_token: authSession.refresh_token }),
+          });
+          if (ref.ok) {
+            const next = await ref.json();
+            authSession = {
+              access_token: next.access_token,
+              refresh_token: next.refresh_token || authSession.refresh_token,
+              email: next.user?.email || authSession.email,
+              userId: next.user?.id || authSession.userId,
+              lastVerified: Date.now(),
+            };
+            saveAuth(authSession);
+            return;
+          }
+          // User was deleted, banned, or revoked by admin
+          if (ref.status === 400 || ref.status === 401 || ref.status === 403) {
+            authSession = null;
+            saveAuth(null);
+            showAuthScreen('Your access has ended. Please sign in again.');
+          }
+        } else if (res.status === 401 || res.status === 403 || res.status === 404) {
+          authSession = null;
+          saveAuth(null);
+          showAuthScreen('Your access has ended. Please sign in again.');
+        }
+      } catch {
+        // Offline / network hiccup — keep working offline!
+      }
+    }
+
+    async function signOutUser() {
+      if (!confirm('Sign out? Your local goals and challenges stay saved on this phone.')) return;
+      if (authSession && isSupabaseConfigured() && navigator.onLine) {
+        const base = SUPABASE_URL.replace(/\/+$/, '');
+        fetch(`${base}/auth/v1/logout`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`,
+          },
+        }).catch(() => {});
+      }
+      authSession = null;
+      saveAuth(null);
+      closeModal('profileModal');
+      showAuthScreen('');
+    }
+
+    function afterAuthReady() {
+      render();
+      if (!state.profile.onboarded) renderOnboarding();
+      if (state.profile.lock.enabled) showLockScreen();
+    }
+
+    /* =====================================================================
+       CORE STEADILY LOGIC (All v6 features preserved 100%)
+       ===================================================================== */
     function dateKey(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
-    function fromKey(key) {
-      const [y, m, d] = key.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-
-    function shiftKey(offset, baseKey) {
-      const d = baseKey ? fromKey(baseKey) : new Date();
-      d.setDate(d.getDate() + offset);
-      return dateKey(d);
-    }
-
+    function fromKey(key) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d); }
+    function shiftKey(offset, baseKey) { const d = baseKey ? fromKey(baseKey) : new Date(); d.setDate(d.getDate() + offset); return dateKey(d); }
     function diffDays(aKey, bKey) {
-      const [y1, m1, d1] = aKey.split('-').map(Number);
-      const [y2, m2, d2] = bKey.split('-').map(Number);
+      const [y1, m1, d1] = aKey.split('-').map(Number), [y2, m2, d2] = bKey.split('-').map(Number);
       return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
     }
 
     function emptyState() {
-      return {
-        profile: { name: '', photo: null, onboarded: false, lock: { enabled: false, type: 'pin', hash: '' } },
-        goals: [],
-        tasks: [],
-        restDates: [],
-        challenges: [],
-      };
+      return { profile: { name: '', photo: null, onboarded: false, lock: { enabled: false, type: 'pin', hash: '' } }, goals: [], tasks: [], restDates: [], challenges: [] };
     }
 
     function normalizeChallenge(c) {
@@ -649,35 +754,9 @@
       const startDate = typeof c.startDate === 'string' ? c.startDate : dateKey();
       const duration = Math.max(1, Number(c.duration) || 30);
       const endDate = typeof c.endDate === 'string' ? c.endDate : shiftKey(duration - 1, startDate);
-      const dailyTasks = Array.isArray(c.dailyTasks)
-        ? c.dailyTasks.filter((t) => t && t.id && t.title).map((t) => ({
-            id: String(t.id),
-            title: String(t.title),
-            completedDates: Array.isArray(t.completedDates) ? t.completedDates.filter((d) => typeof d === 'string') : [],
-          }))
-        : [];
-      const friends = Array.isArray(c.friends)
-        ? c.friends.filter((f) => f && f.name).map((f) => ({
-            name: String(f.name),
-            pct: Math.max(0, Math.min(100, Number(f.pct) || 0)),
-            streak: Math.max(0, Number(f.streak) || 0),
-            doneDays: Math.max(0, Number(f.doneDays) || 0),
-            updatedAt: typeof f.updatedAt === 'string' ? f.updatedAt : dateKey(),
-          }))
-        : [];
-      return {
-        id: String(c.id),
-        name: String(c.name),
-        category: typeof c.category === 'string' ? c.category : 'Self-Improvement',
-        target: typeof c.target === 'string' ? c.target : '',
-        goalId: c.goalId ? String(c.goalId) : null,
-        duration: Math.max(1, diffDays(startDate, endDate) + 1),
-        startDate,
-        endDate,
-        status: ['ongoing', 'completed', 'failed'].includes(c.status) ? c.status : 'ongoing',
-        dailyTasks,
-        friends,
-      };
+      const dailyTasks = Array.isArray(c.dailyTasks) ? c.dailyTasks.filter((t) => t && t.id && t.title).map((t) => ({ id: String(t.id), title: String(t.title), completedDates: Array.isArray(t.completedDates) ? t.completedDates.filter((d) => typeof d === 'string') : [] })) : [];
+      const friends = Array.isArray(c.friends) ? c.friends.filter((f) => f && f.name).map((f) => ({ name: String(f.name), pct: Math.max(0, Math.min(100, Number(f.pct) || 0)), streak: Math.max(0, Number(f.streak) || 0), doneDays: Math.max(0, Number(f.doneDays) || 0), updatedAt: typeof f.updatedAt === 'string' ? f.updatedAt : dateKey() })) : [];
+      return { id: String(c.id), name: String(c.name), category: typeof c.category === 'string' ? c.category : 'Self-Improvement', target: typeof c.target === 'string' ? c.target : '', goalId: c.goalId ? String(c.goalId) : null, duration: Math.max(1, diffDays(startDate, endDate) + 1), startDate, endDate, status: ['ongoing', 'completed', 'failed'].includes(c.status) ? c.status : 'ongoing', dailyTasks, friends };
     }
 
     function normalizeState(raw) {
@@ -688,182 +767,79 @@
           name: typeof src.profile?.name === 'string' ? src.profile.name : '',
           photo: typeof src.profile?.photo === 'string' ? src.profile.photo : null,
           onboarded: Boolean(src.profile?.onboarded),
-          lock: {
-            enabled: Boolean(lockSrc?.enabled && lockSrc?.hash),
-            type: lockSrc?.type === 'password' ? 'password' : 'pin',
-            hash: typeof lockSrc?.hash === 'string' ? lockSrc.hash : '',
-          },
+          lock: { enabled: Boolean(lockSrc?.enabled && lockSrc?.hash), type: lockSrc?.type === 'password' ? 'password' : 'pin', hash: typeof lockSrc?.hash === 'string' ? lockSrc.hash : '' },
         },
-        goals: Array.isArray(src.goals)
-          ? src.goals.filter((g) => g && g.id && g.title).map((g) => ({
-              id: String(g.id),
-              title: String(g.title),
-              note: typeof g.note === 'string' ? g.note : '',
-            }))
-          : [],
-        tasks: Array.isArray(src.tasks)
-          ? src.tasks.filter((t) => t && t.id && t.title).map((t) => ({
-              id: String(t.id),
-              goalId: t.goalId ? String(t.goalId) : null,
-              title: String(t.title),
-              note: typeof t.note === 'string' ? t.note : '',
-              priority: PRIO_ORDER[t.priority] !== undefined ? t.priority : 'normal',
-              repeatDaily: Boolean(t.repeatDaily),
-              createdDate: typeof t.createdDate === 'string' ? t.createdDate : dateKey(),
-              dueDate: t.dueDate ? String(t.dueDate) : undefined,
-              completedDates: Array.isArray(t.completedDates) ? t.completedDates : [],
-            }))
-          : [],
+        goals: Array.isArray(src.goals) ? src.goals.filter((g) => g && g.id && g.title).map((g) => ({ id: String(g.id), title: String(g.title), note: typeof g.note === 'string' ? g.note : '' })) : [],
+        tasks: Array.isArray(src.tasks) ? src.tasks.filter((t) => t && t.id && t.title).map((t) => ({ id: String(t.id), goalId: t.goalId ? String(t.goalId) : null, title: String(t.title), note: typeof t.note === 'string' ? t.note : '', priority: PRIO_ORDER[t.priority] !== undefined ? t.priority : 'normal', repeatDaily: Boolean(t.repeatDaily), createdDate: typeof t.createdDate === 'string' ? t.createdDate : dateKey(), dueDate: t.dueDate ? String(t.dueDate) : undefined, completedDates: Array.isArray(t.completedDates) ? t.completedDates : [] })) : [],
         restDates: Array.isArray(src.restDates) ? src.restDates.filter((d) => typeof d === 'string') : [],
         challenges: Array.isArray(src.challenges) ? src.challenges.map(normalizeChallenge).filter(Boolean) : [],
       };
     }
 
-    function load() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        return raw ? normalizeState(JSON.parse(raw)) : emptyState();
-      } catch { return emptyState(); }
-    }
-
-    function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => (
-        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-      ));
-    }
-
+    function load() { try { const raw = localStorage.getItem(KEY); return raw ? normalizeState(JSON.parse(raw)) : emptyState(); } catch { return emptyState(); } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function readable(key) {
       if (key === dateKey()) return 'Today';
       if (key === shiftKey(-1)) return 'Yesterday';
       if (key === shiftKey(1)) return 'Tomorrow';
       return fromKey(key).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
     }
+    function shortDate(key) { return fromKey(key).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
 
-    function shortDate(key) {
-      return fromKey(key).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    }
-
-    /* Regular Tasks & Goals Logic */
-    function tasksFor(key) {
-      return state.tasks
-        .filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key))
-        .slice()
-        .sort((a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1));
-    }
-
+    function tasksFor(key) { return state.tasks.filter((t) => (t.repeatDaily ? key >= t.createdDate : t.dueDate === key)).slice().sort((a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1)); }
     function isRestDay(key) { return state.restDates.includes(key); }
-
     function statsFor(key) {
-      const active = tasksFor(key);
-      const total = active.length;
-      const done = active.filter((t) => t.completedDates.includes(key)).length;
+      const active = tasksFor(key), total = active.length, done = active.filter((t) => t.completedDates.includes(key)).length;
       return { active, total, done, remaining: total - done, percent: total ? Math.round((done / total) * 100) : 0, rest: isRestDay(key) };
     }
-
-    function isDayKept(key) {
-      if (isRestDay(key)) return true;
-      const st = statsFor(key);
-      return st.total > 0 && st.done === st.total;
-    }
-
+    function isDayKept(key) { if (isRestDay(key)) return true; const st = statsFor(key); return st.total > 0 && st.done === st.total; }
     function computeStreaks() {
-      const today = dateKey();
-      let current = 0;
-      let cursor = isDayKept(today) ? today : shiftKey(-1, today);
-      for (let i = 0; i < 730; i++) {
-        if (isDayKept(cursor)) { current++; cursor = shiftKey(-1, cursor); }
-        else break;
-      }
-
+      const today = dateKey(); let current = 0, cursor = isDayKept(today) ? today : shiftKey(-1, today);
+      for (let i = 0; i < 730; i++) { if (isDayKept(cursor)) { current++; cursor = shiftKey(-1, cursor); } else break; }
       const candidates = [today];
-      state.tasks.forEach((t) => {
-        if (t.createdDate) candidates.push(t.createdDate);
-        if (t.dueDate) candidates.push(t.dueDate);
-        t.completedDates.forEach((d) => candidates.push(d));
-      });
-      state.restDates.forEach((d) => candidates.push(d));
-      candidates.sort();
-
-      let start = candidates[0];
-      const minFloor = shiftKey(-365, today);
-      if (start < minFloor) start = minFloor;
-
+      state.tasks.forEach((t) => { if (t.createdDate) candidates.push(t.createdDate); if (t.dueDate) candidates.push(t.dueDate); t.completedDates.forEach((d) => candidates.push(d)); });
+      state.restDates.forEach((d) => candidates.push(d)); candidates.sort();
+      let start = candidates[0], minFloor = shiftKey(-365, today); if (start < minFloor) start = minFloor;
       let best = 0, run = 0, scan = start;
-      for (let i = 0; i < 400; i++) {
-        if (isDayKept(scan)) { run++; if (run > best) best = run; }
-        else run = 0;
-        if (scan >= today) break;
-        scan = shiftKey(1, scan);
-      }
+      for (let i = 0; i < 400; i++) { if (isDayKept(scan)) { run++; if (run > best) best = run; } else run = 0; if (scan >= today) break; scan = shiftKey(1, scan); }
       return { current, best };
     }
 
-    /* Challenge Stats & Rewards */
     function getChallengeDayStats(ch, key) {
-      const total = ch.dailyTasks.length;
-      const done = ch.dailyTasks.filter((t) => t.completedDates.includes(key)).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      return { total, done, remaining: total - done, pct };
+      const total = ch.dailyTasks.length, done = ch.dailyTasks.filter((t) => t.completedDates.includes(key)).length;
+      return { total, done, remaining: total - done, pct: total ? Math.round((done / total) * 100) : 0 };
     }
 
     function getChallengeMetrics(ch) {
-      const today = dateKey();
-      const totalDays = Math.max(1, diffDays(ch.startDate, ch.endDate) + 1);
-      const elapsedRaw = diffDays(ch.startDate, today) + 1;
-      const dayNumber = Math.max(0, Math.min(totalDays, elapsedRaw));
+      const today = dateKey(), totalDays = Math.max(1, diffDays(ch.startDate, ch.endDate) + 1);
+      const dayNumber = Math.max(0, Math.min(totalDays, diffDays(ch.startDate, today) + 1));
       const remainingDays = Math.max(0, diffDays(today, ch.endDate));
-      const started = today >= ch.startDate;
-      const ended = today > ch.endDate;
-
+      const started = today >= ch.startDate, ended = today > ch.endDate;
       let totalPossible = 0, totalDone = 0, fullDays = 0, missedDays = 0, bestStreak = 0, run = 0;
       const dayList = [];
-
       for (let i = 0; i < totalDays; i++) {
-        const k = shiftKey(i, ch.startDate);
-        const ds = getChallengeDayStats(ch, k);
+        const k = shiftKey(i, ch.startDate), ds = getChallengeDayStats(ch, k);
         const isPast = k < today, isToday = k === today, isFuture = k > today;
-
-        totalPossible += ds.total;
-        totalDone += ds.done;
-
+        totalPossible += ds.total; totalDone += ds.done;
         let stateCls = 'pending';
-        if (ds.total > 0 && ds.done === ds.total) {
-          stateCls = 'done'; fullDays++;
-          if (k <= today) { run++; if (run > bestStreak) bestStreak = run; }
-        } else if (ds.done > 0) {
-          stateCls = 'partial';
-          if (k <= today) run = 0;
-        } else if (isPast) {
-          stateCls = 'miss'; missedDays++; run = 0;
-        } else if (isFuture) {
-          stateCls = 'future';
-        }
+        if (ds.total > 0 && ds.done === ds.total) { stateCls = 'done'; fullDays++; if (k <= today) { run++; if (run > bestStreak) bestStreak = run; } }
+        else if (ds.done > 0) { stateCls = 'partial'; if (k <= today) run = 0; }
+        else if (isPast) { stateCls = 'miss'; missedDays++; run = 0; }
+        else if (isFuture) { stateCls = 'future'; }
         dayList.push({ day: i + 1, key: k, isPast, isToday, isFuture, stateCls, ...ds });
       }
-
-      let curStreak = 0;
-      let sc = ended ? ch.endDate : today;
+      let curStreak = 0, sc = ended ? ch.endDate : today;
       if (sc >= ch.startDate) {
         const scStats = getChallengeDayStats(ch, sc);
         if (!(scStats.total > 0 && scStats.done === scStats.total) && sc === today) sc = shiftKey(-1, today);
-        while (sc >= ch.startDate) {
-          const st = getChallengeDayStats(ch, sc);
-          if (st.total > 0 && st.done === st.total) { curStreak++; sc = shiftKey(-1, sc); }
-          else break;
-        }
+        while (sc >= ch.startDate) { const st = getChallengeDayStats(ch, sc); if (st.total > 0 && st.done === st.total) { curStreak++; sc = shiftKey(-1, sc); } else break; }
       }
-
-      const overallPct = totalPossible ? Math.round((totalDone / totalPossible) * 100) : 0;
-      return { totalDays, dayNumber, remainingDays, started, ended, totalDone, totalPossible, fullDays, missedDays, curStreak, bestStreak, overallPct, dayList };
+      return { totalDays, dayNumber, remainingDays, started, ended, totalDone, totalPossible, fullDays, missedDays, curStreak, bestStreak, overallPct: totalPossible ? Math.round((totalDone / totalPossible) * 100) : 0, dayList };
     }
 
     function autoUpdateChallengeStatuses() {
-      const today = dateKey();
-      let changed = false;
+      const today = dateKey(); let changed = false;
       state.challenges.forEach((ch) => {
         if (ch.status !== 'ongoing') return;
         const m = getChallengeMetrics(ch);
@@ -875,14 +851,7 @@
 
     function computeChallengeRewards() {
       let taskChecks = 0, fullDays = 0, maxStreak = 0, completedCount = 0;
-      state.challenges.forEach((ch) => {
-        const m = getChallengeMetrics(ch);
-        taskChecks += m.totalDone;
-        fullDays += m.fullDays;
-        if (m.bestStreak > maxStreak) maxStreak = m.bestStreak;
-        if (ch.status === 'completed') completedCount++;
-      });
-
+      state.challenges.forEach((ch) => { const m = getChallengeMetrics(ch); taskChecks += m.totalDone; fullDays += m.fullDays; if (m.bestStreak > maxStreak) maxStreak = m.bestStreak; if (ch.status === 'completed') completedCount++; });
       const badges = [
         { id: 'first', ico: '✨', name: 'First Step', desc: 'Complete 1 challenge task', xp: 50, unlocked: taskChecks >= 1 },
         { id: 'day1', ico: '☀️', name: 'Full Day', desc: 'Finish all tasks on 1 day', xp: 50, unlocked: fullDays >= 1 },
@@ -893,16 +862,10 @@
         { id: 'fin1', ico: '🏆', name: 'Finisher', desc: 'Complete 1 full challenge', xp: 300, unlocked: completedCount >= 1 },
         { id: 'fin3', ico: '💎', name: 'Triple Threat', desc: 'Complete 3 challenges', xp: 500, unlocked: completedCount >= 3 },
       ];
-
-      const badgeXp = badges.reduce((s, b) => s + (b.unlocked ? b.xp : 0), 0);
-      const totalXp = taskChecks * 15 + fullDays * 25 + badgeXp;
-
+      const totalXp = taskChecks * 15 + fullDays * 25 + badges.reduce((s, b) => s + (b.unlocked ? b.xp : 0), 0);
       let lvl = LEVELS[0], nextLvl = LEVELS[1];
-      for (let i = 0; i < LEVELS.length; i++) {
-        if (totalXp >= LEVELS[i].minXp) { lvl = LEVELS[i]; nextLvl = LEVELS[i + 1] || null; }
-      }
-      const lvlPct = nextLvl ? Math.min(100, Math.round(((totalXp - lvl.minXp) / (nextLvl.minXp - lvl.minXp)) * 100)) : 100;
-      return { totalXp, lvl, nextLvl, lvlPct, badges, taskChecks, fullDays, maxStreak, completedCount };
+      for (let i = 0; i < LEVELS.length; i++) { if (totalXp >= LEVELS[i].minXp) { lvl = LEVELS[i]; nextLvl = LEVELS[i + 1] || null; } }
+      return { totalXp, lvl, nextLvl, lvlPct: nextLvl ? Math.min(100, Math.round(((totalXp - lvl.minXp) / (nextLvl.minXp - lvl.minXp)) * 100)) : 100, badges, taskChecks, fullDays, maxStreak, completedCount };
     }
 
     async function hashSecret(value) {
@@ -911,199 +874,86 @@
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
         return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
       }
-      let h = 2166136261;
-      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
-      return String(h >>> 0);
+      let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0);
     }
 
-    /* App State */
     let state = load();
     autoUpdateChallengeStatuses();
 
-    let tab = 'today';
-    let chSub = 'active';
-    let activeChallengeId = null;
-    let selectedChDate = dateKey();
-    let selectedDate = dateKey();
+    let tab = 'today', chSub = 'active', activeChallengeId = null, selectedChDate = dateKey(), selectedDate = dateKey();
     let calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-    let draftRepeat = true;
-    let draftGoalId = null;
-    let draftPriority = 'normal';
-    let editingTaskId = null;
-    let editingGoalId = null;
-    let obStep = 0;
-
-    let draftChCat = 'Self-Improvement';
-    let draftChDuration = 30;
-    let draftChGoalId = null;
-    let draftChTasks = [''];
-    let editingChallengeId = null;
-    let draftChTaskIds = [null];
-    let countdownInterval = null;
-
-    let isLocked = state.profile.lock.enabled;
-    let enteredPin = '';
-    let hiddenAt = 0;
-    let setupLockType = 'pin';
-
-    let focusTaskId = null;
-    let focusChallengeId = null;
-    let focusMinutes = 25;
-    let focusRemainingMs = 25 * 60 * 1000;
-    let focusEndTime = null;
-    let focusInterval = null;
-    let focusFinished = false;
+    let draftRepeat = true, draftGoalId = null, draftPriority = 'normal', editingTaskId = null, editingGoalId = null, obStep = 0;
+    let draftChCat = 'Self-Improvement', draftChDuration = 30, draftChGoalId = null, draftChTasks = [''], editingChallengeId = null, draftChTaskIds = [null], countdownInterval = null;
+    let isLocked = state.profile.lock.enabled, enteredPin = '', hiddenAt = 0, setupLockType = 'pin';
+    let focusTaskId = null, focusChallengeId = null, focusMinutes = 25, focusRemainingMs = 25 * 60 * 1000, focusEndTime = null, focusInterval = null, focusFinished = false;
 
     function getActiveChallenge() {
       const ongoing = state.challenges.filter((c) => c.status === 'ongoing');
-      if (activeChallengeId) {
-        const found = ongoing.find((c) => c.id === activeChallengeId);
-        if (found) return found;
-      }
+      if (activeChallengeId) { const found = ongoing.find((c) => c.id === activeChallengeId); if (found) return found; }
       if (ongoing.length) { activeChallengeId = ongoing[0].id; return ongoing[0]; }
       return null;
     }
-
-    function renderAvatar(el, fallbackText) {
-      if (state.profile.photo) el.innerHTML = `<img src="${state.profile.photo}" alt="profile" />`;
-      else el.textContent = fallbackText;
-    }
-
-    function initials() {
-      const n = (state.profile.name || '').trim();
-      return n ? n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() : 'ME';
-    }
-
+    function renderAvatar(el, fallbackText) { if (state.profile.photo) el.innerHTML = `<img src="${state.profile.photo}" alt="profile" />`; else el.textContent = fallbackText; }
+    function initials() { const n = (state.profile.name || '').trim(); return n ? n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() : 'ME'; }
     function renderHeader() {
       document.getElementById('headerEyebrow').textContent = tab === 'challenges' ? 'Challenge mode' : readable(selectedDate);
       const suffix = state.profile.name ? `, ${state.profile.name}` : '';
-      document.getElementById('headerTitle').textContent =
-        tab === 'today' ? `Keep going${suffix}` : tab === 'goals' ? 'Goals' : tab === 'challenges' ? 'Challenges' : 'Calendar';
+      document.getElementById('headerTitle').textContent = tab === 'today' ? `Keep going${suffix}` : tab === 'goals' ? 'Goals' : tab === 'challenges' ? 'Challenges' : 'Calendar';
       renderAvatar(document.getElementById('avatarBtn'), initials());
     }
-
-    function toggleRestDay(key) {
-      const i = state.restDates.indexOf(key);
-      if (i >= 0) state.restDates.splice(i, 1);
-      else state.restDates.push(key);
-      save(); render();
-    }
+    function toggleRestDay(key) { const i = state.restDates.indexOf(key); if (i >= 0) state.restDates.splice(i, 1); else state.restDates.push(key); save(); render(); }
 
     function weeklySummaryHtml() {
-      const today = dateKey();
-      const days = [];
-      let sumPct = 0, counted = 0;
+      const today = dateKey(), days = []; let sumPct = 0, counted = 0;
       for (let i = -6; i <= 0; i++) {
-        const k = shiftKey(i);
-        const st = statsFor(k);
-        const label = fromKey(k).toLocaleDateString(undefined, { weekday: 'narrow' });
+        const k = shiftKey(i), st = statsFor(k), label = fromKey(k).toLocaleDateString(undefined, { weekday: 'narrow' });
         if (st.total > 0 && !st.rest) { sumPct += st.percent; counted++; }
         days.push({ k, label, pct: st.percent, total: st.total, rest: st.rest, isToday: k === today, isSel: k === selectedDate });
       }
-      const avg = counted > 0 ? Math.round(sumPct / counted) : 0;
-      return `
-        <div class="week-card">
-          <div class="week-head"><span>Last 7 days</span><span class="week-avg">${counted > 0 ? `${avg}% avg` : 'No data yet'}</span></div>
-          <div class="week-bars">
-            ${days.map((d) => `
-              <button class="week-col ${d.isToday ? 'today' : ''} ${d.isSel ? 'active' : ''} ${d.rest ? 'rest' : ''}" onclick="selectedDate='${d.k}';render()" aria-label="${d.k}">
-                <div class="bar-track"><div class="bar-fill ${d.pct === 100 && d.total > 0 ? 'full' : ''}" style="height:${d.rest ? 100 : d.total > 0 ? Math.max(d.pct, d.pct > 0 ? 12 : 0) : 0}%;opacity:${d.rest ? 0.35 : 1}"></div></div>
-                <span class="week-label">${d.label}</span>
-              </button>`).join('')}
-          </div>
-        </div>`;
+      return `<div class="week-card"><div class="week-head"><span>Last 7 days</span><span class="week-avg">${counted > 0 ? `${Math.round(sumPct / counted)}% avg` : 'No data yet'}</span></div><div class="week-bars">${days.map((d) => `<button class="week-col ${d.isToday ? 'today' : ''} ${d.isSel ? 'active' : ''} ${d.rest ? 'rest' : ''}" onclick="selectedDate='${d.k}';render()"><div class="bar-track"><div class="bar-fill ${d.pct === 100 && d.total > 0 ? 'full' : ''}" style="height:${d.rest ? 100 : d.total > 0 ? Math.max(d.pct, d.pct > 0 ? 12 : 0) : 0}%;opacity:${d.rest ? 0.35 : 1}"></div></div><span class="week-label">${d.label}</span></button>`).join('')}</div></div>`;
     }
 
     function heatmapHtml() {
-      const today = dateKey();
-      const endDow = fromKey(today).getDay();
-      const startKey = shiftKey(-(51 * 7 + endDow), today);
+      const today = dateKey(), startKey = shiftKey(-(51 * 7 + fromKey(today).getDay()), today);
       let cells = '', activeDays = 0, cursor = startKey;
       for (let i = 0; i < 52 * 7; i++) {
         if (cursor > today) cells += `<span class="hm-cell future"></span>`;
         else {
-          const st = statsFor(cursor);
-          let cls = '';
+          const st = statsFor(cursor); let cls = '';
           if (st.rest) { cls = 'rest'; activeDays++; }
           else if (st.total > 0 && st.done > 0) { activeDays++; cls = st.percent === 100 ? 'l4' : st.percent >= 70 ? 'l3' : st.percent >= 40 ? 'l2' : 'l1'; }
           if (cursor === selectedDate) cls += ' sel';
-          cells += `<button class="hm-cell ${cls}" onclick="jumpToDate('${cursor}')" aria-label="${cursor}"></button>`;
+          cells += `<button class="hm-cell ${cls}" onclick="jumpToDate('${cursor}')"></button>`;
         }
         cursor = shiftKey(1, cursor);
       }
       const selSt = statsFor(selectedDate);
       const selSummary = selSt.rest ? `${readable(selectedDate)} · Rest day` : selSt.total > 0 ? `${readable(selectedDate)} · ${selSt.percent}%` : `${readable(selectedDate)} · No tasks`;
-      return `
-        <div class="heatmap-card">
-          <div class="heatmap-head"><span>Year consistency</span><span style="color:var(--yellow);font-size:12px">${activeDays} active days</span></div>
-          <div id="heatmapScroll" class="heatmap-scroll"><div class="heatmap-grid">${cells}</div></div>
-          <div class="heatmap-foot">
-            <span>${selSummary}</span>
-            <span class="hm-legend">Less <i class="hm-swatch" style="background:#1C1C1C"></i><i class="hm-swatch" style="background:#4A3E0C"></i><i class="hm-swatch" style="background:#7D6812"></i><i class="hm-swatch" style="background:#C2A41A"></i><i class="hm-swatch" style="background:#FACC15"></i> More</span>
-          </div>
-        </div>`;
+      return `<div class="heatmap-card"><div class="heatmap-head"><span>Year consistency</span><span style="color:var(--yellow);font-size:12px">${activeDays} active days</span></div><div id="heatmapScroll" class="heatmap-scroll"><div class="heatmap-grid">${cells}</div></div><div class="heatmap-foot"><span>${selSummary}</span><span class="hm-legend">Less <i class="hm-swatch" style="background:#1C1C1C"></i><i class="hm-swatch" style="background:#4A3E0C"></i><i class="hm-swatch" style="background:#7D6812"></i><i class="hm-swatch" style="background:#C2A41A"></i><i class="hm-swatch" style="background:#FACC15"></i> More</span></div></div>`;
     }
-
-    function jumpToDate(key) {
-      selectedDate = key;
-      const d = fromKey(key);
-      calCursor = new Date(d.getFullYear(), d.getMonth(), 1);
-      render();
-    }
+    function jumpToDate(key) { selectedDate = key; const d = fromKey(key); calCursor = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
 
     function taskHtml(t, key) {
-      const done = t.completedDates.includes(key);
-      const goal = state.goals.find((g) => g.id === t.goalId);
-      const prio = t.priority || 'normal';
+      const done = t.completedDates.includes(key), goal = state.goals.find((g) => g.id === t.goalId), prio = t.priority || 'normal';
       const meta = [goal ? goal.title : '', t.repeatDaily ? 'Daily' : '', prio !== 'normal' ? PRIO_LABEL[prio] : ''].filter(Boolean).join(' · ');
-      return `
-        <div class="task-row ${done ? 'done' : ''}" onclick="toggleTask('${t.id}','${key}')">
-          <div class="check">${done ? '✓' : ''}</div>
-          <div style="flex:1;min-width:0">
-            <div class="task-title-row"><span class="prio-dot ${prio}"></span><div class="task-title">${esc(t.title)}</div></div>
-            ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
-            ${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}
-          </div>
-          <div class="row-actions">
-            ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}',null)">▶</button>` : ''}
-            <button class="icon-btn" title="Edit task" onclick="event.stopPropagation();openTaskModal(null,'${t.id}')">✎</button>
-            <button class="icon-btn del" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button>
-          </div>
-        </div>`;
+      return `<div class="task-row ${done ? 'done' : ''}" onclick="toggleTask('${t.id}','${key}')"><div class="check">${done ? '✓' : ''}</div><div style="flex:1;min-width:0"><div class="task-title-row"><span class="prio-dot ${prio}"></span><div class="task-title">${esc(t.title)}</div></div>${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}${meta ? `<div class="task-meta">${esc(meta)}</div>` : ''}</div><div class="row-actions">${!done ? `<button class="icon-btn play" onclick="event.stopPropagation();openFocus('${t.id}',null)">▶</button>` : ''}<button class="icon-btn" onclick="event.stopPropagation();openTaskModal(null,'${t.id}')">✎</button><button class="icon-btn del" onclick="event.stopPropagation();deleteTask('${t.id}')">×</button></div></div>`;
     }
 
-    function stopCountdown() {
-      if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
-    }
-
+    function stopCountdown() { if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; } }
     function updateCountdownEl() {
-      const el = document.getElementById('chCountdownVal');
-      const subEl = document.getElementById('chCountdownLbl');
-      const ch = getActiveChallenge();
+      const el = document.getElementById('chCountdownVal'), subEl = document.getElementById('chCountdownLbl'), ch = getActiveChallenge();
       if (!el || !ch) { stopCountdown(); return; }
-
       const now = new Date();
-      const [ey, em, ed] = ch.endDate.split('-').map(Number);
-      const endMs = new Date(ey, em - 1, ed, 23, 59, 59).getTime();
-      const [sy, sm, sd] = ch.startDate.split('-').map(Number);
-      const startMs = new Date(sy, sm - 1, sd, 0, 0, 0).getTime();
-
+      const [ey, em, ed] = ch.endDate.split('-').map(Number), endMs = new Date(ey, em - 1, ed, 23, 59, 59).getTime();
+      const [sy, sm, sd] = ch.startDate.split('-').map(Number), startMs = new Date(sy, sm - 1, sd, 0, 0, 0).getTime();
       if (now.getTime() < startMs) {
         const diff = startMs - now.getTime();
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`;
+        el.textContent = `${Math.floor(diff / 86400000)}d ${String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0')}h ${String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0')}m`;
         if (subEl) subEl.textContent = `Starts ${shortDate(ch.startDate)}`;
         return;
       }
-
       const diff = Math.max(0, endMs - now.getTime());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+      el.textContent = `${Math.floor(diff / 86400000)}d ${String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0')}h ${String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0')}m ${String(Math.floor((diff % 60000) / 1000)).padStart(2, '0')}s`;
       if (subEl) subEl.textContent = diff > 0 ? `Until ${shortDate(ch.endDate)}` : 'Final moments';
     }
 
@@ -1112,323 +962,83 @@
       const completed = state.challenges.filter((c) => c.status === 'completed');
       const failed = state.challenges.filter((c) => c.status === 'failed');
       const rewards = computeChallengeRewards();
-
-      const nav = `
-        <div class="sub-tabs">
-          <button class="sub-tab ${chSub === 'active' ? 'active' : ''}" onclick="setChSub('active')">Active${ongoing.length ? ` (${ongoing.length})` : ''}</button>
-          <button class="sub-tab ${chSub === 'explore' ? 'active' : ''}" onclick="setChSub('explore')">Explore</button>
-          <button class="sub-tab ${chSub === 'history' ? 'active' : ''}" onclick="setChSub('history')">History</button>
-          <button class="sub-tab ${chSub === 'awards' ? 'active' : ''}" onclick="setChSub('awards')">Awards</button>
-        </div>`;
+      const nav = `<div class="sub-tabs"><button class="sub-tab ${chSub === 'active' ? 'active' : ''}" onclick="setChSub('active')">Active${ongoing.length ? ` (${ongoing.length})` : ''}</button><button class="sub-tab ${chSub === 'explore' ? 'active' : ''}" onclick="setChSub('explore')">Explore</button><button class="sub-tab ${chSub === 'history' ? 'active' : ''}" onclick="setChSub('history')">History</button><button class="sub-tab ${chSub === 'awards' ? 'active' : ''}" onclick="setChSub('awards')">Awards</button></div>`;
 
       if (chSub === 'active') {
         const ch = getActiveChallenge();
-        if (!ch) {
-          return `${nav}
-            <div class="progress-card" style="text-align:center;padding:28px 20px">
-              <div style="font-size:32px;margin-bottom:8px">⚡</div>
-              <div style="font-size:18px;font-weight:700;margin-bottom:6px">No active challenge</div>
-              <div style="font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:18px">Pick a 7, 21, 30, 60, or 90-day challenge — set a target date and check off daily tasks to reach that level.</div>
-              <button class="primary-btn" style="margin-bottom:10px" onclick="openChallengeModal(null,null)">+ Create custom challenge</button>
-              <button class="secondary-btn accent" style="width:100%" onclick="setChSub('explore')">Browse pre-built challenges</button>
-            </div>`;
-        }
-
-        const m = getChallengeMetrics(ch);
-        const today = dateKey();
-        if (selectedChDate < ch.startDate || selectedChDate > ch.endDate || selectedChDate > today) {
-          selectedChDate = today < ch.startDate ? ch.startDate : today > ch.endDate ? ch.endDate : today;
-        }
-        const dayStats = getChallengeDayStats(ch, selectedChDate);
-        const linkedGoal = ch.goalId ? state.goals.find((g) => g.id === ch.goalId) : null;
-
-        const motive = !m.started
-          ? `Ready for Day 1 on ${shortDate(ch.startDate)}.`
-          : dayStats.total > 0 && dayStats.done === dayStats.total
-            ? `Day cleared! Every step compounds.`
-            : m.remainingDays === 0
-              ? `Final day — finish strong!`
-              : `You can still make it — ${dayStats.remaining} ${dayStats.remaining === 1 ? 'task' : 'tasks'} left on ${readable(selectedChDate)}.`;
-
-        const switcher = ongoing.length > 1
-          ? `<div class="chips">${ongoing.map((c) => `<button class="chip ${c.id === ch.id ? 'active' : ''}" onclick="selectActiveChallenge('${c.id}')">${esc(c.name)}</button>`).join('')}</div>`
-          : '';
-
-        const leaderboard = ch.friends.length
-          ? `<div class="goal-card" style="margin-top:14px">
-              <div class="section-row" style="margin:0"><span style="font-size:14px;font-weight:700">Friends comparison</span><button class="goal-link" onclick="openSocialModal('${ch.id}')">+ Add / share</button></div>
-              <div class="list" style="gap:8px">
-                ${[{ name: `${state.profile.name || 'You'} (You)`, pct: m.overallPct, streak: m.curStreak, me: true }, ...ch.friends.map((f) => ({ ...f, me: false }))]
-                  .sort((a, b) => b.pct - a.pct || b.streak - a.streak)
-                  .map((p) => `<div class="friend-row ${p.me ? 'me' : ''}"><div class="friend-top"><strong>${esc(p.name)}</strong><span style="color:var(--yellow);font-weight:700">${p.pct}% · ${p.streak}d</span></div><div class="track thin"><div class="fill" style="width:${p.pct}%"></div></div></div>`).join('')}
-              </div>
-            </div>`
-          : '';
-
-        const quickShiftBtn = ch.startDate === today
-          ? `<button class="secondary-btn accent" onclick="moveChallengeTo('${ch.id}','tomorrow')">Start tomorrow</button>`
-          : ch.startDate > today
-            ? `<button class="secondary-btn accent" onclick="moveChallengeTo('${ch.id}','today')">Start today</button>`
-            : '';
-
-        return `${nav}
-          <div class="section-row" style="margin-top:0">
-            <span class="section-title">Dashboard</span>
-            <button class="add-pill" onclick="openChallengeModal(null,null)">+ New</button>
-          </div>
-          ${switcher}
-
+        if (!ch) return `${nav}<div class="progress-card" style="text-align:center;padding:28px 20px"><div style="font-size:32px;margin-bottom:8px">⚡</div><div style="font-size:18px;font-weight:700;margin-bottom:6px">No active challenge</div><div style="font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:18px">Pick a 7, 21, 30, 60, or 90-day challenge — set a target date and check off daily tasks.</div><button class="primary-btn" style="margin-bottom:10px" onclick="openChallengeModal(null,null)">+ Create custom challenge</button><button class="secondary-btn accent" style="width:100%" onclick="setChSub('explore')">Browse pre-built challenges</button></div>`;
+        const m = getChallengeMetrics(ch), today = dateKey();
+        if (selectedChDate < ch.startDate || selectedChDate > ch.endDate || selectedChDate > today) selectedChDate = today < ch.startDate ? ch.startDate : today > ch.endDate ? ch.endDate : today;
+        const dayStats = getChallengeDayStats(ch, selectedChDate), linkedGoal = ch.goalId ? state.goals.find((g) => g.id === ch.goalId) : null;
+        const motive = !m.started ? `Ready for Day 1 on ${shortDate(ch.startDate)}.` : dayStats.total > 0 && dayStats.done === dayStats.total ? `Day cleared! Every step compounds.` : m.remainingDays === 0 ? `Final day — finish strong!` : `You can still make it — ${dayStats.remaining} ${dayStats.remaining === 1 ? 'task' : 'tasks'} left on ${readable(selectedChDate)}.`;
+        const switcher = ongoing.length > 1 ? `<div class="chips">${ongoing.map((c) => `<button class="chip ${c.id === ch.id ? 'active' : ''}" onclick="selectActiveChallenge('${c.id}')">${esc(c.name)}</button>`).join('')}</div>` : '';
+        const leaderboard = ch.friends.length ? `<div class="goal-card" style="margin-top:14px"><div class="section-row" style="margin:0"><span style="font-size:14px;font-weight:700">Friends comparison</span><button class="goal-link" onclick="openSocialModal('${ch.id}')">+ Add / share</button></div><div class="list" style="gap:8px">${[{ name: `${state.profile.name || 'You'} (You)`, pct: m.overallPct, streak: m.curStreak, me: true }, ...ch.friends.map((f) => ({ ...f, me: false }))].sort((a, b) => b.pct - a.pct || b.streak - a.streak).map((p) => `<div class="friend-row ${p.me ? 'me' : ''}"><div class="friend-top"><strong>${esc(p.name)}</strong><span style="color:var(--yellow);font-weight:700">${p.pct}% · ${p.streak}d</span></div><div class="track thin"><div class="fill" style="width:${p.pct}%"></div></div></div>`).join('')}</div></div>` : '';
+        const quickShiftBtn = ch.startDate === today ? `<button class="secondary-btn accent" onclick="moveChallengeTo('${ch.id}','tomorrow')">Start tomorrow</button>` : ch.startDate > today ? `<button class="secondary-btn accent" onclick="moveChallengeTo('${ch.id}','today')">Start today</button>` : '';
+        return `${nav}<div class="section-row" style="margin-top:0"><span class="section-title">Dashboard</span><button class="add-pill" onclick="openChallengeModal(null,null)">+ New</button></div>${switcher}
           <div class="ch-hero">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span class="ch-cat">${esc(ch.category)}</span>
-              <span style="font-size:12px;color:var(--muted);font-weight:600">Day ${m.started ? m.dayNumber : 0} / ${m.totalDays}</span>
-            </div>
-            <div class="ch-title">${esc(ch.name)}</div>
-            ${ch.target ? `<div class="ch-target">Target: ${esc(ch.target)}</div>` : ''}
-            ${linkedGoal ? `<div class="task-meta" style="color:var(--yellow)">Linked goal: ${esc(linkedGoal.title)}</div>` : ''}
-
-            <div class="ch-countdown">
-              <div><div class="cd-lbl">${m.started ? 'Countdown to target date' : 'Starts in'}</div><div id="chCountdownVal" class="cd-time">--d --h --m</div></div>
-              <div id="chCountdownLbl" class="cd-lbl" style="text-align:right">Until ${shortDate(ch.endDate)}</div>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-              <span style="font-size:12.5px;color:var(--muted);font-weight:600">Overall completion</span>
-              <span style="font-size:18px;font-weight:700;color:var(--yellow)">${m.overallPct}%</span>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="ch-cat">${esc(ch.category)}</span><span style="font-size:12px;color:var(--muted);font-weight:600">Day ${m.started ? m.dayNumber : 0} / ${m.totalDays}</span></div>
+            <div class="ch-title">${esc(ch.name)}</div>${ch.target ? `<div class="ch-target">Target: ${esc(ch.target)}</div>` : ''}${linkedGoal ? `<div class="task-meta" style="color:var(--yellow)">Linked goal: ${esc(linkedGoal.title)}</div>` : ''}
+            <div class="ch-countdown"><div><div class="cd-lbl">${m.started ? 'Countdown to target date' : 'Starts in'}</div><div id="chCountdownVal" class="cd-time">--d --h --m</div></div><div id="chCountdownLbl" class="cd-lbl" style="text-align:right">Until ${shortDate(ch.endDate)}</div></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><span style="font-size:12.5px;color:var(--muted);font-weight:600">Overall completion</span><span style="font-size:18px;font-weight:700;color:var(--yellow)">${m.overallPct}%</span></div>
             <div class="track"><div class="fill" style="width:${m.overallPct}%"></div></div>
-
-            <div class="streak-row tri" style="margin-top:12px;margin-bottom:0">
-              <div class="mini-stat"><div class="mini-stat-val">${m.curStreak}d</div><div class="mini-stat-lbl">Streak</div></div>
-              <div class="mini-stat"><div class="mini-stat-val">${m.fullDays}</div><div class="mini-stat-lbl">Days won</div></div>
-              <div class="mini-stat"><div class="mini-stat-val">${m.remainingDays}d</div><div class="mini-stat-lbl">Left</div></div>
-            </div>
+            <div class="streak-row tri" style="margin-top:12px;margin-bottom:0"><div class="mini-stat"><div class="mini-stat-val">${m.curStreak}d</div><div class="mini-stat-lbl">Streak</div></div><div class="mini-stat"><div class="mini-stat-val">${m.fullDays}</div><div class="mini-stat-lbl">Days won</div></div><div class="mini-stat"><div class="mini-stat-val">${m.remainingDays}d</div><div class="mini-stat-lbl">Left</div></div></div>
             <div class="gentle-msg ${dayStats.total > 0 && dayStats.done === dayStats.total ? 'done' : ''}" style="margin-top:11px">${motive}</div>
           </div>
-
-          <div class="section-row">
-            <div>
-              <div class="section-title">Daily check-in · ${readable(selectedChDate)}</div>
-              <div class="task-meta">${dayStats.done} of ${dayStats.total} done (${dayStats.pct}%)</div>
-            </div>
-            <button class="goal-link" onclick="openSocialModal('${ch.id}')">Friends</button>
-          </div>
+          <div class="section-row"><div><div class="section-title">Daily check-in · ${readable(selectedChDate)}</div><div class="task-meta">${dayStats.done} of ${dayStats.total} done (${dayStats.pct}%)</div></div><button class="goal-link" onclick="openSocialModal('${ch.id}')">Friends</button></div>
           <div class="track thin" style="margin-bottom:12px"><div class="fill" style="width:${dayStats.pct}%"></div></div>
-
-          <div class="list" style="margin-bottom:16px">
-            ${ch.dailyTasks.map((t) => {
-              const done = t.completedDates.includes(selectedChDate);
-              return `
-                <div class="task-row ${done ? 'done' : ''}" onclick="toggleChallengeTask('${ch.id}','${t.id}','${selectedChDate}')">
-                  <div class="check">${done ? '✓' : ''}</div>
-                  <div style="flex:1;min-width:0">
-                    <div class="task-title">${esc(t.title)}</div>
-                    <div class="task-meta">${done ? 'Completed (+15 XP)' : 'Tap to check in'}</div>
-                  </div>
-                  ${!done ? `<button class="icon-btn play" title="Focus timer" onclick="event.stopPropagation();openFocus('${t.id}','${ch.id}')">▶</button>` : ''}
-                </div>`;
-            }).join('')}
-          </div>
-
-          <div class="cal-card" style="margin-bottom:12px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:14px;font-weight:700">Challenge heatmap</span>
-              <span style="font-size:11.5px;color:var(--muted)">${m.missedDays} missed</span>
-            </div>
-            <div class="ch-heatmap">
-              ${m.dayList.map((d) => `<button class="ch-day-box ${d.stateCls} ${d.isToday ? 'today' : ''} ${d.key === selectedChDate ? 'sel' : ''}" onclick="${d.isFuture ? '' : `selectedChDate='${d.key}';render()`}" title="Day ${d.day} (${d.key})">${d.day}</button>`).join('')}
-            </div>
-            <div class="cal-legend">
-              <span class="legend-item"><span class="hm-swatch" style="background:var(--yellow)"></span>Done</span>
-              <span class="legend-item"><span class="hm-swatch" style="background:#7D6812"></span>Partial</span>
-              <span class="legend-item"><span class="hm-swatch" style="background:var(--miss-bg);border:1px solid var(--miss-border)"></span>Missed</span>
-              <span class="legend-item"><span class="hm-swatch" style="background:var(--surface);border:1px solid var(--border)"></span>Pending</span>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button class="secondary-btn" onclick="openChallengeModal(null,'${ch.id}')">✎ Edit</button>
-            ${quickShiftBtn}
-            <button class="secondary-btn danger" onclick="deleteChallenge('${ch.id}')">Delete</button>
-          </div>
-          <div class="btn-row">
-            <button class="secondary-btn" onclick="openSocialModal('${ch.id}')">Share w/ friends</button>
-            <button class="secondary-btn accent" onclick="setChallengeStatus('${ch.id}','completed')">Complete</button>
-            <button class="secondary-btn danger" onclick="setChallengeStatus('${ch.id}','failed')">End early</button>
-          </div>
+          <div class="list" style="margin-bottom:16px">${ch.dailyTasks.map((t) => { const done = t.completedDates.includes(selectedChDate); return `<div class="task-row ${done ? 'done' : ''}" onclick="toggleChallengeTask('${ch.id}','${t.id}','${selectedChDate}')"><div class="check">${done ? '✓' : ''}</div><div style="flex:1;min-width:0"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${done ? 'Completed (+15 XP)' : 'Tap to check in'}</div></div>${!done ? `<button class="icon-btn play" onclick="event.stopPropagation();openFocus('${t.id}','${ch.id}')">▶</button>` : ''}</div>`; }).join('')}</div>
+          <div class="cal-card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:700">Challenge heatmap</span><span style="font-size:11.5px;color:var(--muted)">${m.missedDays} missed</span></div><div class="ch-heatmap">${m.dayList.map((d) => `<button class="ch-day-box ${d.stateCls} ${d.isToday ? 'today' : ''} ${d.key === selectedChDate ? 'sel' : ''}" onclick="${d.isFuture ? '' : `selectedChDate='${d.key}';render()`}">${d.day}</button>`).join('')}</div><div class="cal-legend"><span class="legend-item"><span class="hm-swatch" style="background:var(--yellow)"></span>Done</span><span class="legend-item"><span class="hm-swatch" style="background:#7D6812"></span>Partial</span><span class="legend-item"><span class="hm-swatch" style="background:var(--miss-bg);border:1px solid var(--miss-border)"></span>Missed</span><span class="legend-item"><span class="hm-swatch" style="background:var(--surface);border:1px solid var(--border)"></span>Pending</span></div></div>
+          <div class="btn-row"><button class="secondary-btn" onclick="openChallengeModal(null,'${ch.id}')">✎ Edit</button>${quickShiftBtn}<button class="secondary-btn danger" onclick="deleteChallenge('${ch.id}')">Delete</button></div>
+          <div class="btn-row"><button class="secondary-btn" onclick="openSocialModal('${ch.id}')">Share w/ friends</button><button class="secondary-btn accent" onclick="setChallengeStatus('${ch.id}','completed')">Complete</button><button class="secondary-btn danger" onclick="setChallengeStatus('${ch.id}','failed')">End early</button></div>
           ${leaderboard}`;
       }
 
       if (chSub === 'explore') {
-        return `${nav}
-          <div class="section-row" style="margin-top:0">
-            <span class="section-title">Pre-built challenges</span>
-            <button class="add-pill" onclick="openChallengeModal(null,null)">+ Custom</button>
-          </div>
-          <div class="list">
-            ${CH_TEMPLATES.map((tpl) => `
-              <div class="tpl-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                  <span class="ch-cat">${esc(tpl.category)}</span>
-                  <span style="font-size:12px;color:var(--yellow);font-weight:700">${tpl.duration} days</span>
-                </div>
-                <div><div class="goal-title">${esc(tpl.name)}</div><div class="goal-note">${esc(tpl.target)}</div></div>
-                <div class="tpl-tasks">${tpl.tasks.map((t) => `<span class="tpl-tag">${esc(t)}</span>`).join('')}</div>
-                <button class="secondary-btn accent" style="width:100%" onclick="openChallengeModal('${tpl.id}',null)">Use template</button>
-              </div>`).join('')}
-          </div>`;
+        return `${nav}<div class="section-row" style="margin-top:0"><span class="section-title">Pre-built challenges</span><button class="add-pill" onclick="openChallengeModal(null,null)">+ Custom</button></div><div class="list">${CH_TEMPLATES.map((tpl) => `<div class="tpl-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="ch-cat">${esc(tpl.category)}</span><span style="font-size:12px;color:var(--yellow);font-weight:700">${tpl.duration} days</span></div><div><div class="goal-title">${esc(tpl.name)}</div><div class="goal-note">${esc(tpl.target)}</div></div><div class="tpl-tasks">${tpl.tasks.map((t) => `<span class="tpl-tag">${esc(t)}</span>`).join('')}</div><button class="secondary-btn accent" style="width:100%" onclick="openChallengeModal('${tpl.id}',null)">Use template</button></div>`).join('')}</div>`;
       }
 
       if (chSub === 'history') {
         const cardHtml = (c) => {
           const m = getChallengeMetrics(c);
-          return `
-            <div class="goal-card">
-              <div class="goal-top">
-                <div style="flex:1;min-width:0">
-                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
-                    <span class="status-badge ${c.status}">${c.status}</span>
-                    <span style="font-size:11px;color:var(--muted)">${esc(c.category)} · ${m.totalDays}d</span>
-                  </div>
-                  <div class="goal-title">${esc(c.name)}</div>
-                  <div class="goal-note">${shortDate(c.startDate)} → ${shortDate(c.endDate)} · Best streak ${m.bestStreak}d</div>
-                </div>
-                <div class="goal-pct">${m.overallPct}%</div>
-              </div>
-              <div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div>
-              <div class="goal-footer">
-                <span>${m.fullDays}/${m.totalDays} days won</span>
-                <div class="goal-actions">
-                  ${c.status === 'ongoing'
-                    ? `<button class="goal-link" onclick="selectActiveChallenge('${c.id}');setChSub('active')">Open</button>`
-                    : `<button class="goal-link" onclick="restartChallenge('${c.id}')">Restart</button>`}
-                  <button class="goal-link subtle" onclick="openChallengeModal(null,'${c.id}')">Edit</button>
-                  <button class="goal-link danger" onclick="deleteChallenge('${c.id}')">Delete</button>
-                </div>
-              </div>
-            </div>`;
+          return `<div class="goal-card"><div class="goal-top"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap"><span class="status-badge ${c.status}">${c.status}</span><span style="font-size:11px;color:var(--muted)">${esc(c.category)} · ${m.totalDays}d</span></div><div class="goal-title">${esc(c.name)}</div><div class="goal-note">${shortDate(c.startDate)} → ${shortDate(c.endDate)} · Best streak ${m.bestStreak}d</div></div><div class="goal-pct">${m.overallPct}%</div></div><div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div><div class="goal-footer"><span>${m.fullDays}/${m.totalDays} days won</span><div class="goal-actions">${c.status === 'ongoing' ? `<button class="goal-link" onclick="selectActiveChallenge('${c.id}');setChSub('active')">Open</button>` : `<button class="goal-link" onclick="restartChallenge('${c.id}')">Restart</button>`}<button class="goal-link subtle" onclick="openChallengeModal(null,'${c.id}')">Edit</button><button class="goal-link danger" onclick="deleteChallenge('${c.id}')">Delete</button></div></div></div>`;
         };
-        const group = (title, items) => items.length
-          ? `<div class="section-row" style="margin-top:12px"><span class="section-title">${title} (${items.length})</span></div><div class="list">${items.map(cardHtml).join('')}</div>`
-          : '';
+        const group = (title, items) => items.length ? `<div class="section-row" style="margin-top:12px"><span class="section-title">${title} (${items.length})</span></div><div class="list">${items.map(cardHtml).join('')}</div>` : '';
         return `${nav}${state.challenges.length === 0 ? `<div class="empty">No challenge history yet.<br/>Start a challenge from <strong>Explore</strong> or create your own.</div>` : `${group('Ongoing', ongoing)}${group('Completed', completed)}${group('Failed', failed)}`}`;
       }
 
       const unlockedCount = rewards.badges.filter((b) => b.unlocked).length;
-      return `${nav}
-        <div class="xp-card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
-            <div><div class="eyebrow">Level ${rewards.lvl.level}</div><div style="font-size:22px;font-weight:700;margin-top:2px">${rewards.lvl.name}</div></div>
-            <div style="text-align:right"><div style="font-size:22px;font-weight:700;color:var(--yellow)">${rewards.totalXp} XP</div><div style="font-size:11px;color:var(--muted)">${rewards.nextLvl ? `${rewards.nextLvl.minXp - rewards.totalXp} XP to Lv.${rewards.nextLvl.level}` : 'Max level!'}</div></div>
-          </div>
-          <div class="track"><div class="fill" style="width:${rewards.lvlPct}%"></div></div>
-          <div class="streak-row tri" style="margin-top:12px;margin-bottom:0">
-            <div class="mini-stat"><div class="mini-stat-val">${rewards.taskChecks}</div><div class="mini-stat-lbl">Check-ins</div></div>
-            <div class="mini-stat"><div class="mini-stat-val">${rewards.maxStreak}d</div><div class="mini-stat-lbl">Top streak</div></div>
-            <div class="mini-stat"><div class="mini-stat-val">${rewards.completedCount}</div><div class="mini-stat-lbl">Won</div></div>
-          </div>
-        </div>
-        <div class="section-row"><span class="section-title">Badges (${unlockedCount}/${rewards.badges.length})</span></div>
-        <div class="badge-grid">
-          ${rewards.badges.map((b) => `<div class="badge-card ${b.unlocked ? 'unlocked' : ''}"><div class="badge-ico">${b.ico}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div><div class="badge-xp">${b.unlocked ? `Unlocked · +${b.xp} XP` : `Locked · +${b.xp} XP`}</div></div>`).join('')}
-        </div>`;
+      return `${nav}<div class="xp-card"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px"><div><div class="eyebrow">Level ${rewards.lvl.level}</div><div style="font-size:22px;font-weight:700;margin-top:2px">${rewards.lvl.name}</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:700;color:var(--yellow)">${rewards.totalXp} XP</div><div style="font-size:11px;color:var(--muted)">${rewards.nextLvl ? `${rewards.nextLvl.minXp - rewards.totalXp} XP to Lv.${rewards.nextLvl.level}` : 'Max level!'}</div></div></div><div class="track"><div class="fill" style="width:${rewards.lvlPct}%"></div></div><div class="streak-row tri" style="margin-top:12px;margin-bottom:0"><div class="mini-stat"><div class="mini-stat-val">${rewards.taskChecks}</div><div class="mini-stat-lbl">Check-ins</div></div><div class="mini-stat"><div class="mini-stat-val">${rewards.maxStreak}d</div><div class="mini-stat-lbl">Top streak</div></div><div class="mini-stat"><div class="mini-stat-val">${rewards.completedCount}</div><div class="mini-stat-lbl">Won</div></div></div></div><div class="section-row"><span class="section-title">Badges (${unlockedCount}/${rewards.badges.length})</span></div><div class="badge-grid">${rewards.badges.map((b) => `<div class="badge-card ${b.unlocked ? 'unlocked' : ''}"><div class="badge-ico">${b.ico}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div><div class="badge-xp">${b.unlocked ? `Unlocked · +${b.xp} XP` : `Locked · +${b.xp} XP`}</div></div>`).join('')}</div>`;
     }
 
     function render() {
-      stopCountdown();
-      renderHeader();
+      stopCountdown(); renderHeader();
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      const content = document.getElementById('content');
-      const st = statsFor(selectedDate);
+      const content = document.getElementById('content'), st = statsFor(selectedDate);
 
       if (tab === 'today') {
-        const streaks = computeStreaks();
-        const ongoingCh = state.challenges.filter((c) => c.status === 'ongoing');
-        const chStrip = ongoingCh.length
-          ? (() => {
-              const ch = getActiveChallenge();
-              const ds = getChallengeDayStats(ch, dateKey());
-              const m = getChallengeMetrics(ch);
-              return `
-                <button class="goal-card" style="width:100%;text-align:left;cursor:pointer;margin-bottom:14px;border-color:var(--yellow-border)" onclick="tab='challenges';chSub='active';render()">
-                  <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
-                    <span class="eyebrow">Active challenge · Day ${m.started ? m.dayNumber : 0}/${m.totalDays}</span>
-                    <span style="font-size:12px;color:var(--yellow);font-weight:700">${m.started ? `${ds.done}/${ds.total} today →` : `Starts ${shortDate(ch.startDate)} →`}</span>
-                  </div>
-                  <div style="font-size:15px;font-weight:600">${esc(ch.name)}</div>
-                  <div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div>
-                </button>`;
-            })()
-          : '';
-
-        const gentle = st.rest ? 'Rest day active — your streak is safe.'
-          : st.total === 0 ? 'Start small. Add one task for today.'
-          : st.remaining === 0 ? 'All done. Nicely paced.'
-          : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
-
-        content.innerHTML = `
-          <div class="progress-card">
-            <div class="progress-top">
-              <div><div class="progress-label">${selectedDate === dateKey() ? "Today's progress" : readable(selectedDate) + ' progress'}</div><div class="progress-sub">${st.done} of ${st.total} tasks completed</div></div>
-              <div class="percent-big">${st.percent}%</div>
-            </div>
-            <div class="track"><div class="fill" style="width:${st.percent}%"></div></div>
-            <div class="progress-bottom">
-              <div class="gentle-msg ${st.rest || (st.total > 0 && st.remaining === 0) ? 'done' : ''}">${gentle}</div>
-              <button class="rest-btn ${st.rest ? 'active' : ''}" onclick="toggleRestDay('${selectedDate}')">${st.rest ? 'Rest day ✓' : 'Rest day'}</button>
-            </div>
-          </div>
-          <div class="streak-row">
-            <div class="streak-card"><div><div class="streak-label">Current streak</div><div class="streak-sub">Never miss twice</div></div><div class="streak-val">${streaks.current}<span>d</span></div></div>
-            <div class="streak-card"><div><div class="streak-label">Best streak</div><div class="streak-sub">All-time record</div></div><div class="streak-val">${streaks.best}<span>d</span></div></div>
-          </div>
-          ${chStrip}
-          ${weeklySummaryHtml()}
-          ${selectedDate !== dateKey() ? `<button class="jump-today" onclick="selectedDate=dateKey();render()">← Jump back to today</button>` : ''}
-          <div class="section-row"><div class="section-title">Tasks</div><button class="add-pill" onclick="openTaskModal(null,null)">+ Add task</button></div>
-          ${st.active.length
-            ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div><div class="prio-hint"><span><i class="prio-dot high"></i>High</span><span><i class="prio-dot normal"></i>Normal</span><span><i class="prio-dot easy"></i>Easy</span><span>▶ Timer</span></div>`
-            : `<div class="empty">Nothing planned yet.<br/>Tap <strong>+ Add task</strong> to begin.</div>`}`;
+        const streaks = computeStreaks(), ongoingCh = state.challenges.filter((c) => c.status === 'ongoing');
+        const chStrip = ongoingCh.length ? (() => {
+          const ch = getActiveChallenge(), ds = getChallengeDayStats(ch, dateKey()), m = getChallengeMetrics(ch);
+          return `<button class="goal-card" style="width:100%;text-align:left;cursor:pointer;margin-bottom:14px;border-color:var(--yellow-border)" onclick="tab='challenges';chSub='active';render()"><div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span class="eyebrow">Active challenge · Day ${m.started ? m.dayNumber : 0}/${m.totalDays}</span><span style="font-size:12px;color:var(--yellow);font-weight:700">${m.started ? `${ds.done}/${ds.total} today →` : `Starts ${shortDate(ch.startDate)} →`}</span></div><div style="font-size:15px;font-weight:600">${esc(ch.name)}</div><div class="track thin"><div class="fill" style="width:${m.overallPct}%"></div></div></button>`;
+        })() : '';
+        const gentle = st.rest ? 'Rest day active — your streak is safe.' : st.total === 0 ? 'Start small. Add one task for today.' : st.remaining === 0 ? 'All done. Nicely paced.' : `You can still make it — ${st.remaining} ${st.remaining === 1 ? 'task' : 'tasks'} left.`;
+        content.innerHTML = `<div class="progress-card"><div class="progress-top"><div><div class="progress-label">${selectedDate === dateKey() ? "Today's progress" : readable(selectedDate) + ' progress'}</div><div class="progress-sub">${st.done} of ${st.total} tasks completed</div></div><div class="percent-big">${st.percent}%</div></div><div class="track"><div class="fill" style="width:${st.percent}%"></div></div><div class="progress-bottom"><div class="gentle-msg ${st.rest || (st.total > 0 && st.remaining === 0) ? 'done' : ''}">${gentle}</div><button class="rest-btn ${st.rest ? 'active' : ''}" onclick="toggleRestDay('${selectedDate}')">${st.rest ? 'Rest day ✓' : 'Rest day'}</button></div></div><div class="streak-row"><div class="streak-card"><div><div class="streak-label">Current streak</div><div class="streak-sub">Never miss twice</div></div><div class="streak-val">${streaks.current}<span>d</span></div></div><div class="streak-card"><div><div class="streak-label">Best streak</div><div class="streak-sub">All-time record</div></div><div class="streak-val">${streaks.best}<span>d</span></div></div></div>${chStrip}${weeklySummaryHtml()}${selectedDate !== dateKey() ? `<button class="jump-today" onclick="selectedDate=dateKey();render()">← Jump back to today</button>` : ''}<div class="section-row"><div class="section-title">Tasks</div><button class="add-pill" onclick="openTaskModal(null,null)">+ Add task</button></div>${st.active.length ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div><div class="prio-hint"><span><i class="prio-dot high"></i>High</span><span><i class="prio-dot normal"></i>Normal</span><span><i class="prio-dot easy"></i>Easy</span><span>▶ Timer</span></div>` : `<div class="empty">Nothing planned yet.<br/>Tap <strong>+ Add task</strong> to begin.</div>`}`;
       } else if (tab === 'goals') {
-        content.innerHTML = `
-          <div class="section-row"><div class="section-title">Your goals</div><button class="add-pill" onclick="openGoalModal(null)">+ New goal</button></div>
-          ${state.goals.length === 0 ? `<div class="empty">No goals yet.<br/>Create a goal to group your daily steps.</div>` : `<div class="list">${state.goals.map((g) => {
-            const linked = st.active.filter((t) => t.goalId === g.id);
-            const done = linked.filter((t) => t.completedDates.includes(selectedDate)).length;
-            const pct = linked.length ? Math.round((done / linked.length) * 100) : 0;
-            return `<div class="goal-card"><div class="goal-top"><div style="min-width:0;flex:1"><div class="goal-title">${esc(g.title)}</div>${g.note ? `<div class="goal-note">${esc(g.note)}</div>` : ''}</div><div class="goal-pct">${pct}%</div></div><div class="track thin"><div class="fill" style="width:${pct}%"></div></div><div class="goal-footer"><span>${linked.length ? `${done}/${linked.length} done (${readable(selectedDate)})` : 'No tasks linked yet'}</span><div class="goal-actions"><button class="goal-link" onclick="openTaskModal('${g.id}',null)">+ Task</button><button class="goal-link subtle" onclick="openGoalModal('${g.id}')">Edit</button><button class="goal-link danger" onclick="deleteGoal('${g.id}')">Delete</button></div></div></div>`;
-          }).join('')}</div>`}`;
+        content.innerHTML = `<div class="section-row"><div class="section-title">Your goals</div><button class="add-pill" onclick="openGoalModal(null)">+ New goal</button></div>${state.goals.length === 0 ? `<div class="empty">No goals yet.<br/>Create a goal to group your daily steps.</div>` : `<div class="list">${state.goals.map((g) => { const linked = st.active.filter((t) => t.goalId === g.id), done = linked.filter((t) => t.completedDates.includes(selectedDate)).length, pct = linked.length ? Math.round((done / linked.length) * 100) : 0; return `<div class="goal-card"><div class="goal-top"><div style="min-width:0;flex:1"><div class="goal-title">${esc(g.title)}</div>${g.note ? `<div class="goal-note">${esc(g.note)}</div>` : ''}</div><div class="goal-pct">${pct}%</div></div><div class="track thin"><div class="fill" style="width:${pct}%"></div></div><div class="goal-footer"><span>${linked.length ? `${done}/${linked.length} done (${readable(selectedDate)})` : 'No tasks linked yet'}</span><div class="goal-actions"><button class="goal-link" onclick="openTaskModal('${g.id}',null)">+ Task</button><button class="goal-link subtle" onclick="openGoalModal('${g.id}')">Edit</button><button class="goal-link danger" onclick="deleteGoal('${g.id}')">Delete</button></div></div></div>`; }).join('')}</div>`}`;
       } else if (tab === 'challenges') {
         content.innerHTML = renderChallengesTab();
-        if (chSub === 'active' && getActiveChallenge()) {
-          updateCountdownEl();
-          countdownInterval = setInterval(updateCountdownEl, 1000);
-        }
+        if (chSub === 'active' && getActiveChallenge()) { updateCountdownEl(); countdownInterval = setInterval(updateCountdownEl, 1000); }
       } else {
-        const y = calCursor.getFullYear(), m = calCursor.getMonth();
-        const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-        const monthLabel = calCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-        const today = dateKey();
-        let cells = '';
-        for (let i = 0; i < first; i++) cells += '<div></div>';
+        const y = calCursor.getFullYear(), m = calCursor.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+        const monthLabel = calCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), today = dateKey();
+        let cells = ''; for (let i = 0; i < first; i++) cells += '<div></div>';
         for (let d = 1; d <= days; d++) {
-          const k = dateKey(new Date(y, m, d)), ds = statsFor(k);
-          const isSel = k === selectedDate, isTod = k === today;
+          const k = dateKey(new Date(y, m, d)), ds = statsFor(k), isSel = k === selectedDate, isTod = k === today;
           const dotColor = ds.rest ? (isSel ? '#0A0A0A' : '#FACC15') : ds.total === 0 ? 'transparent' : isSel ? '#0A0A0A' : ds.done === ds.total ? '#FACC15' : ds.done > 0 ? '#A18A22' : '#52525B';
           cells += `<button class="cal-day ${isTod && !isSel ? 'today' : ''} ${isSel ? 'selected' : ''}" onclick="selectedDate='${k}';render()"><span>${d}</span><span class="cal-dot" style="background:${dotColor};${ds.rest && !isSel ? 'opacity:0.55' : ''}"></span></button>`;
         }
-        content.innerHTML = `
-          ${heatmapHtml()}
-          <div class="cal-card">
-            <div class="cal-head"><button class="cal-nav" onclick="shiftMonth(-1)">‹</button><span>${monthLabel}</span><button class="cal-nav" onclick="shiftMonth(1)">›</button></div>
-            <div class="cal-week"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
-            <div class="cal-grid">${cells}</div>
-            <div class="cal-legend"><span class="legend-item"><span class="cal-dot" style="background:#FACC15"></span>All done</span><span class="legend-item"><span class="cal-dot" style="background:#A18A22"></span>Partial</span><span class="legend-item"><span class="cal-dot" style="background:#52525B"></span>Pending</span></div>
-          </div>
-          <div class="section-row"><div><div class="section-title">${readable(selectedDate)}</div><div class="task-meta">${st.rest ? 'Rest day' : st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div></div><button class="add-pill" onclick="openTaskModal(null,null)">+ Add</button></div>
-          ${st.active.length ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>` : `<div class="empty">No tasks planned on ${readable(selectedDate)}.</div>`}`;
-        const hmScroll = document.getElementById('heatmapScroll');
-        if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
+        content.innerHTML = `${heatmapHtml()}<div class="cal-card"><div class="cal-head"><button class="cal-nav" onclick="shiftMonth(-1)">‹</button><span>${monthLabel}</span><button class="cal-nav" onclick="shiftMonth(1)">›</button></div><div class="cal-week"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div><div class="cal-grid">${cells}</div><div class="cal-legend"><span class="legend-item"><span class="cal-dot" style="background:#FACC15"></span>All done</span><span class="legend-item"><span class="cal-dot" style="background:#A18A22"></span>Partial</span><span class="legend-item"><span class="cal-dot" style="background:#52525B"></span>Pending</span></div></div><div class="section-row"><div><div class="section-title">${readable(selectedDate)}</div><div class="task-meta">${st.rest ? 'Rest day' : st.total ? `${st.percent}% · ${st.done}/${st.total} done` : 'No tasks'}</div></div><button class="add-pill" onclick="openTaskModal(null,null)">+ Add</button></div>${st.active.length ? `<div class="list">${st.active.map((t) => taskHtml(t, selectedDate)).join('')}</div>` : `<div class="empty">No tasks planned on ${readable(selectedDate)}.</div>`}`;
+        const hmScroll = document.getElementById('heatmapScroll'); if (hmScroll) hmScroll.scrollLeft = hmScroll.scrollWidth;
       }
     }
 
@@ -1436,403 +1046,189 @@
     function setChSub(s) { chSub = s; render(); }
     function selectActiveChallenge(id) { activeChallengeId = id; selectedChDate = dateKey(); render(); }
     function shiftMonth(delta) { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1); render(); }
-
-    function toggleTask(id, key) {
-      const t = state.tasks.find((x) => x.id === id);
-      if (!t) return;
-      const i = t.completedDates.indexOf(key);
-      if (i >= 0) t.completedDates.splice(i, 1); else t.completedDates.push(key);
-      save(); render();
-    }
-
-    function deleteTask(id) {
-      if (!confirm('Remove this task?')) return;
-      state.tasks = state.tasks.filter((t) => t.id !== id);
-      save(); render();
-    }
-
-    function deleteGoal(id) {
-      if (!confirm('Delete this goal? Linked tasks will remain as standalone tasks.')) return;
-      state.goals = state.goals.filter((g) => g.id !== id);
-      state.tasks.forEach((t) => { if (t.goalId === id) t.goalId = null; });
-      save(); render();
-    }
-
+    function toggleTask(id, key) { const t = state.tasks.find((x) => x.id === id); if (!t) return; const i = t.completedDates.indexOf(key); if (i >= 0) t.completedDates.splice(i, 1); else t.completedDates.push(key); save(); render(); }
+    function deleteTask(id) { if (!confirm('Remove this task?')) return; state.tasks = state.tasks.filter((t) => t.id !== id); save(); render(); }
+    function deleteGoal(id) { if (!confirm('Delete this goal? Linked tasks will remain as standalone tasks.')) return; state.goals = state.goals.filter((g) => g.id !== id); state.tasks.forEach((t) => { if (t.goalId === id) t.goalId = null; }); save(); render(); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeIfBg(e, id) { if (e.target.id === id) closeModal(id); }
 
     function openTaskModal(goalId, editId) {
-      editingTaskId = editId || null;
-      const existing = editingTaskId ? state.tasks.find((t) => t.id === editingTaskId) : null;
+      editingTaskId = editId || null; const existing = editingTaskId ? state.tasks.find((t) => t.id === editingTaskId) : null;
       document.getElementById('taskModalTitle').textContent = existing ? 'Edit task' : 'New task';
       document.getElementById('taskSaveBtn').textContent = existing ? 'Save changes' : 'Save task';
       document.getElementById('taskInput').value = existing ? existing.title : '';
       document.getElementById('taskNoteInput').value = existing ? (existing.note || '') : '';
       draftGoalId = existing ? existing.goalId : goalId;
       setPriority(existing ? (existing.priority || 'normal') : 'normal');
-      setRepeat(existing ? existing.repeatDaily : true);
-      renderGoalChips();
-      openModal('taskModal');
+      setRepeat(existing ? existing.repeatDaily : true); renderGoalChips(); openModal('taskModal');
     }
-
-    function setPriority(p) {
-      draftPriority = p;
-      document.getElementById('prioHigh').classList.toggle('active', p === 'high');
-      document.getElementById('prioNormal').classList.toggle('active', p === 'normal');
-      document.getElementById('prioEasy').classList.toggle('active', p === 'easy');
-    }
-
-    function setRepeat(daily) {
-      draftRepeat = daily;
-      document.getElementById('segDaily').classList.toggle('active', daily);
-      document.getElementById('segOnce').classList.toggle('active', !daily);
-      document.getElementById('segOnce').textContent = `${readable(selectedDate)} only`;
-    }
-
+    function setPriority(p) { draftPriority = p; document.getElementById('prioHigh').classList.toggle('active', p === 'high'); document.getElementById('prioNormal').classList.toggle('active', p === 'normal'); document.getElementById('prioEasy').classList.toggle('active', p === 'easy'); }
+    function setRepeat(daily) { draftRepeat = daily; document.getElementById('segDaily').classList.toggle('active', daily); document.getElementById('segOnce').classList.toggle('active', !daily); document.getElementById('segOnce').textContent = `${readable(selectedDate)} only`; }
     function renderGoalChips() {
-      const wrap = document.getElementById('goalChipsWrap');
-      if (!state.goals.length) { wrap.innerHTML = ''; return; }
+      const wrap = document.getElementById('goalChipsWrap'); if (!state.goals.length) { wrap.innerHTML = ''; return; }
       wrap.innerHTML = `<span class="field-label">Link to goal (optional)</span><div class="chips"><button class="chip ${draftGoalId === null ? 'active' : ''}" onclick="draftGoalId=null;renderGoalChips()">None</button>${state.goals.map((g) => `<button class="chip ${draftGoalId === g.id ? 'active' : ''}" onclick="draftGoalId='${g.id}';renderGoalChips()">${esc(g.title)}</button>`).join('')}</div>`;
     }
-
     function saveTask() {
-      const title = document.getElementById('taskInput').value.trim();
-      if (!title) return;
+      const title = document.getElementById('taskInput').value.trim(); if (!title) return;
       const note = document.getElementById('taskNoteInput').value.trim();
       if (editingTaskId) {
         const t = state.tasks.find((x) => x.id === editingTaskId);
-        if (t) {
-          t.title = title; t.note = note; t.priority = draftPriority; t.goalId = draftGoalId; t.repeatDaily = draftRepeat;
-          if (draftRepeat) { t.createdDate = t.createdDate || t.dueDate || selectedDate; t.dueDate = undefined; }
-          else { t.dueDate = t.dueDate || selectedDate; }
-        }
-      } else {
-        state.tasks.unshift({ id: 't-' + Date.now(), goalId: draftGoalId, title, note, priority: draftPriority, repeatDaily: draftRepeat, createdDate: selectedDate, dueDate: draftRepeat ? undefined : selectedDate, completedDates: [] });
-      }
+        if (t) { t.title = title; t.note = note; t.priority = draftPriority; t.goalId = draftGoalId; t.repeatDaily = draftRepeat; if (draftRepeat) { t.createdDate = t.createdDate || t.dueDate || selectedDate; t.dueDate = undefined; } else { t.dueDate = t.dueDate || selectedDate; } }
+      } else { state.tasks.unshift({ id: 't-' + Date.now(), goalId: draftGoalId, title, note, priority: draftPriority, repeatDaily: draftRepeat, createdDate: selectedDate, dueDate: draftRepeat ? undefined : selectedDate, completedDates: [] }); }
       editingTaskId = null; save(); closeModal('taskModal'); render();
     }
 
     function openGoalModal(editId) {
-      editingGoalId = editId || null;
-      const existing = editingGoalId ? state.goals.find((g) => g.id === editingGoalId) : null;
+      editingGoalId = editId || null; const existing = editingGoalId ? state.goals.find((g) => g.id === editingGoalId) : null;
       document.getElementById('goalModalTitle').textContent = existing ? 'Edit goal' : 'New goal';
       document.getElementById('goalSaveBtn').textContent = existing ? 'Save changes' : 'Create goal';
       document.getElementById('goalInput').value = existing ? existing.title : '';
       document.getElementById('goalNoteInput').value = existing ? (existing.note || '') : '';
       openModal('goalModal');
     }
-
     function saveGoal() {
-      const title = document.getElementById('goalInput').value.trim();
-      if (!title) return;
+      const title = document.getElementById('goalInput').value.trim(); if (!title) return;
       const note = document.getElementById('goalNoteInput').value.trim();
-      if (editingGoalId) {
-        const g = state.goals.find((x) => x.id === editingGoalId);
-        if (g) { g.title = title; g.note = note; }
-      } else {
-        state.goals.unshift({ id: 'g-' + Date.now(), title, note });
-      }
+      if (editingGoalId) { const g = state.goals.find((x) => x.id === editingGoalId); if (g) { g.title = title; g.note = note; } }
+      else { state.goals.unshift({ id: 'g-' + Date.now(), title, note }); }
       editingGoalId = null; save(); closeModal('goalModal'); render();
     }
 
-    /* Challenge Create / Edit / Shift Start / Delete */
     function openChallengeModal(templateId, editId) {
       editingChallengeId = editId || null;
       const existing = editingChallengeId ? state.challenges.find((c) => c.id === editingChallengeId) : null;
       const tpl = !existing && templateId ? CH_TEMPLATES.find((t) => t.id === templateId) : null;
-
       document.getElementById('chModalTitle').textContent = existing ? 'Edit challenge' : tpl ? 'Start template' : 'Create challenge';
       document.getElementById('chSaveBtn').textContent = existing ? 'Save changes' : 'Start challenge';
       document.getElementById('chNameInput').value = existing ? existing.name : tpl ? tpl.name : '';
       document.getElementById('chTargetInput').value = existing ? (existing.target || '') : tpl ? tpl.target : '';
-
       draftChCat = existing ? existing.category : tpl ? tpl.category : 'Self-Improvement';
       draftChDuration = existing ? existing.duration : tpl ? tpl.duration : 30;
       draftChGoalId = existing ? (existing.goalId || null) : null;
-
       if (existing) {
-        draftChTasks = existing.dailyTasks.map((t) => t.title);
-        draftChTaskIds = existing.dailyTasks.map((t) => t.id);
-        document.getElementById('chStartInput').value = existing.startDate;
-        document.getElementById('chEndInput').value = existing.endDate;
+        draftChTasks = existing.dailyTasks.map((t) => t.title); draftChTaskIds = existing.dailyTasks.map((t) => t.id);
+        document.getElementById('chStartInput').value = existing.startDate; document.getElementById('chEndInput').value = existing.endDate;
       } else {
-        draftChTasks = tpl ? tpl.tasks.slice() : ['', ''];
-        draftChTaskIds = draftChTasks.map(() => null);
-        const start = dateKey();
-        document.getElementById('chStartInput').value = start;
-        document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start);
+        draftChTasks = tpl ? tpl.tasks.slice() : ['', '']; draftChTaskIds = draftChTasks.map(() => null);
+        const start = dateKey(); document.getElementById('chStartInput').value = start; document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start);
       }
-
-      document.getElementById('chFormErr').textContent = '';
-      renderChModalPickers();
-      openModal('challengeModal');
+      document.getElementById('chFormErr').textContent = ''; renderChModalPickers(); openModal('challengeModal');
     }
-
     function renderChModalPickers() {
       document.getElementById('chCatChips').innerHTML = CH_CATEGORIES.map((cat) => `<button class="chip ${draftChCat === cat ? 'active' : ''}" onclick="draftChCat='${cat}';renderChModalPickers()">${cat}</button>`).join('');
       document.getElementById('chDurChips').innerHTML = CH_DURATIONS.map((d) => `<button class="chip ${draftChDuration === d ? 'active' : ''}" onclick="pickChDuration(${d})">${d} days</button>`).join('');
-
-      const gWrap = document.getElementById('chGoalLinkWrap');
-      gWrap.innerHTML = state.goals.length
-        ? `<span class="field-label">Link to existing goal (optional)</span><div class="chips"><button class="chip ${draftChGoalId === null ? 'active' : ''}" onclick="draftChGoalId=null;renderChModalPickers()">None</button>${state.goals.map((g) => `<button class="chip ${draftChGoalId === g.id ? 'active' : ''}" onclick="draftChGoalId='${g.id}';renderChModalPickers()">${esc(g.title)}</button>`).join('')}</div>`
-        : '';
-
-      document.getElementById('chDraftTasks').innerHTML = draftChTasks.map((val, i) => `
-        <div class="draft-task-row">
-          <input class="input" value="${esc(val)}" placeholder="Daily task ${i + 1}" oninput="draftChTasks[${i}]=this.value" />
-          ${draftChTasks.length > 1 ? `<button class="draft-rm" onclick="draftChTasks.splice(${i},1);draftChTaskIds.splice(${i},1);renderChModalPickers()">×</button>` : ''}
-        </div>`).join('');
+      document.getElementById('chGoalLinkWrap').innerHTML = state.goals.length ? `<span class="field-label">Link to existing goal (optional)</span><div class="chips"><button class="chip ${draftChGoalId === null ? 'active' : ''}" onclick="draftChGoalId=null;renderChModalPickers()">None</button>${state.goals.map((g) => `<button class="chip ${draftChGoalId === g.id ? 'active' : ''}" onclick="draftChGoalId='${g.id}';renderChModalPickers()">${esc(g.title)}</button>`).join('')}</div>` : '';
+      document.getElementById('chDraftTasks').innerHTML = draftChTasks.map((val, i) => `<div class="draft-task-row"><input class="input" value="${esc(val)}" placeholder="Daily task ${i + 1}" oninput="draftChTasks[${i}]=this.value" />${draftChTasks.length > 1 ? `<button class="draft-rm" onclick="draftChTasks.splice(${i},1);draftChTaskIds.splice(${i},1);renderChModalPickers()">×</button>` : ''}</div>`).join('');
     }
-
     function pickChDuration(d) { draftChDuration = d; syncEndFromDuration(); renderChModalPickers(); }
-    function syncEndFromDuration() {
-      const start = document.getElementById('chStartInput').value || dateKey();
-      document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start);
-    }
-    function syncDurationFromEnd() {
-      const start = document.getElementById('chStartInput').value;
-      const end = document.getElementById('chEndInput').value;
-      if (!start || !end) return;
-      const len = diffDays(start, end) + 1;
-      draftChDuration = len >= 1 ? len : 1;
-      document.querySelectorAll('#chDurChips .chip').forEach((c) => c.classList.remove('active'));
-    }
-    function addDraftChTask() {
-      if (draftChTasks.length >= 10) return;
-      draftChTasks.push('');
-      draftChTaskIds.push(null);
-      renderChModalPickers();
-    }
-
+    function syncEndFromDuration() { const start = document.getElementById('chStartInput').value || dateKey(); document.getElementById('chEndInput').value = shiftKey(draftChDuration - 1, start); }
+    function syncDurationFromEnd() { const start = document.getElementById('chStartInput').value, end = document.getElementById('chEndInput').value; if (!start || !end) return; draftChDuration = Math.max(1, diffDays(start, end) + 1); document.querySelectorAll('#chDurChips .chip').forEach((c) => c.classList.remove('active')); }
+    function addDraftChTask() { if (draftChTasks.length >= 10) return; draftChTasks.push(''); draftChTaskIds.push(null); renderChModalPickers(); }
     function moveChallengeTo(chId, mode) {
-      const ch = state.challenges.find((c) => c.id === chId);
-      if (!ch) return;
-      const newStart = mode === 'tomorrow' ? shiftKey(1) : dateKey();
-      const len = Math.max(1, diffDays(ch.startDate, ch.endDate) + 1);
-      ch.startDate = newStart;
-      ch.endDate = shiftKey(len - 1, newStart);
-      ch.duration = len;
-      selectedChDate = newStart;
-      save(); render();
+      const ch = state.challenges.find((c) => c.id === chId); if (!ch) return;
+      const newStart = mode === 'tomorrow' ? shiftKey(1) : dateKey(), len = Math.max(1, diffDays(ch.startDate, ch.endDate) + 1);
+      ch.startDate = newStart; ch.endDate = shiftKey(len - 1, newStart); ch.duration = len; selectedChDate = newStart; save(); render();
     }
-
     function saveChallenge() {
-      const errEl = document.getElementById('chFormErr');
-      const name = document.getElementById('chNameInput').value.trim();
-      const target = document.getElementById('chTargetInput').value.trim();
-      const startDate = document.getElementById('chStartInput').value;
-      const endDate = document.getElementById('chEndInput').value;
-
-      const entries = draftChTasks
-        .map((s, idx) => ({ title: s.trim(), id: draftChTaskIds[idx] || null }))
-        .filter((item) => item.title);
-
+      const errEl = document.getElementById('chFormErr'), name = document.getElementById('chNameInput').value.trim(), target = document.getElementById('chTargetInput').value.trim();
+      const startDate = document.getElementById('chStartInput').value, endDate = document.getElementById('chEndInput').value;
+      const entries = draftChTasks.map((s, idx) => ({ title: s.trim(), id: draftChTaskIds[idx] || null })).filter((item) => item.title);
       if (!name) { errEl.textContent = 'Enter a challenge name.'; return; }
       if (!startDate || !endDate || endDate < startDate) { errEl.textContent = 'Pick a valid target end date.'; return; }
       if (entries.length === 0) { errEl.textContent = 'Add at least 1 daily task.'; return; }
-
       const duration = diffDays(startDate, endDate) + 1;
-
       if (editingChallengeId) {
         const ch = state.challenges.find((c) => c.id === editingChallengeId);
         if (ch) {
           const oldMap = new Map(ch.dailyTasks.map((t) => [t.id, t]));
-          ch.name = name;
-          ch.category = draftChCat;
-          ch.target = target;
-          ch.goalId = draftChGoalId;
-          ch.duration = duration;
-          ch.startDate = startDate;
-          ch.endDate = endDate;
-          ch.dailyTasks = entries.map((e, idx) => {
-            const prev = e.id ? oldMap.get(e.id) : null;
-            return { id: prev ? prev.id : `ct-${Date.now()}-${idx}`, title: e.title, completedDates: prev ? prev.completedDates : [] };
-          });
+          ch.name = name; ch.category = draftChCat; ch.target = target; ch.goalId = draftChGoalId; ch.duration = duration; ch.startDate = startDate; ch.endDate = endDate;
+          ch.dailyTasks = entries.map((e, idx) => { const prev = e.id ? oldMap.get(e.id) : null; return { id: prev ? prev.id : `ct-${Date.now()}-${idx}`, title: e.title, completedDates: prev ? prev.completedDates : [] }; });
           selectedChDate = dateKey() < startDate ? startDate : dateKey() > endDate ? endDate : dateKey();
         }
-        editingChallengeId = null;
-        autoUpdateChallengeStatuses();
+        editingChallengeId = null; autoUpdateChallengeStatuses();
       } else {
         const id = 'ch-' + Date.now();
-        state.challenges.unshift({
-          id, name, category: draftChCat, target, goalId: draftChGoalId, duration, startDate, endDate, status: 'ongoing',
-          dailyTasks: entries.map((e, idx) => ({ id: `ct-${Date.now()}-${idx}`, title: e.title, completedDates: [] })),
-          friends: [],
-        });
-        activeChallengeId = id;
-        selectedChDate = dateKey() < startDate ? startDate : dateKey();
-        tab = 'challenges';
-        chSub = 'active';
+        state.challenges.unshift({ id, name, category: draftChCat, target, goalId: draftChGoalId, duration, startDate, endDate, status: 'ongoing', dailyTasks: entries.map((e, idx) => ({ id: `ct-${Date.now()}-${idx}`, title: e.title, completedDates: [] })), friends: [] });
+        activeChallengeId = id; selectedChDate = dateKey() < startDate ? startDate : dateKey(); tab = 'challenges'; chSub = 'active';
       }
-
       save(); closeModal('challengeModal'); render();
     }
-
-    function toggleChallengeTask(chId, taskId, key) {
-      const ch = state.challenges.find((c) => c.id === chId);
-      if (!ch) return;
-      const t = ch.dailyTasks.find((x) => x.id === taskId);
-      if (!t) return;
-      const i = t.completedDates.indexOf(key);
-      if (i >= 0) t.completedDates.splice(i, 1); else t.completedDates.push(key);
-      autoUpdateChallengeStatuses(); save(); render();
-    }
-
-    function setChallengeStatus(chId, status) {
-      const ch = state.challenges.find((c) => c.id === chId);
-      if (!ch) return;
-      const msg = status === 'completed' ? 'Mark this challenge as Completed?' : 'End this challenge early? It will move to Failed in History.';
-      if (!confirm(msg)) return;
-      ch.status = status; save(); chSub = 'history'; render();
-    }
-
+    function toggleChallengeTask(chId, taskId, key) { const ch = state.challenges.find((c) => c.id === chId); if (!ch) return; const t = ch.dailyTasks.find((x) => x.id === taskId); if (!t) return; const i = t.completedDates.indexOf(key); if (i >= 0) t.completedDates.splice(i, 1); else t.completedDates.push(key); autoUpdateChallengeStatuses(); save(); render(); }
+    function setChallengeStatus(chId, status) { const ch = state.challenges.find((c) => c.id === chId); if (!ch) return; if (!confirm(status === 'completed' ? 'Mark this challenge as Completed?' : 'End this challenge early? It will move to Failed in History.')) return; ch.status = status; save(); chSub = 'history'; render(); }
     function restartChallenge(chId) {
-      const old = state.challenges.find((c) => c.id === chId);
-      if (!old) return;
+      const old = state.challenges.find((c) => c.id === chId); if (!old) return;
       const start = dateKey(), id = 'ch-' + Date.now();
-      state.challenges.unshift({
-        id, name: old.name, category: old.category, target: old.target, goalId: old.goalId,
-        duration: old.duration, startDate: start, endDate: shiftKey(old.duration - 1, start), status: 'ongoing',
-        dailyTasks: old.dailyTasks.map((t, i) => ({ id: `ct-${Date.now()}-${i}`, title: t.title, completedDates: [] })),
-        friends: [],
-      });
-      activeChallengeId = id; selectedChDate = start; chSub = 'active';
-      save(); render();
+      state.challenges.unshift({ id, name: old.name, category: old.category, target: old.target, goalId: old.goalId, duration: old.duration, startDate: start, endDate: shiftKey(old.duration - 1, start), status: 'ongoing', dailyTasks: old.dailyTasks.map((t, i) => ({ id: `ct-${Date.now()}-${i}`, title: t.title, completedDates: [] })), friends: [] });
+      activeChallengeId = id; selectedChDate = start; chSub = 'active'; save(); render();
     }
+    function deleteChallenge(chId) { if (!confirm('Delete this challenge permanently?')) return; state.challenges = state.challenges.filter((c) => c.id !== chId); if (activeChallengeId === chId) activeChallengeId = null; save(); render(); }
 
-    function deleteChallenge(chId) {
-      if (!confirm('Delete this challenge permanently?')) return;
-      state.challenges = state.challenges.filter((c) => c.id !== chId);
-      if (activeChallengeId === chId) activeChallengeId = null;
-      save(); render();
-    }
-
-    /* Offline Social Share Codes */
     let socialChallengeId = null;
-    function encodeShare(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      let bin = '';
-      bytes.forEach((b) => { bin += String.fromCharCode(b); });
-      return 'STEADILY1:' + btoa(bin);
-    }
-    function decodeShare(code) {
-      const clean = String(code || '').trim();
-      if (!clean.startsWith('STEADILY1:')) throw new Error('Invalid');
-      const bin = atob(clean.slice(10));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
-
+    function encodeShare(obj) { const bytes = new TextEncoder().encode(JSON.stringify(obj)); let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return 'STEADILY1:' + btoa(bin); }
+    function decodeShare(code) { const clean = String(code || '').trim(); if (!clean.startsWith('STEADILY1:')) throw new Error('Invalid'); const bin = atob(clean.slice(10)), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return JSON.parse(new TextDecoder().decode(bytes)); }
     function openSocialModal(chId) {
-      socialChallengeId = chId;
-      const ch = state.challenges.find((c) => c.id === chId);
-      if (!ch) return;
+      socialChallengeId = chId; const ch = state.challenges.find((c) => c.id === chId); if (!ch) return;
       const m = getChallengeMetrics(ch);
       document.getElementById('myShareCode').value = encodeShare({ n: (state.profile.name || 'Friend').slice(0, 24), c: ch.name.slice(0, 40), p: m.overallPct, s: m.curStreak, d: m.fullDays, u: dateKey() });
-      document.getElementById('friendCodeInput').value = '';
-      document.getElementById('socialMsg').textContent = '';
-      document.getElementById('socialMsg').className = 'status-msg';
-      openModal('socialModal');
+      document.getElementById('friendCodeInput').value = ''; document.getElementById('socialMsg').textContent = ''; document.getElementById('socialMsg').className = 'status-msg'; openModal('socialModal');
     }
-
     function copyShareCode() {
       const input = document.getElementById('myShareCode'), msg = document.getElementById('socialMsg');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(input.value).then(() => { msg.className = 'status-msg'; msg.textContent = 'Code copied! Paste it in WhatsApp or SMS to a friend.'; })
-          .catch(() => { input.select(); document.execCommand('copy'); msg.textContent = 'Code selected — tap Copy to share.'; });
-      } else { input.select(); document.execCommand('copy'); msg.textContent = 'Code copied!'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(() => { msg.className = 'status-msg'; msg.textContent = 'Code copied! Paste it in WhatsApp or SMS.'; }).catch(() => { input.select(); document.execCommand('copy'); msg.textContent = 'Code selected — tap Copy.'; });
+      else { input.select(); document.execCommand('copy'); msg.textContent = 'Code copied!'; }
     }
-
     function importFriendCode() {
-      const ch = state.challenges.find((c) => c.id === socialChallengeId), msg = document.getElementById('socialMsg');
-      if (!ch) return;
+      const ch = state.challenges.find((c) => c.id === socialChallengeId), msg = document.getElementById('socialMsg'); if (!ch) return;
       try {
-        const data = decodeShare(document.getElementById('friendCodeInput').value);
-        if (!data || typeof data.n !== 'string') throw new Error('bad');
+        const data = decodeShare(document.getElementById('friendCodeInput').value); if (!data || typeof data.n !== 'string') throw new Error('bad');
         const entry = { name: data.n.slice(0, 24), pct: Math.max(0, Math.min(100, Number(data.p) || 0)), streak: Math.max(0, Number(data.s) || 0), doneDays: Math.max(0, Number(data.d) || 0), updatedAt: typeof data.u === 'string' ? data.u : dateKey() };
         const idx = ch.friends.findIndex((f) => f.name.toLowerCase() === entry.name.toLowerCase());
         if (idx >= 0) ch.friends[idx] = entry; else ch.friends.push(entry);
-        save(); document.getElementById('friendCodeInput').value = '';
-        msg.className = 'status-msg'; msg.textContent = `Updated ${entry.name} (${entry.pct}%, ${entry.streak}d streak)!`;
-        render();
+        save(); document.getElementById('friendCodeInput').value = ''; msg.className = 'status-msg'; msg.textContent = `Updated ${entry.name} (${entry.pct}%, ${entry.streak}d streak)!`; render();
       } catch { msg.className = 'status-msg err'; msg.textContent = 'That does not look like a valid STEADILY1 code.'; }
     }
 
-    /* Focus Timer */
     function playGentleChime() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
         const ctx = new AudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
         gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.95);
       } catch {}
     }
-
     function openFocus(taskId, chId) {
-      let task = null;
-      focusChallengeId = chId || null;
-      if (focusChallengeId) {
-        const ch = state.challenges.find((c) => c.id === focusChallengeId);
-        task = ch ? ch.dailyTasks.find((t) => t.id === taskId) : null;
-      } else { task = state.tasks.find((t) => t.id === taskId); }
-      if (!task) return;
-      focusTaskId = taskId;
+      let task = null; focusChallengeId = chId || null;
+      if (focusChallengeId) { const ch = state.challenges.find((c) => c.id === focusChallengeId); task = ch ? ch.dailyTasks.find((t) => t.id === taskId) : null; }
+      else { task = state.tasks.find((t) => t.id === taskId); }
+      if (!task) return; focusTaskId = taskId;
       document.getElementById('focusTaskTitle').textContent = task.title;
       document.getElementById('focusTaskNote').textContent = task.note || (focusChallengeId ? 'Challenge daily task' : '');
-      setFocusMinutes(focusMinutes);
-      document.getElementById('focusScreen').classList.add('open');
+      setFocusMinutes(focusMinutes); document.getElementById('focusScreen').classList.add('open');
     }
-
-    function setFocusMinutes(min) {
-      stopFocusTick(); focusMinutes = min; focusRemainingMs = min * 60 * 1000; focusEndTime = null; focusFinished = false;
-      document.querySelectorAll('#focusScreen .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.min) === min));
-      updateFocusUI();
-    }
-
+    function setFocusMinutes(min) { stopFocusTick(); focusMinutes = min; focusRemainingMs = min * 60 * 1000; focusEndTime = null; focusFinished = false; document.querySelectorAll('#focusScreen .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.min) === min)); updateFocusUI(); }
     function startPauseFocus() {
       if (focusEndTime) { focusRemainingMs = Math.max(0, focusEndTime - Date.now()); focusEndTime = null; stopFocusTick(); updateFocusUI(); }
       else { focusFinished = false; focusEndTime = Date.now() + focusRemainingMs; stopFocusTick(); focusInterval = setInterval(tickFocus, 250); updateFocusUI(); }
     }
-
     function stopFocusTick() { if (focusInterval) { clearInterval(focusInterval); focusInterval = null; } }
-    function tickFocus() {
-      if (!focusEndTime) return;
-      focusRemainingMs = Math.max(0, focusEndTime - Date.now());
-      if (focusRemainingMs <= 0) { focusEndTime = null; focusFinished = true; stopFocusTick(); playGentleChime(); }
-      updateFocusUI();
-    }
-
+    function tickFocus() { if (!focusEndTime) return; focusRemainingMs = Math.max(0, focusEndTime - Date.now()); if (focusRemainingMs <= 0) { focusEndTime = null; focusFinished = true; stopFocusTick(); playGentleChime(); } updateFocusUI(); }
     function markFocusedTaskDone() {
-      if (focusChallengeId && focusTaskId) {
-        const ch = state.challenges.find((c) => c.id === focusChallengeId);
-        const t = ch ? ch.dailyTasks.find((x) => x.id === focusTaskId) : null;
-        if (t && !t.completedDates.includes(selectedChDate)) { t.completedDates.push(selectedChDate); autoUpdateChallengeStatuses(); save(); render(); }
-      } else if (focusTaskId) {
-        const t = state.tasks.find((x) => x.id === focusTaskId);
-        if (t && !t.completedDates.includes(selectedDate)) { t.completedDates.push(selectedDate); save(); render(); }
-      }
+      if (focusChallengeId && focusTaskId) { const ch = state.challenges.find((c) => c.id === focusChallengeId), t = ch ? ch.dailyTasks.find((x) => x.id === focusTaskId) : null; if (t && !t.completedDates.includes(selectedChDate)) { t.completedDates.push(selectedChDate); autoUpdateChallengeStatuses(); save(); render(); } }
+      else if (focusTaskId) { const t = state.tasks.find((x) => x.id === focusTaskId); if (t && !t.completedDates.includes(selectedDate)) { t.completedDates.push(selectedDate); save(); render(); } }
       closeFocus();
     }
-
     function closeFocus() { stopFocusTick(); focusEndTime = null; focusFinished = false; focusChallengeId = null; document.getElementById('focusScreen').classList.remove('open'); }
-
     function updateFocusUI() {
       const totalSec = Math.ceil(focusRemainingMs / 1000);
       document.getElementById('focusTimerText').textContent = `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
       const totalMs = focusMinutes * 60 * 1000, progress = totalMs ? 1 - focusRemainingMs / totalMs : 0;
       document.getElementById('focusRing').style.strokeDashoffset = String(RING_CIRC * (1 - progress));
       document.getElementById('focusTimerSub').textContent = focusFinished ? 'Session complete' : focusEndTime ? 'Focusing...' : focusRemainingMs < totalMs ? 'Paused' : 'Ready';
-      document.getElementById('focusControls').innerHTML = focusFinished
-        ? `<button class="primary-btn" onclick="markFocusedTaskDone()">Mark task done ✓</button><button class="secondary-btn" onclick="closeFocus()">Close</button>`
-        : `<button class="primary-btn" onclick="startPauseFocus()">${focusEndTime ? 'Pause' : focusRemainingMs < totalMs ? 'Resume' : 'Start focus'}</button><button class="secondary-btn" onclick="setFocusMinutes(${focusMinutes})">Reset</button>`;
+      document.getElementById('focusControls').innerHTML = focusFinished ? `<button class="primary-btn" onclick="markFocusedTaskDone()">Mark task done ✓</button><button class="secondary-btn" onclick="closeFocus()">Close</button>` : `<button class="primary-btn" onclick="startPauseFocus()">${focusEndTime ? 'Pause' : focusRemainingMs < totalMs ? 'Resume' : 'Start focus'}</button><button class="secondary-btn" onclick="setFocusMinutes(${focusMinutes})">Reset</button>`;
     }
 
-    /* Privacy Lock */
     function showLockScreen() {
       if (!state.profile.lock.enabled) return;
       isLocked = true; enteredPin = ''; document.getElementById('lockErr').textContent = '';
@@ -1848,30 +1244,15 @@
     function pressPin(digit) {
       if (enteredPin.length >= 4) return;
       enteredPin += digit; document.getElementById('lockErr').textContent = ''; updatePinDots();
-      if (enteredPin.length === 4) {
-        setTimeout(async () => {
-          if ((await hashSecret(enteredPin)) === state.profile.lock.hash) hideLockScreen();
-          else { enteredPin = ''; updatePinDots(); document.getElementById('lockErr').textContent = 'Wrong PIN. Try again.'; }
-        }, 120);
-      }
+      if (enteredPin.length === 4) { setTimeout(async () => { if ((await hashSecret(enteredPin)) === state.profile.lock.hash) hideLockScreen(); else { enteredPin = ''; updatePinDots(); document.getElementById('lockErr').textContent = 'Wrong PIN. Try again.'; } }, 120); }
     }
     function backPin() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
     function clearPin() { enteredPin = ''; updatePinDots(); }
-    async function submitPassUnlock() {
-      const val = document.getElementById('unlockPassInput').value;
-      if (!val) return;
-      if ((await hashSecret(val)) === state.profile.lock.hash) hideLockScreen();
-      else { document.getElementById('lockErr').textContent = 'Wrong password. Try again.'; document.getElementById('unlockPassInput').value = ''; }
-    }
+    async function submitPassUnlock() { const val = document.getElementById('unlockPassInput').value; if (!val) return; if ((await hashSecret(val)) === state.profile.lock.hash) hideLockScreen(); else { document.getElementById('lockErr').textContent = 'Wrong password. Try again.'; document.getElementById('unlockPassInput').value = ''; } }
     function renderLockSettings() {
       const lock = state.profile.lock, status = document.getElementById('lockStatusText'), wrap = document.getElementById('lockControls');
-      if (lock.enabled) {
-        status.textContent = `Enabled (${lock.type === 'pin' ? '4-digit PIN' : 'Password'}). Stored offline only.`;
-        wrap.innerHTML = `<div class="btn-row"><button class="secondary-btn accent" onclick="closeModal('profileModal');showLockScreen()">Lock now</button><button class="secondary-btn" onclick="disableLock()">Turn off lock</button></div>`;
-      } else {
-        status.textContent = 'Optional offline lock. (PIN or word password works reliably in Airplane Mode.)';
-        wrap.innerHTML = `<div class="seg" style="margin-top:8px;margin-bottom:8px"><button class="${setupLockType === 'pin' ? 'active' : ''}" onclick="setupLockType='pin';renderLockSettings()">4-digit PIN</button><button class="${setupLockType === 'password' ? 'active' : ''}" onclick="setupLockType='password';renderLockSettings()">Name / Password</button></div><input id="newLockInput" class="input" style="margin-bottom:8px" type="${setupLockType === 'pin' ? 'tel' : 'password'}" inputmode="${setupLockType === 'pin' ? 'numeric' : 'text'}" maxlength="${setupLockType === 'pin' ? '4' : '40'}" placeholder="${setupLockType === 'pin' ? 'Choose 4-digit PIN' : 'Choose word or name password'}" /><button class="secondary-btn accent" style="width:100%" onclick="enableLock()">Enable lock</button>`;
-      }
+      if (lock.enabled) { status.textContent = `Enabled (${lock.type === 'pin' ? '4-digit PIN' : 'Password'}). Stored offline only.`; wrap.innerHTML = `<div class="btn-row"><button class="secondary-btn accent" onclick="closeModal('profileModal');showLockScreen()">Lock now</button><button class="secondary-btn" onclick="disableLock()">Turn off lock</button></div>`; }
+      else { status.textContent = 'Optional offline lock. (PIN or word password works reliably in Airplane Mode.)'; wrap.innerHTML = `<div class="seg" style="margin-top:8px;margin-bottom:8px"><button class="${setupLockType === 'pin' ? 'active' : ''}" onclick="setupLockType='pin';renderLockSettings()">4-digit PIN</button><button class="${setupLockType === 'password' ? 'active' : ''}" onclick="setupLockType='password';renderLockSettings()">Name / Password</button></div><input id="newLockInput" class="input" style="margin-bottom:8px" type="${setupLockType === 'pin' ? 'tel' : 'password'}" inputmode="${setupLockType === 'pin' ? 'numeric' : 'text'}" maxlength="${setupLockType === 'pin' ? '4' : '40'}" placeholder="${setupLockType === 'pin' ? 'Choose 4-digit PIN' : 'Choose word or name password'}" /><button class="secondary-btn accent" style="width:100%" onclick="enableLock()">Enable lock</button>`; }
     }
     function setLockMsg(text, isErr) { const el = document.getElementById('lockSetupStatus'); if (!el) return; el.textContent = text; el.classList.toggle('err', Boolean(isErr)); }
     async function enableLock() {
@@ -1881,36 +1262,29 @@
       state.profile.lock = { enabled: true, type: setupLockType, hash: await hashSecret(val) };
       save(); setLockMsg('Privacy Lock enabled. Remember your passcode!'); renderLockSettings();
     }
-    function disableLock() {
-      if (!confirm('Turn off Privacy Lock?')) return;
-      state.profile.lock = { enabled: false, type: 'pin', hash: '' };
-      save(); setLockMsg('Privacy Lock turned off.'); renderLockSettings();
-    }
+    function disableLock() { if (!confirm('Turn off Privacy Lock?')) return; state.profile.lock = { enabled: false, type: 'pin', hash: '' }; save(); setLockMsg('Privacy Lock turned off.'); renderLockSettings(); }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) hiddenAt = Date.now();
       else {
         if (focusEndTime) tickFocus();
-        if (state.profile.lock.enabled && hiddenAt && Date.now() - hiddenAt > 30000) showLockScreen();
+        if (authSession) verifySessionInBackground();
+        if (authSession && state.profile.lock.enabled && hiddenAt && Date.now() - hiddenAt > 30000) showLockScreen();
       }
     });
 
-    /* App Icon Generator */
     function downloadAppIcon() {
       const c = document.createElement('canvas'); c.width = 180; c.height = 180;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, 180, 180);
-      ctx.fillStyle = '#FACC15';
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, 180, 180); ctx.fillStyle = '#FACC15';
       const x = 32, y = 32, w = 116, h = 116, r = 34;
       ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(62, 92); ctx.lineTo(82, 112); ctx.lineTo(120, 70); ctx.stroke();
-      c.toBlob((blob) => { if (!blob) return; const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'apple-touch-icon.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); }, 'image/png');
+      ctx.strokeStyle = '#0A0A0A'; ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(62, 92); ctx.lineTo(82, 112); ctx.lineTo(120, 70); ctx.stroke();
+      c.toBlob((blob) => { if (!blob) return; const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'apple-touch-icon.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); }, 'image/png');
     }
 
-    /* Profile & Photo */
     function openProfile() {
       document.getElementById('profileName').value = state.profile.name;
+      document.getElementById('accountEmailText').textContent = authSession ? authSession.email : 'Not signed in';
       renderAvatar(document.getElementById('profileAvatar'), 'Photo');
       document.getElementById('removePhotoWrap').innerHTML = state.profile.photo ? ` · <a href="#" style="color:var(--yellow)" onclick="event.preventDefault();removePhoto()">Remove</a>` : '';
       setBackupStatus(''); setLockMsg(''); renderLockSettings(); openModal('profileModal');
@@ -1927,8 +1301,7 @@
           const c = document.createElement('canvas'); c.width = 256; c.height = 256;
           const ctx = c.getContext('2d'), min = Math.min(img.width, img.height);
           ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 256, 256);
-          state.profile.photo = c.toDataURL('image/jpeg', 0.8);
-          save(); renderHeader();
+          state.profile.photo = c.toDataURL('image/jpeg', 0.8); save(); renderHeader();
           if (document.getElementById('profileModal').classList.contains('open')) openProfile();
           if (document.getElementById('onboarding').classList.contains('open')) renderOnboarding();
         };
@@ -1937,17 +1310,14 @@
       reader.readAsDataURL(file);
     }
 
-    /* Backup & Restore */
     function setBackupStatus(text, isErr) { const el = document.getElementById('backupStatus'); if (!el) return; el.textContent = text; el.classList.toggle('err', Boolean(isErr)); }
     function exportBackup() {
       try {
-        const payload = { app: 'Steadily', version: 6, exportedAt: new Date().toISOString(), data: state };
+        const payload = { app: 'Steadily', version: 7, exportedAt: new Date().toISOString(), data: state };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = `steadily-backup-${dateKey()}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        setBackupStatus('Backup file saved (includes Challenges!).');
+        a.href = url; a.download = `steadily-backup-${dateKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000); setBackupStatus('Backup file saved (includes Challenges!).');
       } catch { setBackupStatus('Could not create backup file.', true); }
     }
     function triggerRestore() { const input = document.getElementById('restoreInput'); input.value = ''; input.click(); }
@@ -1956,29 +1326,24 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result));
-          const candidate = parsed && parsed.data ? parsed.data : parsed;
+          const parsed = JSON.parse(String(reader.result)), candidate = parsed && parsed.data ? parsed.data : parsed;
           if (!candidate || !Array.isArray(candidate.tasks) || !Array.isArray(candidate.goals)) { setBackupStatus('That file is not a valid Steadily backup.', true); return; }
           if (!confirm('Restore this backup? This replaces the data currently on this iPhone.')) return;
           state = normalizeState(candidate); state.profile.onboarded = true;
-          autoUpdateChallengeStatuses(); save(); render(); openProfile();
-          setBackupStatus('Backup restored successfully.');
+          autoUpdateChallengeStatuses(); save(); render(); openProfile(); setBackupStatus('Backup restored successfully.');
         } catch { setBackupStatus('Could not read that backup file.', true); }
       };
       reader.readAsText(file);
     }
 
-    /* Onboarding */
     function renderOnboarding() {
       document.getElementById('onboarding').classList.add('open');
       document.getElementById('obDots').innerHTML = [0, 1, 2].map((i) => `<div class="ob-dot ${obStep === i ? 'active' : ''}"></div>`).join('');
       const body = document.getElementById('obBody'), footer = document.getElementById('obFooter');
       if (obStep === 0) body.innerHTML = `<div class="ob-badge">✓</div><div class="ob-title">Steadily</div><div class="ob-sub">Set goals, run daily challenges, and watch your progress move forward — without clutter.</div>`;
-      else if (obStep === 1) body.innerHTML = `<div class="ob-badge">🛡</div><div class="ob-title">Fully offline</div><div class="ob-sub">Your goals, challenges, photos, and streaks live strictly on this phone. Zero tracking.</div>`;
+      else if (obStep === 1) body.innerHTML = `<div class="ob-badge">🛡</div><div class="ob-title">Private & offline</div><div class="ob-sub">Your goals, challenges, photos, and streaks live strictly on this phone. Zero tracking.</div>`;
       else body.innerHTML = `<div class="photo-circle" onclick="triggerPhoto()">${state.profile.photo ? `<img src="${state.profile.photo}"/>` : 'Add photo'}</div><div class="ob-title" style="font-size:26px">Make it yours</div><div class="ob-sub" style="margin-bottom:20px">Optional name and profile photo.</div><input class="input" value="${esc(state.profile.name)}" placeholder="Your name (optional)" oninput="updateName(this.value)" />`;
-      footer.innerHTML = obStep < 2
-        ? `<button class="skip-btn" onclick="obStep=2;renderOnboarding()">Skip</button><button class="primary-btn" onclick="obStep++;renderOnboarding()">Continue</button>`
-        : `<button class="primary-btn" onclick="finishOnboarding()">Start tracking</button>`;
+      footer.innerHTML = obStep < 2 ? `<button class="skip-btn" onclick="obStep=2;renderOnboarding()">Skip</button><button class="primary-btn" onclick="obStep++;renderOnboarding()">Continue</button>` : `<button class="primary-btn" onclick="finishOnboarding()">Start tracking</button>`;
     }
     function finishOnboarding() { state.profile.onboarded = true; save(); document.getElementById('onboarding').classList.remove('open'); render(); }
 
@@ -1986,9 +1351,14 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
 
-    render();
-    if (!state.profile.onboarded) renderOnboarding();
-    if (state.profile.lock.enabled) showLockScreen();
+    // Boot order: Auth Gate -> Lock Screen -> Onboarding/App
+    if (!authSession) {
+      render();
+      showAuthScreen('');
+    } else {
+      afterAuthReady();
+      verifySessionInBackground();
+    }
   </script>
 </body>
 </html>
