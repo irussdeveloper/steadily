@@ -643,8 +643,8 @@
         document.getElementById('authPassword').value = '';
         hideAuthScreen();
         afterAuthReady();
-      } catch {
-        errEl.textContent = 'Internet is required the first time you sign in.';
+     } catch (e) {
+        errEl.textContent = (e && e.message ? e.message : String(e)) + ' | URL ends: ' + SUPABASE_URL.slice(-14) + ' | KEY starts: ' + SUPABASE_PUBLISHABLE_KEY.slice(0, 15);
       } finally {
         btn.disabled = false;
         btn.textContent = 'Sign in';
