@@ -553,8 +553,8 @@
        ===================================================================== */
     function isSupabaseConfigured() {
       return (
-        SUPABASE_URL.startsWith('https://moqhcbkejlfmkcpbjobr.supabase.co') &&
-        !SUPABASE_URL.includes('sb_publishable_fpTmndqOha9pNTE2GtWY_g_vXz1Sh1u') &&
+        SUPABASE_URL.startsWith('https://') &&
+        !SUPABASE_URL.includes('sb_publishable') &&
         SUPABASE_PUBLISHABLE_KEY.length > 10 &&
         !SUPABASE_PUBLISHABLE_KEY.includes('PASTE_YOUR_')
       );
